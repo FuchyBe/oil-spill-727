@@ -1,0 +1,6 @@
+# Decisions (settled)
+
+- 2026-12-20 — Oil-spill dispersant missions in a Boeing 727 are a **separate app**, not a STRATA module.
+- 2026-12-20 — Name and repository: **oil-spill-727** (FuchyBe/oil-spill-727), **public**, code and releases in the same repo.
+- 2026-12-20 — App colours follow the aircraft livery (red / white).
+- 2026-12-20 — Pull requests are merged automatically once tests are green.

@@ -1,0 +1,32 @@
+# oil-spill-727 — project rules (read by every agent)
+
+oil-spill-727: Windows application for **Microsoft Flight Simulator 2024** that plans **aerial oil-dispersant missions
+flown in a Boeing 727-2S2F(RE)** spray aircraft: incident scenario, deployment and flight plan (SimBrief / FMS export,
+lat/lon waypoints), spray plan (racetrack, passes, sorties), full briefing and debrief.
+Author: Fabian Fuchs (Cross-Tell). Status: **pre-alpha**. It is a **game simulation**: notional data, not for real-world use.
+Separate app from STRATA (decided 2026-12-20). Public repository, code and releases in the same repo.
+
+## Fabian decides
+
+- `docs/DECISIONS.md` is settled. A new idea goes to `docs/ROADMAP.md` ("To sort"), never straight into the code.
+- Visible interface change: mock-up or screenshots first, Fabian's approval second.
+- Pull requests are merged automatically once tests are green (Fabian, 2026-12-20).
+- Always give Fabian the **direct link to the executable** to test.
+- Verify every beta before handing it over: run the announced steps on the launched app (screenshots), tests green.
+
+## Rules (non-negotiable)
+
+1. Data: public sources only, area-level positions; anything not verified is marked "notional" or "unverified".
+   Briefings carry "simulation only - notional data". Research files live in `research/` with their sources.
+2. No real organisation's logo or name as the app's branding; the colour scheme follows the aircraft livery
+   (red, white, dark grey).
+3. Network: nothing leaves the PC except links the user clicks (Ko-fi, Discord) and, later, an update check
+   to GitHub (HTTPS only, can be switched off). No telemetry.
+4. No personal data (e-mail, user paths) in code, logs or published screenshots.
+5. Interface texts in English and French.
+6. Support links: Ko-fi https://ko-fi.com/fabianfuchs and Discord "Cross-Tell Sim Companion" https://discord.gg/DM8kzF3gJE.
+
+## Working
+
+- Tests must pass before every merge.
+- Agents: set effort and model per task (Haiku for simple checks, Sonnet for code and research, Opus for security review).
