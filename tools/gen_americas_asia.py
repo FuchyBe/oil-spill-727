@@ -249,7 +249,7 @@ HR=[
 HRJ=[dict(id=a,name=b,lat=c,lon=d,why=e,risk_index_1_5_notional=f) for a,b,c,d,e,f in HR]
 for s_ in SC:
     print(s_["id"],s_["deployment_route"]["total_nm"],s_["deployment_route"]["est_block_hours_at_270kt_plus_45min_per_stop"],[ (l["from"]+"-"+l["to"],l["nm"]) for l in s_["deployment_route"]["legs"] if l["status"]!="ok_boom_config"])
-json.dump({"scenarios":SC,"high_risk_zones":HRJ,"aircraft_notes":{}}, open("/tmp/ra/x.json","w"))
+json.dump({"scenarios":SC,"high_risk_zones":HRJ,"aircraft_notes":{}}, open("research/x.json","w"))
 
 NOTES={
  "oil_spill_response_727":{"fleet":"OSRL's two B727-2S2F(RE), G-OSRA and G-OSRB (per OSRL page); OSRL's own pages say Southend EGMC is the base. EGCN is used here as requested; Doncaster has hosted the type but its role as base is unverified.",
@@ -258,7 +258,7 @@ NOTES={
   "feasibility":"Boom-config legs (<=1,400 NM) make the transatlantic route EGCN-BIKF-BGBW-CYYR feasible in 4 legs; Gulf of Mexico about 20 h block / 4-5 stops. Asia via Rome-Cairo-Bahrain-Mumbai-Colombo-Penang is 6,600-10,500 NM, 29-47 h block, 2-3 days; honestly implausible for response timing, and OSRL maintains regional stockpiles and Singapore-based capability (unverified). Only GVAC-SBFZ (1,540 NM) exceeds the boom-config range and needs the ferry configuration (max range 2,500 NM, margins unverified). Great-circle distances computed from approximate coordinates, no winds, no ATC routing, overflight/landing permissions not checked.",
   "caveat_planner":"Treat the 727 as a first-days wide-area asset; once on site, planner should model reload turnarounds (15,000 L ≈ 12-30 min of spraying at 500-1,200 L/min) and base the aircraft at the suggested airport."}}
 out={"scenarios":SC,"high_risk_zones":HRJ,"aircraft_notes":NOTES}
-json.dump(out,open("/home/claude/oil-spill-727-research/region_americas_asia.json","w"),indent=1,ensure_ascii=False)
+json.dump(out,open("research/region_americas_asia.json","w"),indent=1,ensure_ascii=False)
 L=["# Region: Americas + Asia-Pacific — oil-spill scenarios for the 727 dispersant planner\n",
 "GAME SIMULATION. Public sources only; positions are area-level (2 decimals, approximate); anything not fetched this session is marked *unverified*/*notional*.\n",
 "## Aircraft and feasibility notes\n"]
@@ -280,4 +280,4 @@ for s in SC:
     L.append("- **Sources:** "+"; ".join(s['source_urls'])+"\n")
 L.append("## High-risk zones\n")
 for z in HRJ: L.append(f"- **{z['name']}** ({z['lat']}, {z['lon']}), risk {z['risk_index_1_5_notional']}/5 notional: {z['why']}")
-open("/home/claude/oil-spill-727-research/region_americas_asia.md","w").write("\n".join(L)+"\n")
+open("research/region_americas_asia.md","w").write("\n".join(L)+"\n")

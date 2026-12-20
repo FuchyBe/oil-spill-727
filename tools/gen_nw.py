@@ -1,5 +1,5 @@
 import json, math
-OUT="/home/claude/oil-spill-727-research/"
+OUT="research/"
 def gc(a,b,c,d):
     a,b,c,d=map(math.radians,(a,b,c,d))
     x=math.sin((c-a)/2)**2+math.cos(a)*math.cos(c)*math.sin((d-b)/2)**2
