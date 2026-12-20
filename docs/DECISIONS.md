@@ -5,3 +5,6 @@
 - 2026-12-20 — App colours follow the aircraft livery (red / white).
 - 2026-12-20 — Pull requests are merged automatically once tests are green.
 - 2026-12-20 — Licence of the code: **GPL-3.0-or-later** (Fabian Fuchs, copyright holder), as STRATA. Generated missions are not covered.
+- 2026-12-20 — Two incident levels only: **Dispersible** and **Urgent** (short dispersibility window, shown as a
+  countdown). No "wrong tool" incidents in the game: research scenarios whose oil cannot be dispersed (HFO / IFO 380,
+  gas oil, condensate) are rewritten with a dispersible oil (fresh IFO 180, crude cargo) and become Urgent.
