@@ -1,0 +1,1294 @@
+[
+ {
+  "id": "MED-01",
+  "title": "Strait of Gibraltar collision, Levante conditions",
+  "area_name": "Strait of Gibraltar (eastern approaches / Alboran edge)",
+  "centre_lat": 35.98,
+  "centre_lon": -5.45,
+  "cause_type": "Chokepoint traffic collision (tanker vs LPG/cargo vessel in TSS)",
+  "oil_type": "Heavy fuel oil (HFO)",
+  "oil_grade": "HFO / IFO 380 (analogue cargo)",
+  "dispersibility": "limited",
+  "dispersibility_reason": "HFO is viscous and emulsifies; dispersant window is short (hours) and effectiveness poor unless treated very fresh and warm.",
+  "spill_volume_tonnes": [
+   1000,
+   12000
+  ],
+  "season_weather": "Levante (easterly) brings fog/poor visibility and pushes oil into Bay of Gibraltar/Spanish coast; Poniente (westerly) reverses drift. Strong tidal streams and current through the Strait.",
+  "sensitivities": "Strait of Gibraltar natural park and cetacean areas, Alboran Sea, Bay of Algeciras/Gibraltar beaches and ports, tourism coasts (Costa del Sol), fisheries; Moroccan coast.",
+  "coastal_state": "Spain / UK (Gibraltar) / Morocco",
+  "dispersant_policy": "Mediterranean states follow REMPEC regional guidelines (2011, 4 parts; under review 2025) with national approval/decision; case-by-case, net-environmental-benefit approach (national specifics unverified).",
+  "nearest_airport_icao": "LEMG",
+  "airport_runway_ft": 10500,
+  "airport_note": "Malaga; Gibraltar LXGB runway is 6,000 ft (OurAirports), equal to the OSRL 727 minimum with no margin, so not used (notional). Jerez LEJR alternate.",
+  "route_icao": [
+   "EGMC",
+   "LEMG"
+  ],
+  "route_legs_nm": [
+   921
+  ],
+  "briefing_situation": "Two vessels have collided in the Strait of Gibraltar traffic separation scheme in reduced visibility. A tanker is holed with fuel oil escaping on the westward current and drifting toward Algeciras Bay under Levante winds. Spanish maritime rescue (Salvamento Maritimo) coordinates; operator and national authorities request fixed-wing dispersant support while the oil is fresh. Window for dispersant use is short; volume estimate is rising.",
+  "analogues": [
+   "Sea Spirit / Hesperus collision, Strait of Gibraltar, 6 Aug 1990 (HFO, ~48,900-89,400 bbl estimated; dispersants applied per NOAA record)"
+  ],
+  "confidence": "Analogue verified (NOAA); location/volumes notional.",
+  "sources": [
+   "https://incidentnews.noaa.gov/incident/6754",
+   "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants",
+   "https://www.rempec.org/en/knowledge-centre/online-catalogue/rempec_guidelines-for-the-use-of-dispersants-en.pdf"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LEMG": 10500
+  },
+  "route_note": "Great-circle legs from EGMC (Southend, OSRL 727 base per OSRL TIS) computed from OurAirports coordinates; no winds/ATC routing; overflight permissions unverified.",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "MED-02",
+  "title": "Algeciras Bay bunkering transfer spill",
+  "area_name": "Bay of Algeciras / Gibraltar bunkering anchorages",
+  "centre_lat": 36.08,
+  "centre_lon": -5.38,
+  "cause_type": "Bunkering hub accident (hose/transfer failure, barge collision at anchor)",
+  "oil_type": "Marine fuel oil (HFO/VLSFO) and MGO",
+  "oil_grade": "VLSFO / HFO bunker (notional)",
+  "dispersibility": "limited",
+  "dispersibility_reason": "Bunker fuels are viscous/waxy (VLSFO may be waxy with high pour point); dispersants only for fresh slicks, and the bay is shallow, busy and next to the shore.",
+  "spill_volume_tonnes": [
+   20,
+   500
+  ],
+  "season_weather": "Poniente/Levante alternation; Levante fog. Heavy anchorage traffic year-round.",
+  "sensitivities": "Bay beaches, port and industrial intakes, Gibraltar nature reserve, marinas, tourism, shellfish.",
+  "coastal_state": "Spain / UK (Gibraltar)",
+  "dispersant_policy": "REMPEC regional guidance; near-shore dispersant use normally restricted (national rules unverified); mechanical recovery preferred in the bay.",
+  "nearest_airport_icao": "LEJR",
+  "airport_runway_ft": 7546,
+  "airport_note": "Jerez; LEMG alternate.",
+  "route_icao": [
+   "EGMC",
+   "LEJR"
+  ],
+  "route_legs_nm": [
+   935
+  ],
+  "briefing_situation": "A bunker barge transferring fuel to a large merchant vessel at anchor in the Bay of Algeciras has released fuel oil during a transfer failure. Slicks drift toward the bay's eastern shore. Local contractors are on scene; the 727 is requested as a surge asset mainly for aerial surveillance and limited dispersant application on offshore patches that break away toward the Strait.",
+  "analogues": [
+   "Algeciras 2022 paraffin release after tanker/bulker collision (chemical, not crude) - illustrates traffic risk"
+  ],
+  "confidence": "Risk context verified via press; incident notional.",
+  "sources": [
+   "https://www.consumer.es/?p=35522",
+   "https://maritime-executive.com/article/paraffin-washes-up-in-algeciras-after-tanker-collision",
+   "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LEJR": 7546
+  },
+  "route_note": "Great-circle legs from EGMC (Southend, OSRL 727 base per OSRL TIS) computed from OurAirports coordinates; no winds/ATC routing; overflight permissions unverified. Route end corrected to LEJR (Jerez) to match nearest_airport_icao (was LEMG).",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "MED-03",
+  "title": "Off Malta STS crude transfer failure",
+  "area_name": "Malta / Hurd's Bank STS area (Sicily Channel east)",
+  "centre_lat": 35.9,
+  "centre_lon": 14.75,
+  "cause_type": "STS transfer area accident (hose failure/fender collision)",
+  "oil_type": "Libyan light sweet crude (Es Sider-type)",
+  "oil_grade": "Es Sider (light, sweet; roughly API mid-30s, see assay)",
+  "dispersibility": "good",
+  "dispersibility_reason": "Light, relatively low-viscosity crude; disperses well when fresh and sea state is moderate. Evaporates quickly in summer.",
+  "spill_volume_tonnes": [
+   100,
+   5000
+  ],
+  "season_weather": "Gregale (NE) in winter, Sirocco (S/SE) can bring haze and heat; summer calms favour evaporation. NW Maestrale pushes slick toward Libya/open sea.",
+  "sensitivities": "Maltese coasts and marine protected areas, Posidonia meadows, tourism, desalination plants (Malta relies heavily on desalination), fisheries.",
+  "coastal_state": "Malta (also Italy/Libya downstream)",
+  "dispersant_policy": "REMPEC (based in Malta) regional guidelines; Malta national contingency plan approves dispersant use case-by-case (details unverified).",
+  "nearest_airport_icao": "LMML",
+  "airport_runway_ft": 10991,
+  "airport_note": "Malta International; 727-capable.",
+  "route_icao": [
+   "EGMC",
+   "LFML",
+   "LMML"
+  ],
+  "route_legs_nm": [
+   521,
+   625
+  ],
+  "briefing_situation": "During a crude oil ship-to-ship transfer in the designated anchorage east of Malta, a transfer hose has parted and light crude is spreading on the surface. A 3-4 knot-equivalent drift under Gregale pushes the slick southwest toward the Maltese coast. REMPEC is notified and the Malta authorities request aerial dispersant support while the crude is still fresh.",
+  "analogues": [
+   "Es Sider cargo in INDEPENDENTA 1979 (93,800 t)"
+  ],
+  "confidence": "Location/volume notional; crude type verified via assay link.",
+  "sources": [
+   "https://trading.totalenergies.com/wp-content/uploads/2025/11/ES-SIDER.pdf",
+   "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants",
+   "https://itopf.org/in-action/case-studies/independenta-bosphorus-turkey-1979"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LFML": 11483,
+   "LMML": 10991
+  },
+  "route_note": "Great-circle legs from EGMC (Southend, OSRL 727 base per OSRL TIS) computed from OurAirports coordinates; no winds/ATC routing; overflight permissions unverified.",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "MED-04",
+  "title": "Sicily Channel ageing tanker casualty",
+  "area_name": "Sicily Channel (between Tunisia, Sicily, Pantelleria)",
+  "centre_lat": 36.6,
+  "centre_lon": 12.3,
+  "cause_type": "Chokepoint traffic / ageing tanker (engine failure, grounding risk)",
+  "oil_type": "Medium crude or HFO",
+  "oil_grade": "Mixed (notional)",
+  "dispersibility": "limited",
+  "dispersibility_reason": "Depends on cargo; medium crude disperses within first day, HFO does not.",
+  "spill_volume_tonnes": [
+   5000,
+   40000
+  ],
+  "season_weather": "Sirocco and Maestrale; winter storms create high seas; summer heat accelerates evaporation.",
+  "sensitivities": "Pelagie Islands, Lampedusa turtle nesting (Caretta caretta), Pantelleria, Tunisian and Sicilian coasts, tuna/shrimp fisheries, Posidonia.",
+  "coastal_state": "Italy / Tunisia / Malta",
+  "dispersant_policy": "REMPEC regional; Italian national authorisation required (details unverified).",
+  "nearest_airport_icao": "LICJ",
+  "airport_runway_ft": 10912,
+  "airport_note": "Palermo Falcone-Borsellino; Catania LICC alternate (approx 8,000 ft).",
+  "route_icao": [
+   "EGMC",
+   "LFML",
+   "LICJ"
+  ],
+  "route_legs_nm": [
+   521,
+   477
+  ],
+  "briefing_situation": "A loaded tanker with propulsion failure has been drifting in heavy seas in the Sicily Channel and has grounded on a shoal after a failed tow. Tanks are holed and crude is escaping. Italian Coast Guard and Tunisian authorities coordinate; sea state is marginal for skimmers, so an aerial dispersant option is requested within the first day.",
+  "analogues": [
+   "Haven 1991 (general Med tanker casualty)"
+  ],
+  "confidence": "Notional scenario.",
+  "sources": [
+   "https://www.itopf.org/in-action/case-studies/haven-italy-1991/",
+   "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LFML": 11483,
+   "LICJ": 10912
+  },
+  "route_note": "Great-circle legs from EGMC (Southend, OSRL 727 base per OSRL TIS) computed from OurAirports coordinates; no winds/ATC routing; overflight permissions unverified.",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "MED-05",
+  "title": "Genoa Roads anchorage fire and sinking",
+  "area_name": "Gulf of Genoa / Genoa Roads",
+  "centre_lat": 44.3,
+  "centre_lon": 8.95,
+  "cause_type": "Terminal-anchorage explosion and fire during tank cleaning (Haven-type)",
+  "oil_type": "Medium/heavy crude",
+  "oil_grade": "Iranian-heavy-type crude (analogue)",
+  "dispersibility": "limited",
+  "dispersibility_reason": "Heavy crude weathers into thick emulsion; dispersants useful only on fresh thin areas. Burning removes a share.",
+  "spill_volume_tonnes": [
+   3000,
+   30000
+  ],
+  "season_weather": "Mistral/Tramontana; winter storms (Haven oil was pushed ashore by storms); summer sea-breeze.",
+  "sensitivities": "Ligurian coast, French Riviera and Monaco downstream, Pelagos Sanctuary (cetaceans), Cinque Terre, tourism, ports (Genoa).",
+  "coastal_state": "Italy (France/Monaco downstream)",
+  "dispersant_policy": "Italy: national authorisation; regional REMPEC guidance; Haven response used mostly mechanical/booms near shore per ITOPF (dispersants not noted).",
+  "nearest_airport_icao": "LIMJ",
+  "airport_runway_ft": 9564,
+  "airport_note": "Genoa Cristoforo Colombo.",
+  "route_icao": [
+   "EGMC",
+   "LIMJ"
+  ],
+  "route_legs_nm": [
+   540
+  ],
+  "briefing_situation": "An explosion and fire aboard a laden tanker at the Genoa anchorage during tank operations has opened the hull. Fire fighting continues; crude is leaking and burning on the surface and a westward drift threatens the Ligurian coast and French waters. The Italian authorities and REMPEC request all available aerial resources. Expect prolonged seepage if the wreck settles.",
+  "analogues": [
+   "Haven, 11 April 1991: 144,000 t on board, >10,000 t spilled, six crew died, heavy Italian coastal contamination (ITOPF)"
+  ],
+  "confidence": "Analogue verified; scenario notional.",
+  "sources": [
+   "https://www.itopf.org/in-action/case-studies/haven-italy-1991/",
+   "https://cedre.fr/en/resources/incident-information-sheets/haven",
+   "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LIMJ": 9564
+  },
+  "route_note": "Great-circle legs from EGMC (Southend, OSRL 727 base per OSRL TIS) computed from OurAirports coordinates; no winds/ATC routing; overflight permissions unverified.",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "MED-06",
+  "title": "Fos-Lavera SPM loading rupture",
+  "area_name": "Gulf of Fos approaches / Marseille-Fos",
+  "centre_lat": 43.33,
+  "centre_lon": 4.9,
+  "cause_type": "Terminal/SPM loading accident (hose/riser failure)",
+  "oil_type": "Light-to-medium crude",
+  "oil_grade": "Mixed import crude (notional)",
+  "dispersibility": "good",
+  "dispersibility_reason": "Light/medium crude, fresh release offshore of the SPM; dispersant window of several hours.",
+  "spill_volume_tonnes": [
+   200,
+   3000
+  ],
+  "season_weather": "Mistral is the key factor: strong NW winds push slicks southeast out to sea and complicate boom work. Summer thermal breezes.",
+  "sensitivities": "Camargue, Calanques, Cote Bleue marine park, Pelagos Sanctuary, tourism, Fos industrial intakes.",
+  "coastal_state": "France",
+  "dispersant_policy": "France: dispersant use requires Prefet Maritime decision; REMPEC regional guidance. (details paraphrased from general knowledge, unverified)",
+  "nearest_airport_icao": "LFML",
+  "airport_runway_ft": 11483,
+  "airport_note": "Marseille Provence.",
+  "route_icao": [
+   "EGMC",
+   "LFML"
+  ],
+  "route_legs_nm": [
+   521
+  ],
+  "briefing_situation": "A crude loading hose at a single point mooring off Fos has ruptured during cargo operations. A slick extends several kilometres under strong Mistral. French authorities and the terminal operator mobilise vessels; further aerial application is requested for the offshore edge of the slick away from Camargue shorelines.",
+  "analogues": [
+   "Erika 1999 (France, heavy fuel oil) - contrast case"
+  ],
+  "confidence": "Notional; locations area-level.",
+  "sources": [
+   "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants",
+   "https://www.rempec.org/en/knowledge-centre/online-catalogue/rempec_guidelines-for-the-use-of-dispersants-en.pdf"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LFML": 11483
+  },
+  "route_note": "Great-circle legs from EGMC (Southend, OSRL 727 base per OSRL TIS) computed from OurAirports coordinates; no winds/ATC routing; overflight permissions unverified.",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "MED-07",
+  "title": "Trieste (TAL/SIOT) terminal loading spill",
+  "area_name": "Gulf of Trieste, northern Adriatic",
+  "centre_lat": 45.6,
+  "centre_lon": 13.7,
+  "cause_type": "Terminal loading accident / pipeline leak at crude import terminal",
+  "oil_type": "Various imported crudes",
+  "oil_grade": "Medium crude (notional)",
+  "dispersibility": "limited",
+  "dispersibility_reason": "Very shallow, enclosed gulf with low energy; dispersant use constrained by water depth and shoreline proximity.",
+  "spill_volume_tonnes": [
+   1000,
+   10000
+  ],
+  "season_weather": "Bora (cold, violent NE) in winter pushes oil away from Trieste to open Adriatic or Slovenian/Croatian coast; summer calms.",
+  "sensitivities": "Miramare marine reserve, Grado and Marano lagoons, Slovenian coast (Piran), Istrian tourism, shellfish farms.",
+  "coastal_state": "Italy / Slovenia / Croatia",
+  "dispersant_policy": "REMPEC regional guidance; Italy national authorisation (unverified).",
+  "nearest_airport_icao": "LIPQ",
+  "airport_runway_ft": 9843,
+  "airport_note": "Trieste Ronchi dei Legionari.",
+  "route_icao": [
+   "EGMC",
+   "LIPQ"
+  ],
+  "route_legs_nm": [
+   611
+  ],
+  "briefing_situation": "A loading incident at the Trieste crude terminal has released oil into the Gulf. Bora is blowing and booms are overwhelmed. The three coastal states request outside support; dispersant application is limited to offshore patches beyond the shallow inner gulf.",
+  "analogues": [
+   "Haven 1991 (Adriatic/Tyrrhenian-class risk context)"
+  ],
+  "confidence": "Notional.",
+  "sources": [
+   "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants",
+   "https://www.itopf.org/in-action/case-studies/haven-italy-1991/"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LIPQ": 9843
+  },
+  "route_note": "Great-circle legs from EGMC (Southend, OSRL 727 base per OSRL TIS) computed from OurAirports coordinates; no winds/ATC routing; overflight permissions unverified.",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "MED-08",
+  "title": "Bosphorus southern approaches collision and fire",
+  "area_name": "Sea of Marmara / Bosphorus southern entrance (Haydarpasa)",
+  "centre_lat": 40.97,
+  "centre_lon": 29.0,
+  "cause_type": "Chokepoint traffic collision with fire",
+  "oil_type": "Light crude (Es Sider-type) plus bunkers",
+  "oil_grade": "Es Sider (analogue)",
+  "dispersibility": "good",
+  "dispersibility_reason": "Light crude; but most oil likely burns in a collision fire; confined waters limit use.",
+  "spill_volume_tonnes": [
+   2000,
+   50000
+  ],
+  "season_weather": "Poyraz (NE) and Lodos (SW) winds; fog; strong Bosphorus surface current to Marmara.",
+  "sensitivities": "Istanbul waterfront, Prince's Islands, Marmara fisheries, Bosphorus urban shorelines.",
+  "coastal_state": "Turkey",
+  "dispersant_policy": "Turkey: national authorisation; Turkish Straits are sensitive (details unverified).",
+  "nearest_airport_icao": "LTFM",
+  "airport_runway_ft": 13451,
+  "airport_note": "Istanbul. Leg from LIPQ ~720 NM.",
+  "route_icao": [
+   "EGMC",
+   "LIPQ",
+   "LTFM"
+  ],
+  "route_legs_nm": [
+   611,
+   717
+  ],
+  "briefing_situation": "A laden tanker has collided with a cargo ship near the Bosphorus entrance and is on fire. Crude is burning on the water and flowing toward Haydarpasa. The straits traffic is halted. Turkish authorities coordinate; fixed-wing dispersant support is requested for any unburnt oil spreading toward open Marmara waters.",
+  "analogues": [
+   "Independenta/Evriali collision 1979: 93,800 t Es Sider on board, 42 died, most oil burned (ITOPF)"
+  ],
+  "confidence": "Analogue verified.",
+  "sources": [
+   "https://itopf.org/in-action/case-studies/independenta-bosphorus-turkey-1979",
+   "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LIPQ": 9843,
+   "LTFM": 13451
+  },
+  "route_note": "Great-circle legs from EGMC (Southend, OSRL 727 base per OSRL TIS) computed from OurAirports coordinates; no winds/ATC routing; overflight permissions unverified.",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "MED-09",
+  "title": "Coastal power-station HFO release (Jiyeh-type)",
+  "area_name": "Eastern Mediterranean, Lebanese coast",
+  "centre_lat": 33.65,
+  "centre_lon": 35.4,
+  "cause_type": "Conflict-related damage to a coastal fuel facility (historical analogue)",
+  "oil_type": "Heavy fuel oil",
+  "oil_grade": "HFO (power station)",
+  "dispersibility": "poor",
+  "dispersibility_reason": "HFO: dispersants largely ineffective; recovery and shoreline cleanup are the main response.",
+  "spill_volume_tonnes": [
+   10000,
+   30000
+  ],
+  "season_weather": "Summer: calm to moderate seas, prevailing westerly; oil moved northward along coast in 2006.",
+  "sensitivities": "Lebanese coast, Byblos, Syrian coast, turtle beaches, fisheries, Cyprus/Turkey at risk downstream.",
+  "coastal_state": "Lebanon (Syria downstream)",
+  "dispersant_policy": "REMPEC provided assistance in 2006; dispersants unlikely for HFO.",
+  "nearest_airport_icao": "LCLK",
+  "airport_runway_ft": 9823,
+  "airport_note": "Larnaca (neutral base ~130 NM). OLBA Beirut is an alternate subject to security (notional).",
+  "route_icao": [
+   "EGMC",
+   "LIRF",
+   "LCLK"
+  ],
+  "route_legs_nm": [
+   753,
+   1085
+  ],
+  "briefing_situation": "Following damage to a coastal power station fuel storage, heavy fuel oil is entering the sea and spreading along roughly 150 km of coast. REMPEC and UN agencies coordinate international assistance. The 727 is tasked mainly for surveillance and treatment of any lighter, fresher fractions at sea; HFO is largely non-dispersible.",
+  "analogues": [
+   "Jiyeh power station, July 2006: 15,000-30,000 t HFO, ~150-170 km of coast (Wikipedia summary, REMPEC record)"
+  ],
+  "confidence": "Analogue verified; kept factual and non-operational.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Jiyeh_Power_Station_oil_spill",
+   "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/accident-map/2006-jiyeh-power-plant-oil-spill"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LIRF": 12801,
+   "LCLK": 9823
+  },
+  "route_note": "Great-circle legs from EGMC (Southend, OSRL 727 base per OSRL TIS) computed from OurAirports coordinates; no winds/ATC routing; overflight permissions unverified. Rome - Larnaca over the Mediterranean (Greece/Turkey/Cyprus FIRs); no Syria/Lebanon overflight.",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "MED-10",
+  "title": "Eastern Med offshore gas platform condensate release",
+  "area_name": "Eastern Mediterranean offshore gas fields (Levantine Basin)",
+  "centre_lat": 33.0,
+  "centre_lon": 33.5,
+  "cause_type": "Offshore platform / subsea well incident",
+  "oil_type": "Gas condensate",
+  "oil_grade": "Condensate (very light)",
+  "dispersibility": "not needed / limited",
+  "dispersibility_reason": "Very light, evaporates fast; dispersants rarely appropriate; surveillance and monitoring dominate. A well blowout would be a different category.",
+  "spill_volume_tonnes": [
+   50,
+   2000
+  ],
+  "season_weather": "Winter storms with deep lows; summer calm. Surface current counter-clockwise along Levant coast.",
+  "sensitivities": "Turtle nesting beaches (Israel, Lebanon, Cyprus, Egypt), deep-sea habitats, cross-border exposure.",
+  "coastal_state": "Israel / Cyprus / Egypt / Lebanon (maritime boundaries disputed)",
+  "dispersant_policy": "National approvals; REMPEC regional guidance.",
+  "nearest_airport_icao": "LCLK",
+  "airport_runway_ft": 9823,
+  "airport_note": "Larnaca.",
+  "route_icao": [
+   "EGMC",
+   "LIRF",
+   "LCLK"
+  ],
+  "route_legs_nm": [
+   753,
+   1085
+  ],
+  "briefing_situation": "A subsea line serving an offshore gas platform has leaked condensate; a sheen and thin slick are visible across several nautical miles. Light product evaporates quickly. Operators request aerial surveillance and a dispersant assessment; actual spraying is likely only for thicker patches.",
+  "analogues": [
+   "Regional risk analysis (Hakai magazine, Levantine drilling)"
+  ],
+  "confidence": "Notional; platform positions area-level only.",
+  "sources": [
+   "https://hakaimagazine.com/news/the-deep-threat-of-levantine-drilling/",
+   "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LIRF": 12801,
+   "LCLK": 9823
+  },
+  "route_note": "Great-circle legs from EGMC (Southend, OSRL 727 base per OSRL TIS) computed from OurAirports coordinates; no winds/ATC routing; overflight permissions unverified. Rome - Larnaca over the Mediterranean (Greece/Turkey/Cyprus FIRs); no Syria/Lebanon overflight.",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "MED-11",
+  "title": "Libyan terminal storage/loading leak",
+  "area_name": "Libya coast: Es Sider / Ras Lanuf (Gulf of Sirte) and Zawiya/Mellitah (west)",
+  "centre_lat": 30.65,
+  "centre_lon": 18.55,
+  "cause_type": "Terminal loading / storage leak under unstable security (access problems)",
+  "oil_type": "Es Sider light sweet crude",
+  "oil_grade": "Es Sider",
+  "dispersibility": "good",
+  "dispersibility_reason": "Light sweet crude; disperses well fresh.",
+  "spill_volume_tonnes": [
+   1000,
+   20000
+  ],
+  "season_weather": "Winter storms in Gulf of Sirte; Ghibli (hot southerly) in spring/summer; strong NW winds drive slicks east.",
+  "sensitivities": "Sirte Gulf coast, seabirds, fisheries; west coast: Zawiya refinery area, Mellitah, Lampedusa/Sicily downstream.",
+  "coastal_state": "Libya (limited public dispersant policy - unverified)",
+  "dispersant_policy": "Not public (unverified); REMPEC support available to Libya as a Barcelona Convention party.",
+  "nearest_airport_icao": "LMML",
+  "airport_runway_ft": 10991,
+  "airport_note": "Practical base outside Libya (Malta ~330 NM to Zawiya). HLLB Benina is nearer for east, subject to security (notional).",
+  "route_icao": [
+   "EGMC",
+   "LFML",
+   "LMML"
+  ],
+  "route_legs_nm": [
+   521,
+   625
+  ],
+  "briefing_situation": "A leak at a Libyan crude storage/loading terminal has released light sweet crude into coastal waters. Security conditions restrict access, so international response is flown from Malta; REMPEC coordinates. Operators request aerial dispersion of offshore slicks before they reach unmanaged shorelines.",
+  "analogues": [
+   "Zawiya spill, May 2025 (S&P Global report)"
+  ],
+  "confidence": "Analogue per press headline; notional specifics.",
+  "sources": [
+   "https://trading.totalenergies.com/wp-content/uploads/2025/11/ES-SIDER.pdf",
+   "https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/052725-oil-spill-south-of-libyas-zawiya-ongoing-amid-tripoli-tensions",
+   "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LFML": 11483,
+   "LMML": 10991
+  },
+  "route_note": "Great-circle legs from EGMC (Southend, OSRL 727 base per OSRL TIS) computed from OurAirports coordinates; no winds/ATC routing; overflight permissions unverified.",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "MED-12",
+  "title": "Suez Canal northern approach collision",
+  "area_name": "Port Said / Suez Canal northern entrance",
+  "centre_lat": 31.35,
+  "centre_lon": 32.4,
+  "cause_type": "Chokepoint traffic collision/grounding in canal convoy",
+  "oil_type": "Heavy crude",
+  "oil_grade": "Kuwait heavy-type crude (analogue)",
+  "dispersibility": "limited",
+  "dispersibility_reason": "Heavy weathered crude, enclosed waters.",
+  "spill_volume_tonnes": [
+   1000,
+   9000
+  ],
+  "season_weather": "Khamsin (spring) dust; NW winds funnel oil southwest; convoy scheduling constraints.",
+  "sensitivities": "Lake Manzala wetlands, Port Said, Nile delta coast, fisheries, Mediterranean entrance.",
+  "coastal_state": "Egypt",
+  "dispersant_policy": "Egypt national authorisation (details unverified); Al Samidoun response information was limited.",
+  "nearest_airport_icao": "HEBA",
+  "airport_runway_ft": 11156,
+  "airport_note": "Borg El Arab, Alexandria (~150 NM); HECA Cairo alternate.",
+  "route_icao": [
+   "EGMC",
+   "LIRF",
+   "HEBA"
+  ],
+  "route_legs_nm": [
+   753,
+   1063
+  ],
+  "briefing_situation": "A laden tanker has collided with a bank/vessel in the northern canal approach and is leaking heavy crude. Convoy traffic is delayed. Authorities request assistance for the open-water extension of the slick moving offshore from Port Said.",
+  "analogues": [
+   "Al Samidoun, Suez Canal, 14 Dec 2004: 160,000 t Kuwait heavy crude on board, 8,600 t spilled (Cedre)"
+  ],
+  "confidence": "Analogue verified.",
+  "sources": [
+   "https://cedre.fr/en/resources/incident-information-sheets/al-samidoun",
+   "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LIRF": 12801,
+   "HEBA": 11156
+  },
+  "route_note": "Great-circle legs from EGMC (Southend, OSRL 727 base per OSRL TIS) computed from OurAirports coordinates; no winds/ATC routing; overflight permissions unverified.",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "ME-01",
+  "title": "Strait of Hormuz TSS collision",
+  "area_name": "Strait of Hormuz traffic separation scheme",
+  "centre_lat": 26.5,
+  "centre_lon": 56.4,
+  "cause_type": "Chokepoint traffic collision",
+  "oil_type": "Gulf crude (Arab Light/Murban/Basrah class)",
+  "oil_grade": "Arab Light / Murban (notional)",
+  "dispersibility": "good",
+  "dispersibility_reason": "Light-to-medium crude; warm water speeds evaporation and weathering; good only early.",
+  "spill_volume_tonnes": [
+   5000,
+   50000
+  ],
+  "season_weather": "Summer NW shamal (June-July) and haze; very high temperatures; winter shamal events; SW monsoon swell reaches Gulf of Oman.",
+  "sensitivities": "Musandam coast (Oman), UAE east coast, coral and mangroves in Gulf of Oman, desalination intakes (UAE/Oman), fisheries.",
+  "coastal_state": "Oman / UAE / Iran (security-sensitive)",
+  "dispersant_policy": "Gulf states use ROPME-approved dispersant lists via MEMAC (Bahrain); decisions national (Kuwait example: case-by-case, >=15 m depth, not near intakes - ITOPF).",
+  "nearest_airport_icao": "OMFJ",
+  "airport_runway_ft": 10007,
+  "airport_note": "Fujairah; OOKB Khasab short; avoid Iranian airfields.",
+  "route_icao": [
+   "EGMC",
+   "LIRF",
+   "HECA",
+   "OBBI",
+   "OMFJ"
+  ],
+  "route_legs_nm": [
+   753,
+   1161,
+   1043,
+   316
+  ],
+  "briefing_situation": "Two tankers have collided in the Strait of Hormuz traffic separation scheme. A laden tanker is leaking crude on a westerly set toward Musandam. MEMAC and Omani/UAE authorities coordinate international support. Airspace and routing restrictions apply; slicks have the best dispersant window in the first 6-12 hours.",
+  "analogues": [
+   "Gulf of Oman tanker incidents; regional ITOPF profile"
+  ],
+  "confidence": "Notional; airspace caveat.",
+  "sources": [
+   "https://www.itopf.org/knowledge-resources/countries-territories-regions/kuwait/",
+   "https://www.itopf.org/fileadmin/uploads/itopf/data/Documents/Country_Profiles/uae.pdf",
+   "https://gcaptain.com/attacks-on-tankers-near-fujairah-a-threat-to-oil-shuttling-trade/"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LIRF": 12801,
+   "HECA": 13124,
+   "OBBI": 12979,
+   "OMFJ": 10007
+  },
+  "route_note": "Routing replaced: the earlier EGCN-LIRF-LCLK(Larnaca)-Gulf legs implied Syria/Iraq overflight. New routing: Rome - Cairo - Gulf over Egyptian and Saudi airspace (Sinai/Gulf of Aqaba, Tabuk/Hail area); no Syria/Iraq overflight. Leg lengths are great-circle computed (OurAirports coordinates); airway routing adds a few percent, still below the 1,400 NM boom range. Overflight/landing permissions not checked (unverified). Fuel stops all >= 6,000 ft.",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "ME-02",
+  "title": "Fujairah anchorage STS spill reaching beaches",
+  "area_name": "Fujairah anchorage and Dibba/Al Aqah coast, Gulf of Oman",
+  "centre_lat": 25.25,
+  "centre_lon": 56.55,
+  "cause_type": "STS transfer area / bunkering hub accident or illegal tank cleaning",
+  "oil_type": "Crude/fuel oil (mixed)",
+  "oil_grade": "Crude or HFO (analogue unidentified)",
+  "dispersibility": "limited",
+  "dispersibility_reason": "Mixed; fresh crude disperses, HFO does not.",
+  "spill_volume_tonnes": [
+   500,
+   10000
+  ],
+  "season_weather": "Winter NE winds push towards UAE east coast; SW monsoon swells (Jun-Sep) increase sea state; very warm water.",
+  "sensitivities": "Beaches and hotels at Al Aqah, Dibba, Khor Fakkan; coral and fisheries; Oman Musandam.",
+  "coastal_state": "UAE / Oman",
+  "dispersant_policy": "UAE: national authorities; ROPME-approved list via MEMAC (unverified detail).",
+  "nearest_airport_icao": "OMFJ",
+  "airport_runway_ft": 10007,
+  "airport_note": "Fujairah International.",
+  "route_icao": [
+   "EGMC",
+   "LIRF",
+   "HECA",
+   "OBBI",
+   "OMFJ"
+  ],
+  "route_legs_nm": [
+   753,
+   1161,
+   1043,
+   316
+  ],
+  "briefing_situation": "Heavy oil has washed ashore along the Fujairah east coast, thought to originate from transfer or tank-cleaning activity at the outer anchorage. Heavy traffic, bunkering and STS activity make the source difficult to identify. UAE agencies clean beaches; aerial surveillance and treatment of remaining offshore slicks are requested.",
+  "analogues": [
+   "Al Aqah spill reaching coast 26 Jan 2018, suspected STS transfer (The National)",
+   "Recent press reports of attacks on tankers near Fujairah (gCaptain; details unverified)"
+  ],
+  "confidence": "Analogue verified.",
+  "sources": [
+   "https://www.thenationalnews.com/uae/environment/oil-transfer-at-sea-may-have-caused-fujairah-spill-1.701281",
+   "https://gcaptain.com/attacks-on-tankers-near-fujairah-a-threat-to-oil-shuttling-trade/",
+   "https://www.itopf.org/fileadmin/uploads/itopf/data/Documents/Country_Profiles/uae.pdf"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LIRF": 12801,
+   "HECA": 13124,
+   "OBBI": 12979,
+   "OMFJ": 10007
+  },
+  "route_note": "Routing replaced: the earlier EGCN-LIRF-LCLK(Larnaca)-Gulf legs implied Syria/Iraq overflight. New routing: Rome - Cairo - Gulf over Egyptian and Saudi airspace (Sinai/Gulf of Aqaba, Tabuk/Hail area); no Syria/Iraq overflight. Leg lengths are great-circle computed (OurAirports coordinates); airway routing adds a few percent, still below the 1,400 NM boom range. Overflight/landing permissions not checked (unverified). Fuel stops all >= 6,000 ft.",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "ME-03",
+  "title": "Ras Tanura export terminal loading spill",
+  "area_name": "Ras Tanura / Juaymah, Saudi Arabian Gulf",
+  "centre_lat": 26.7,
+  "centre_lon": 50.2,
+  "cause_type": "Terminal/SPM loading accident",
+  "oil_type": "Arab Medium/Heavy crude",
+  "oil_grade": "Arab Medium (notional)",
+  "dispersibility": "limited",
+  "dispersibility_reason": "Medium-heavy crude; shallow warm Gulf waters; strong weathering.",
+  "spill_volume_tonnes": [
+   1000,
+   20000
+  ],
+  "season_weather": "NW shamal (summer and winter) with dust; extreme summer temperatures and humidity.",
+  "sensitivities": "Tarut Bay mangroves, seagrass, desalination intakes (Jubail), Bahrain downstream, fisheries.",
+  "coastal_state": "Saudi Arabia",
+  "dispersant_policy": "Saudi/ROPME-MEMAC framework (details unverified).",
+  "nearest_airport_icao": "OEDF",
+  "airport_runway_ft": 13124,
+  "airport_note": "Dammam King Fahd.",
+  "route_icao": [
+   "EGMC",
+   "LIRF",
+   "HECA",
+   "OEDF"
+  ],
+  "route_legs_nm": [
+   753,
+   1161,
+   996
+  ],
+  "briefing_situation": "A loading incident at the Ras Tanura terminal has released crude, drifting southeast under shamal conditions toward Bahrain waters. Desalination intakes are at risk and the national responders request aerial application on offshore patches outside the shallow bays.",
+  "analogues": [
+   "Gulf War spill: Saudi coast was the most affected (Wikipedia)"
+  ],
+  "confidence": "Notional.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gulf_War_oil_spill",
+   "https://www.itopf.org/knowledge-resources/countries-territories-regions/kuwait/"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LIRF": 12801,
+   "HECA": 13124,
+   "OEDF": 13124
+  },
+  "route_note": "Routing replaced: the earlier EGCN-LIRF-LCLK(Larnaca)-Gulf legs implied Syria/Iraq overflight. New routing: Rome - Cairo - Gulf over Egyptian and Saudi airspace (Sinai/Gulf of Aqaba, Tabuk/Hail area); no Syria/Iraq overflight. Leg lengths are great-circle computed (OurAirports coordinates); airway routing adds a few percent, still below the 1,400 NM boom range. Overflight/landing permissions not checked (unverified). Fuel stops all >= 6,000 ft.",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "ME-04",
+  "title": "Kuwait Sea Island loading accident",
+  "area_name": "Mina Al-Ahmadi / Sea Island, Kuwait",
+  "centre_lat": 29.07,
+  "centre_lon": 48.25,
+  "cause_type": "Terminal loading accident (Gulf War analogue scale reference)",
+  "oil_type": "Kuwait export crude",
+  "oil_grade": "Kuwait Blend (medium-heavy sour)",
+  "dispersibility": "limited",
+  "dispersibility_reason": "Medium-heavy; dispersant only in >=15 m of water and away from intakes/fisheries.",
+  "spill_volume_tonnes": [
+   2000,
+   30000
+  ],
+  "season_weather": "Shamal; summer heat; low-visibility dust.",
+  "sensitivities": "Kuwait Bay, Bubiyan Island, mangroves/mudflats, desalination intakes, fisheries; Saudi coast downstream.",
+  "coastal_state": "Kuwait",
+  "dispersant_policy": "Per ITOPF: case-by-case by on-scene commander with EPA; >=15 m depth; not near intakes; ROPME-approved list; MEMAC support.",
+  "nearest_airport_icao": "OKKK",
+  "airport_runway_ft": 11483,
+  "airport_note": "Kuwait International.",
+  "route_icao": [
+   "EGMC",
+   "LIRF",
+   "HECA",
+   "OKKK"
+  ],
+  "route_legs_nm": [
+   753,
+   1161,
+   865
+  ],
+  "briefing_situation": "A loading incident at Sea Island has spilled crude. Prevailing northwesterlies push oil south toward Saudi waters. Kuwait EPA and KOC response teams are deployed; additional aircraft are requested for offshore dispersal in water deeper than 15 m.",
+  "analogues": [
+   "Gulf War oil spill 1991: estimates 4-11 million barrels, mainly Sea Island (Wikipedia, NOAA)"
+  ],
+  "confidence": "Analogue verified.",
+  "sources": [
+   "https://www.itopf.org/knowledge-resources/countries-territories-regions/kuwait/",
+   "https://en.wikipedia.org/wiki/Gulf_War_oil_spill",
+   "https://incidentnews.noaa.gov/incident/6786"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LIRF": 12801,
+   "HECA": 13124,
+   "OKKK": 11483
+  },
+  "route_note": "Routing replaced: the earlier EGCN-LIRF-LCLK(Larnaca)-Gulf legs implied Syria/Iraq overflight. New routing: Rome - Cairo - Gulf over Egyptian and Saudi airspace (Sinai/Gulf of Aqaba, Tabuk/Hail area); no Syria/Iraq overflight. Leg lengths are great-circle computed (OurAirports coordinates); airway routing adds a few percent, still below the 1,400 NM boom range. Overflight/landing permissions not checked (unverified). Fuel stops all >= 6,000 ft.",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "ME-05",
+  "title": "Northern Gulf shallow-water terminal incident",
+  "area_name": "Basrah oil terminal approaches / Khor Al-Amaya",
+  "centre_lat": 29.7,
+  "centre_lon": 48.8,
+  "cause_type": "Offshore terminal/pipeline leak (legacy infrastructure)",
+  "oil_type": "Basrah Medium crude",
+  "oil_grade": "Basrah Medium",
+  "dispersibility": "limited",
+  "dispersibility_reason": "Medium crude but very shallow, turbid waters limit dispersant use; mechanical recovery preferred.",
+  "spill_volume_tonnes": [
+   5000,
+   40000
+  ],
+  "season_weather": "Summer shamal and heat; winter storms; marsh/estuary currents from Shatt al-Arab.",
+  "sensitivities": "Shatt al-Arab marshes, Khor Abdullah mudflats, Bubiyan Island, shrimp fisheries.",
+  "coastal_state": "Iraq (Kuwait/Iran adjacent)",
+  "dispersant_policy": "Limited public information (unverified).",
+  "nearest_airport_icao": "OKKK",
+  "airport_runway_ft": 11483,
+  "airport_note": "Base in Kuwait (~70 NM).",
+  "route_icao": [
+   "EGMC",
+   "LIRF",
+   "HECA",
+   "OKKK"
+  ],
+  "route_legs_nm": [
+   753,
+   1161,
+   865
+  ],
+  "briefing_situation": "A leak at an offshore export pipeline has released Basrah Medium crude into the northern Gulf. The bay is shallow with limited dispersant suitability; the response targets the deeper outer edge of the slick.",
+  "analogues": [
+   "Gulf War spill (Wikipedia)"
+  ],
+  "confidence": "Notional.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gulf_War_oil_spill"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LIRF": 12801,
+   "HECA": 13124,
+   "OKKK": 11483
+  },
+  "route_note": "Routing replaced: the earlier EGCN-LIRF-LCLK(Larnaca)-Gulf legs implied Syria/Iraq overflight. New routing: Rome - Cairo - Gulf over Egyptian and Saudi airspace (Sinai/Gulf of Aqaba, Tabuk/Hail area); no Syria/Iraq overflight. Leg lengths are great-circle computed (OurAirports coordinates); airway routing adds a few percent, still below the 1,400 NM boom range. Overflight/landing permissions not checked (unverified). Fuel stops all >= 6,000 ft.",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "ME-06",
+  "title": "Ageing storage vessel (Safer-type) release",
+  "area_name": "Red Sea off Hodeidah, Yemen",
+  "centre_lat": 15.12,
+  "centre_lon": 42.59,
+  "cause_type": "Ageing FSO / storage tanker structural failure (historical risk, now mitigated)",
+  "oil_type": "Marib-type light crude",
+  "oil_grade": "Marib Light (light crude; API unverified)",
+  "dispersibility": "good",
+  "dispersibility_reason": "Light crude; fresh slicks disperse, but conflict access limits response.",
+  "spill_volume_tonnes": [
+   20000,
+   150000
+  ],
+  "season_weather": "Southern Red Sea: SE winds in winter, northerlies in summer; high temperatures; dust.",
+  "sensitivities": "Coral reefs, mangroves, Hodeidah and Salif ports, fishing communities, desalination, Eritrean Dahlak islands downstream.",
+  "coastal_state": "Yemen (conflict zone)",
+  "dispersant_policy": "Regional PERSGA framework (general knowledge, unverified).",
+  "nearest_airport_icao": "HDAM",
+  "airport_runway_ft": 10335,
+  "airport_note": "Djibouti Ambouli (~230 NM); Jeddah OEJN alternate.",
+  "route_icao": [
+   "EGMC",
+   "LIRF",
+   "HECA",
+   "OEJN",
+   "HDAM"
+  ],
+  "route_legs_nm": [
+   753,
+   1161,
+   657,
+   650
+  ],
+  "briefing_situation": "A deteriorating moored storage tanker holding about 1.1 million barrels is reported to be leaking. The UN and regional states coordinate; access is difficult due to the security situation. This scenario is a notional re-run of a risk that was addressed by the UN-led transfer of the oil in 2023.",
+  "analogues": [
+   "FSO Safer: ~1.14 million barrels; oil transferred July-Aug 2023 (Wikipedia; IMO page)"
+  ],
+  "confidence": "Analogue verified; scenario notional (risk since removed).",
+  "sources": [
+   "https://en.wikipedia.org/wiki/FSO_Safer",
+   "https://www.imo.org/en/mediacentre/hottopics/pages/fso-safer-oil-spill-risk.aspx"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LIRF": 12801,
+   "HECA": 13124,
+   "OEJN": 13123,
+   "HDAM": 10335
+  },
+  "route_note": "Great-circle legs from EGMC (Southend, OSRL 727 base per OSRL TIS) computed from OurAirports coordinates; no winds/ATC routing; overflight permissions unverified. Red Sea: Cairo - Jeddah (Saudi) - Djibouti; keep to the western/mid Red Sea, away from Yemeni airspace near Hodeidah (conflict zone; unverified).",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "ME-07",
+  "title": "Southern Red Sea / Bab-el-Mandeb damaged laden tanker",
+  "area_name": "Southern Red Sea approaches to Bab-el-Mandeb",
+  "centre_lat": 14.28,
+  "centre_lon": 42.31,
+  "cause_type": "Conflict-related tanker damage (historical analogue, factual only)",
+  "oil_type": "Basrah Medium crude",
+  "oil_grade": "Basrah Medium",
+  "dispersibility": "limited",
+  "dispersibility_reason": "Medium crude; good early; hot water weathers quickly.",
+  "spill_volume_tonnes": [
+   5000,
+   60000
+  ],
+  "season_weather": "Prevailing southerly in winter and northerly in summer; high heat; strong currents near the strait.",
+  "sensitivities": "Coral reefs, Hanish islands, Eritrean/Yemeni fisheries, shipping lanes.",
+  "coastal_state": "Yemen / Eritrea / Djibouti",
+  "dispersant_policy": "PERSGA / regional (unverified).",
+  "nearest_airport_icao": "HDAM",
+  "airport_runway_ft": 10335,
+  "airport_note": "Djibouti.",
+  "route_icao": [
+   "EGMC",
+   "LIRF",
+   "HECA",
+   "OEJN",
+   "HDAM"
+  ],
+  "route_legs_nm": [
+   753,
+   1161,
+   657,
+   650
+  ],
+  "briefing_situation": "A laden crude tanker has been damaged and abandoned in the southern Red Sea; fire and loss of propulsion have been reported. Salvage and naval coordination are in progress. Authorities prepare for a possible release of Basrah Medium crude and request pre-positioned aerial dispersant capability.",
+  "analogues": [
+   "MV Sounion, Aug 2024: ~150,000 t Basrah Medium, fire; no confirmed spill per NOAA page"
+  ],
+  "confidence": "Analogue verified.",
+  "sources": [
+   "https://incidentnews.noaa.gov/incident/10842"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LIRF": 12801,
+   "HECA": 13124,
+   "OEJN": 13123,
+   "HDAM": 10335
+  },
+  "route_note": "Great-circle legs from EGMC (Southend, OSRL 727 base per OSRL TIS) computed from OurAirports coordinates; no winds/ATC routing; overflight permissions unverified. Red Sea: Cairo - Jeddah (Saudi) - Djibouti; keep to the western/mid Red Sea, away from Yemeni airspace near Hodeidah (conflict zone; unverified).",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "ME-08",
+  "title": "Gulf of Suez platform / pipeline leak",
+  "area_name": "Gulf of Suez offshore fields (Ras Gharib area)",
+  "centre_lat": 28.4,
+  "centre_lon": 33.0,
+  "cause_type": "Offshore platform/pipeline leak or vessel capsizing",
+  "oil_type": "Suez Blend-type crude",
+  "oil_grade": "Suez Blend (properties unverified)",
+  "dispersibility": "limited",
+  "dispersibility_reason": "Moderate; shallow gulf with reefs limits dispersant use.",
+  "spill_volume_tonnes": [
+   500,
+   8000
+  ],
+  "season_weather": "Strong northerlies funnel down the Gulf of Suez year-round; sandstorms.",
+  "sensitivities": "Ras Mohammed and Sinai coral reefs, Hurghada tourism, Gulf of Suez fisheries.",
+  "coastal_state": "Egypt",
+  "dispersant_policy": "Unverified.",
+  "nearest_airport_icao": "HEGN",
+  "airport_runway_ft": 13171,
+  "airport_note": "Hurghada.",
+  "route_icao": [
+   "EGMC",
+   "LIRF",
+   "HECA",
+   "HEGN"
+  ],
+  "route_legs_nm": [
+   753,
+   1161,
+   217
+  ],
+  "briefing_situation": "A leak in an offshore line in the Gulf of Suez has released crude. Persistent northerly winds drive oil south toward Sinai and Red Sea reefs. Aerial response is requested for the open-water slick.",
+  "analogues": [
+   "Oil vessel capsizing in Gulf of Suez, July 2025 (Euronews headline)"
+  ],
+  "confidence": "Notional.",
+  "sources": [
+   "https://www.euronews.com/2025/07/02/four-dead-after-oil-vessel-capsizes-in-egypts-gulf-of-suez"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LIRF": 12801,
+   "HECA": 13124,
+   "HEGN": 13171
+  },
+  "route_note": "Great-circle legs from EGMC (Southend, OSRL 727 base per OSRL TIS) computed from OurAirports coordinates; no winds/ATC routing; overflight permissions unverified.",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "WA-01",
+  "title": "Bonny Terminal SPM loading release",
+  "area_name": "Bonny Offshore Terminal, Niger Delta",
+  "centre_lat": 4.3,
+  "centre_lon": 7.2,
+  "cause_type": "Terminal/SPM loading accident",
+  "oil_type": "Bonny Light crude",
+  "oil_grade": "Bonny Light (light sweet)",
+  "dispersibility": "good",
+  "dispersibility_reason": "Light sweet crude; waxy fractions can slow effectiveness in cool water, but warm Gulf of Guinea helps early dispersal.",
+  "spill_volume_tonnes": [
+   100,
+   3000
+  ],
+  "season_weather": "West African monsoon (Jun-Sep) brings squalls and swells; harmattan (Dec-Mar) reduces visibility.",
+  "sensitivities": "Niger Delta mangroves, nearshore fisheries, communities, Bonny Island LNG.",
+  "coastal_state": "Nigeria",
+  "dispersant_policy": "Per ITOPF: dispersants permitted only offshore and only from an accepted list; NOSDRA coordinates.",
+  "nearest_airport_icao": "DNPO",
+  "airport_runway_ft": 9843,
+  "airport_note": "Port Harcourt.",
+  "route_icao": [
+   "EGMC",
+   "LPPT",
+   "GCLP",
+   "GOOY",
+   "DIAP",
+   "DNPO"
+  ],
+  "route_legs_nm": [
+   872,
+   722,
+   800,
+   982,
+   651
+  ],
+  "briefing_situation": "An oil sheen has appeared at a loading buoy during export operations and has grown to a slick drifting toward the delta shoreline. The operator and NOSDRA coordinate. Dispersant application is permitted only offshore, so aircraft target slicks beyond the nearshore limit.",
+  "analogues": [
+   "SPDC Bonny terminal sheen, Dec 2024 (AllAfrica)"
+  ],
+  "confidence": "Analogue verified.",
+  "sources": [
+   "https://allafrica.com/stories/202412160394.html",
+   "https://www.itopf.org/knowledge-resources/countries-territories-regions/nigeria/",
+   "https://nairametrics.com/2025/02/05/shell-reports-another-oil-spill-in-niger-delta-over-130-spills-in-2024"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LPPT": 12500,
+   "GCLP": 10171,
+   "GOOY": 11450,
+   "DIAP": 9843,
+   "DNPO": 9843
+  },
+  "route_note": "Great-circle legs from EGMC (Southend, OSRL 727 base per OSRL TIS) computed from OurAirports coordinates; no winds/ATC routing; overflight permissions unverified.",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "WA-02",
+  "title": "Deepwater FPSO riser leak (Bonga-type)",
+  "area_name": "Nigerian deepwater, ~120 km offshore",
+  "centre_lat": 4.6,
+  "centre_lon": 4.5,
+  "cause_type": "Offshore FPSO / loading line leak",
+  "oil_type": "Medium-light crude",
+  "oil_grade": "Bonga (notional properties)",
+  "dispersibility": "good",
+  "dispersibility_reason": "Light-medium crude released offshore; good dispersal when fresh; slicks widespread (the 2011 slick covered ~900 km2).",
+  "spill_volume_tonnes": [
+   1000,
+   6000
+  ],
+  "season_weather": "Monsoon swells; squall lines; harmattan haze Dec-Mar.",
+  "sensitivities": "Offshore fisheries, sea turtles; slick may reach delta coast.",
+  "coastal_state": "Nigeria",
+  "dispersant_policy": "Dispersants permitted offshore from accepted list (ITOPF).",
+  "nearest_airport_icao": "DNPO",
+  "airport_runway_ft": 9843,
+  "airport_note": "Port Harcourt; Lagos DNMM alternate.",
+  "route_icao": [
+   "EGMC",
+   "LPPT",
+   "GCLP",
+   "GOOY",
+   "DIAP",
+   "DNPO"
+  ],
+  "route_legs_nm": [
+   872,
+   722,
+   800,
+   982,
+   651
+  ],
+  "briefing_situation": "A transfer line fault at an FPSO has caused a large offshore release. Production is shut in. The slick is stretched tens of kilometres by current; operator vessels apply dispersant while aircraft are requested for wide-area coverage.",
+  "analogues": [
+   "Bonga 2011: <40,000 bbl, slick ~70 km long, ~923 km2 (Phys.org, SkyTruth); five vessels and two aircraft used"
+  ],
+  "confidence": "Analogue verified.",
+  "sources": [
+   "https://phys.org/news/2011-12-ships-planes-major-shell-oil.html",
+   "https://skytruth.org/2011/12/shell-oil-spill-off-nigeria-how-big/",
+   "https://www.itopf.org/knowledge-resources/countries-territories-regions/nigeria/"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LPPT": 12500,
+   "GCLP": 10171,
+   "GOOY": 11450,
+   "DIAP": 9843,
+   "DNPO": 9843
+  },
+  "route_note": "Great-circle legs from EGMC (Southend, OSRL 727 base per OSRL TIS) computed from OurAirports coordinates; no winds/ATC routing; overflight permissions unverified.",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "WA-03",
+  "title": "Angola Block 17 FPSO offloading buoy release",
+  "area_name": "Angola deepwater Block 17 (Girassol/Dalia area)",
+  "centre_lat": -7.45,
+  "centre_lon": 12.0,
+  "cause_type": "Offshore FPSO offloading accident",
+  "oil_type": "Heavy-medium crude (Dalia-type)",
+  "oil_grade": "Dalia/Girassol (properties unverified)",
+  "dispersibility": "limited",
+  "dispersibility_reason": "Dalia crude is relatively dense; dispersant effectiveness depends on weathering.",
+  "spill_volume_tonnes": [
+   500,
+   8000
+  ],
+  "season_weather": "Dry season (May-Sep) cooler; strong swells from the South Atlantic; Congo River plume.",
+  "sensitivities": "Congo River mouths, mangrove estuaries, fisheries.",
+  "coastal_state": "Angola",
+  "dispersant_policy": "See ITOPF Angola profile.",
+  "nearest_airport_icao": "FNLU",
+  "airport_runway_ft": 12190,
+  "airport_note": "Luanda; new airport FNBJ may be preferred.",
+  "route_icao": [
+   "EGMC",
+   "LPPT",
+   "GCLP",
+   "GOOY",
+   "DIAP",
+   "FOOL",
+   "FNLU"
+  ],
+  "route_legs_nm": [
+   872,
+   722,
+   800,
+   982,
+   850,
+   604
+  ],
+  "briefing_situation": "During offloading to a shuttle tanker, a release of crude occurred at the FPSO loading buoy. A slick extends several kilometres and is drifting offshore. Aerial dispersant application is requested.",
+  "analogues": [
+   "FPSO Dalia, Feb 2008: dispersants sprayed within hours, no shoreline oiling (Cedre)"
+  ],
+  "confidence": "Analogue verified.",
+  "sources": [
+   "https://cedre.fr/en/resources/incident-information-sheets/fpso-dalia",
+   "https://itopf.org/knowledge-resources/countries-territories-regions/angola",
+   "https://skytruth.org/2017/06/oil-leaks-in-angolas-golden-block/"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LPPT": 12500,
+   "GCLP": 10171,
+   "GOOY": 11450,
+   "DIAP": 9843,
+   "FOOL": 9844,
+   "FNLU": 12190
+  },
+  "route_note": "Great-circle legs from EGMC (Southend, OSRL 727 base per OSRL TIS) computed from OurAirports coordinates; no winds/ATC routing; overflight permissions unverified.",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ },
+ {
+  "id": "WA-04",
+  "title": "Ghana offshore FPSO leak",
+  "area_name": "Ghana Tano basin / Jubilee-TEN area",
+  "centre_lat": 4.35,
+  "centre_lon": -2.85,
+  "cause_type": "Offshore FPSO or subsea line leak",
+  "oil_type": "Light sweet crude",
+  "oil_grade": "Jubilee (properties unverified)",
+  "dispersibility": "good",
+  "dispersibility_reason": "Light sweet crude.",
+  "spill_volume_tonnes": [
+   300,
+   4000
+  ],
+  "season_weather": "Monsoon (Jun-Sep) with coastal upwelling; harmattan haze Dec-Mar.",
+  "sensitivities": "Artisanal fisheries (canoe fleet), coastal wetlands, beaches, turtle nesting.",
+  "coastal_state": "Ghana",
+  "dispersant_policy": "Unverified.",
+  "nearest_airport_icao": "DGAA",
+  "airport_runway_ft": 11165,
+  "airport_note": "Accra.",
+  "route_icao": [
+   "EGMC",
+   "LPPT",
+   "GCLP",
+   "GOOY",
+   "DIAP",
+   "DGAA"
+  ],
+  "route_legs_nm": [
+   872,
+   722,
+   800,
+   982,
+   226
+  ],
+  "briefing_situation": "A leak on an FPSO subsea line has released light crude. Ghanaian authorities coordinate with the operator and request aerial dispersal support.",
+  "analogues": [
+   "Bonga 2011 as West African deepwater reference"
+  ],
+  "confidence": "Notional.",
+  "sources": [
+   "https://phys.org/news/2011-12-ships-planes-major-shell-oil.html"
+  ],
+  "disclaimer": "Simulation only - notional data.",
+  "route_stops_min_runway_ft": {
+   "EGMC": 6089,
+   "LPPT": 12500,
+   "GCLP": 10171,
+   "GOOY": 11450,
+   "DIAP": 9843,
+   "DGAA": 11165
+  },
+  "route_note": "Great-circle legs from EGMC (Southend, OSRL 727 base per OSRL TIS) computed from OurAirports coordinates; no winds/ATC routing; overflight permissions unverified.",
+  "airport_runway_verified": true,
+  "airport_runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+  "airport_runway_under_6000_ft": false
+ }
+]

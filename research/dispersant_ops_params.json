@@ -1,0 +1,240 @@
+{
+  "_note": "Defaults for a game simulation. Items marked notional are design choices. Ranges are [min,max] editable.",
+  "aircraft": {
+    "payload_l": 15000,
+    "payload_l_max_editable": 15370,
+    "tanks_count": 7,
+    "spray_altitude_ft": 150,
+    "spray_speed_kt": 150,
+    "reposition_speed_kt": 170,
+    "turn_altitude_ft": 300,
+    "reposition_altitude_ft": 500,
+    "initial_point_altitude_ft": 1000,
+    "swath_width_m": 33.5,
+    "swath_width_m_range": [
+      30,
+      40
+    ],
+    "pump_flow_l_per_min_range": [
+      500,
+      1200
+    ],
+    "endurance_h_max_payload": 3.6,
+    "reserve_h": 1.0,
+    "u_turn_minutes": 4,
+    "transit_speed_kt": 420,
+    "transit_altitude_ft": 30000,
+    "min_runway_ft": 6000,
+    "max_range_nm": 2500,
+    "turnaround_minutes": 60,
+    "turnaround_minutes_range": [
+      45,
+      120
+    ]
+  },
+  "dosage": {
+    "dor_default": 0.05,
+    "dor_range": [
+      0.02,
+      0.1
+    ],
+    "dor_note": "1:20 default; 1:10 to 1:50 range",
+    "reference_slick_thickness_mm": 0.1,
+    "application_rate_l_per_ha": 46.8,
+    "application_rate_l_per_ha_range": [
+      20,
+      70
+    ],
+    "effectiveness_fraction_default": 0.7,
+    "effectiveness_fraction_range": [
+      0.5,
+      0.9
+    ],
+    "droplet_size_um_range": [
+      350,
+      800
+    ]
+  },
+  "sortie": {
+    "area_per_full_load_ha": 320,
+    "area_per_full_load_ha_range": [
+      200,
+      450
+    ],
+    "pass_length_nm": 4,
+    "pass_length_nm_range": [
+      2,
+      6
+    ],
+    "pass_spacing_m": 35,
+    "pass_spacing_m_range": [
+      30,
+      45
+    ],
+    "passes_per_full_load_at_4nm": 13,
+    "time_on_scene_min_full_load": 70,
+    "spotter_checkin_interval_min": 10
+  },
+  "targeting": {
+    "min_bonn_code_to_spray": 3,
+    "preferred_bonn_codes": [
+      3,
+      4,
+      5
+    ],
+    "never_spray_codes": [
+      1,
+      2
+    ],
+    "target_thick_oil_first": true
+  },
+  "bonn_oil_appearance_code": {
+    "1_sheen_thickness_um": [
+      0.04,
+      0.3
+    ],
+    "2_rainbow_thickness_um": [
+      0.3,
+      5
+    ],
+    "3_metallic_thickness_um": [
+      5,
+      50
+    ],
+    "4_discontinuous_true_colour_thickness_um": [
+      50,
+      200
+    ],
+    "5_continuous_true_colour_thickness_um_min": 200,
+    "volume_m3_per_km2_equals_thickness_um": true,
+    "spotter_volume_error_factor_by_code": {
+      "1": 5,
+      "2": 5,
+      "3": 3,
+      "4": 2,
+      "5": 2
+    }
+  },
+  "dispersibility": {
+    "viscosity_full_effect_max_cst": 2000,
+    "viscosity_reduced_max_cst": 5000,
+    "viscosity_zero_effect_cst": 10000,
+    "pour_point_margin_c_min": 5,
+    "pour_point_margin_c_full": 10,
+    "salinity_ppt_min": 20,
+    "emulsion_effectiveness_multiplier": 0.3,
+    "asphaltene_emulsion_risk_pct": 0.5,
+    "nickel_vanadium_emulsion_risk_ppm": 15,
+    "oil_types": {
+      "condensate_group1": {
+        "dispersible": false,
+        "window_h": 0
+      },
+      "diesel_gasoil": {
+        "dispersible": false,
+        "window_h": 0
+      },
+      "light_crude_group2": {
+        "dispersible": true,
+        "window_h": 48,
+        "weathering_k_per_h": 0.04,
+        "v0_cst": 10
+      },
+      "medium_crude_group3": {
+        "dispersible": true,
+        "window_h": 24,
+        "weathering_k_per_h": 0.07,
+        "v0_cst": 60
+      },
+      "ifo180": {
+        "dispersible": true,
+        "window_h": 6,
+        "weathering_k_per_h": 0.05,
+        "v0_cst": 2400,
+        "effectiveness_cap": 0.4
+      },
+      "ifo380_hfo_group4": {
+        "dispersible": false,
+        "window_h": 0,
+        "v0_cst": 6000
+      },
+      "waxy_high_pour_crude": {
+        "dispersible": "only_if_sea_temp_above_pour_point_plus_5c",
+        "window_h": 12
+      }
+    }
+  },
+  "weather": {
+    "wind_max_kt": 25,
+    "wind_max_kt_range": [
+      22,
+      30
+    ],
+    "wind_min_kt_effective": 8,
+    "wind_optimum_kt_range": [
+      8,
+      25
+    ],
+    "sea_state_min_effective_beaufort": 3,
+    "sea_state_max_spray_beaufort": 6,
+    "visibility_min_nm": 3,
+    "ceiling_min_ft": 1000,
+    "daylight_only": true,
+    "heavy_rain_abort": true,
+    "fog_abort": true
+  },
+  "regulatory": {
+    "regime_default": "UK",
+    "uk_min_water_depth_m": 20,
+    "uk_buffer_nm_from_shallow": 1,
+    "us_zone_depth_m": 10,
+    "us_zone_distance_nm": 3,
+    "us_zone_rule": "farther_of_depth_contour_or_distance",
+    "game_min_distance_from_shore_nm_range": [
+      1,
+      12
+    ],
+    "authority_approval_delay_min": 60,
+    "authority_approval_delay_min_range": [
+      0,
+      240
+    ],
+    "no_spray_zones_buffer_nm": 1,
+    "freshwater_forbidden": true
+  },
+  "safety": {
+    "vessel_standoff_upwind_yd": 300,
+    "spotter_above_sprayer_ft": 500,
+    "spotter_above_sprayer_ft_range": [
+      300,
+      1000
+    ],
+    "observer_altitude_ft_range": [
+      200,
+      300
+    ],
+    "observer_angle_deg": 30
+  },
+  "timeline": {
+    "wheels_up_after_alert_h": 4,
+    "wheels_up_after_alert_h_range": [
+      2,
+      8
+    ],
+    "backup_aircraft_h": 48,
+    "onscene_arrival_offshore_h_range": [
+      4,
+      8
+    ],
+    "smart_tier2_post_spray_delay_min_range": [
+      15,
+      20
+    ],
+    "observation_log_times_h": [
+      2,
+      6,
+      24
+    ]
+  },
+  "confidence": "Fields not directly stated in a source (sortie.*, timeline.wheels_up, weathering_k, spotter alt, oil window_h, error factors) are notional."
+}

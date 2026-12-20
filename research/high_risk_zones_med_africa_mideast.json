@@ -1,0 +1,79 @@
+[
+  {
+    "zone": "Strait of Gibraltar / Alboran Sea",
+    "why": "Very high TSS traffic with crossing ferries, strong tides/currents and Levante fog; Algeciras is a major bunkering hub (Sea Spirit/Hesperus collision 1990).",
+    "sources": [
+      "https://incidentnews.noaa.gov/incident/6754",
+      "https://www.consumer.es/?p=35522"
+    ]
+  },
+  {
+    "zone": "Sicily Channel / Malta STS area",
+    "why": "Main E-W and N-S crossing lanes, regular STS transfers, ageing tankers, no TSS everywhere; proximity to Libya.",
+    "sources": [
+      "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants"
+    ]
+  },
+  {
+    "zone": "Turkish Straits (Bosphorus/Dardanelles)",
+    "why": "Narrow bends, heavy crude traffic, strong currents; Independenta 1979 collision.",
+    "sources": [
+      "https://itopf.org/in-action/case-studies/independenta-bosphorus-turkey-1979"
+    ]
+  },
+  {
+    "zone": "Suez Canal approaches (Port Said / Suez)",
+    "why": "Convoy traffic, tanker breakdowns and collisions (Al Samidoun 2004).",
+    "sources": [
+      "https://cedre.fr/en/resources/incident-information-sheets/al-samidoun",
+      "https://www.marinelink.com/news/security-concerns-suez-oil-rise-tanker-541670"
+    ]
+  },
+  {
+    "zone": "Strait of Hormuz TSS",
+    "why": "About a fifth of world oil trade (general knowledge, unverified here); dense traffic and security constraints.",
+    "sources": [
+      "https://gcaptain.com/attacks-on-tankers-near-fujairah-a-threat-to-oil-shuttling-trade/"
+    ]
+  },
+  {
+    "zone": "Fujairah / Khor Fakkan STS and bunkering",
+    "why": "One of the world's largest bunkering/anchorage hubs; 2018 Al Aqah spill.",
+    "sources": [
+      "https://www.thenationalnews.com/uae/environment/oil-transfer-at-sea-may-have-caused-fujairah-spill-1.701281"
+    ]
+  },
+  {
+    "zone": "Bab-el-Mandeb / southern Red Sea",
+    "why": "Conflict-related tanker damage (Sounion 2024), limited access, ageing tonnage.",
+    "sources": [
+      "https://incidentnews.noaa.gov/incident/10842",
+      "https://www.imo.org/en/mediacentre/hottopics/pages/fso-safer-oil-spill-risk.aspx"
+    ]
+  },
+  {
+    "zone": "Niger Delta (Bonny, Forcados) and offshore FPSOs",
+    "why": "Terminal sheen events, many spills; offshore-only dispersant policy.",
+    "sources": [
+      "https://nairametrics.com/2025/02/05/shell-reports-another-oil-spill-in-niger-delta-over-130-spills-in-2024",
+      "https://allafrica.com/stories/202412160394.html",
+      "https://www.itopf.org/knowledge-resources/countries-territories-regions/nigeria/"
+    ]
+  },
+  {
+    "zone": "Angola Block 17 FPSO cluster",
+    "why": "Several FPSOs with offloading buoys; Dalia 2008 and later leak reports.",
+    "sources": [
+      "https://cedre.fr/en/resources/incident-information-sheets/fpso-dalia",
+      "https://skytruth.org/2017/06/oil-leaks-in-angolas-golden-block/"
+    ]
+  },
+  {
+    "zone": "Northern Gulf (Kuwait/Basrah)",
+    "why": "Shallow, sensitive; dispersant depth limit; Gulf War legacy.",
+    "sources": [
+      "https://www.itopf.org/knowledge-resources/countries-territories-regions/kuwait/",
+      "https://en.wikipedia.org/wiki/Gulf_War_oil_spill"
+    ]
+  }
+]

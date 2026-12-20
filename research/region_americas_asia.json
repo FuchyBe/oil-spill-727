@@ -1,0 +1,2596 @@
+{
+ "scenarios": [
+  {
+   "id": "am_gom_mc_blowout",
+   "title": "Deepwater subsea blowout, Mississippi Canyon",
+   "area": "Gulf of Mexico, northern deepwater",
+   "lat": 28.74,
+   "lon": -88.37,
+   "cause_type": "deepwater_blowout",
+   "oil_type": "Light sweet Gulf crude (~35-40 API, notional); fresh oil + gas",
+   "dispersibility": "good",
+   "dispersibility_reason": "Light, low-viscosity, low-asphaltene crude disperses well when fresh; windows narrow as it weathers/emulsifies",
+   "volume_tonnes_min": 20000,
+   "volume_tonnes_max": 300000,
+   "volume_note": "cumulative over weeks; Deepwater Horizon: NOAA lists 3.19 M bbl (133.98 M gal) for US waters; US government estimate ~4.9 M bbl released from the well over 87 days (800,000 bbl captured) = roughly 430,000-670,000 t (tonnes converted at ~7.3 bbl/t, my approximation); scenario range notional",
+   "season_weather": "Hurricane season Jun-Nov; Loop Current eddies can carry slicks east/south; summer calm gives good spraying windows",
+   "sensitivities": "Deep-sea corals, Louisiana marsh/Chandeleur, shrimp/oyster grounds, Loop Current to Florida Keys",
+   "dispersant_policy": "US NCP: dispersant use needs OSC authorization with RRT consultation; regional RRT pre-authorization zones exist offshore (distance/depth thresholds unverified in this session). Subpart J requires monitoring for major/subsurface use",
+   "nearest_airport_icao": "KMSY",
+   "nearest_airport_name": "Louis Armstrong New Orleans",
+   "runway_ft_approx": 10104,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "BIKF",
+     "BGBW",
+     "CYYR",
+     "CYHZ",
+     "KJFK",
+     "KMSY"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "BIKF",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BIKF",
+      "to": "BGBW",
+      "nm": 650,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BGBW",
+      "to": "CYYR",
+      "nm": 675,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYYR",
+      "to": "CYHZ",
+      "nm": 521,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYHZ",
+      "to": "KJFK",
+      "nm": 519,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "KJFK",
+      "to": "KMSY",
+      "nm": 1027,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 4435,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 20.2,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "BIKF": 10056,
+     "BGBW": 6004,
+     "CYYR": 11046,
+     "CYHZ": 10500,
+     "KJFK": 14511,
+     "KMSY": 10104
+    }
+   },
+   "briefing_situation": "A drilling rig working a deepwater prospect in the northern Gulf has lost well control. A subsea plume is feeding a surface slick that is spreading in a light south-easterly flow, and a floating sheen is already within a day's drift of fishing grounds. The unified command has asked for aerial dispersant sorties against the thickest fresh oil while source-control is prepared. Your sortie window is limited by daylight, a developing sea breeze and coordination with other spray and surveillance aircraft in the response area.",
+   "source_urls": [
+    "https://en.wikipedia.org/wiki/Deepwater_Horizon_oil_spill",
+    "https://www.epa.gov/system/files/documents/2023-06/FACT%20SHEET%20-%20NCP%20Subpart%20J_508v3.pdf",
+    "https://admin.osrl.com/globalassets/technical-information-sheets/wide-area-aerial-dispersant-service-b727-tis.pdf",
+    "https://response.restoration.noaa.gov/node/1385",
+    "https://www.pbs.org/newshour/science/new-estimate-puts-oil-leak-at-49-million-barrels"
+   ],
+   "historical_analogue": "Deepwater Horizon 2010",
+   "confidence": "medium (DWH volumes verified: NOAA ORR and PBS/government estimate; tonne conversion approximate)",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "am_gom_loop_spm",
+   "title": "LOOP single-point-mooring hose failure",
+   "area": "Gulf of Mexico, offshore Louisiana (LOOP)",
+   "lat": 28.89,
+   "lon": -90.03,
+   "cause_type": "terminal_spm",
+   "oil_type": "Medium sour crude (~30 API, notional)",
+   "dispersibility": "good",
+   "dispersibility_reason": "Medium crude, fresh, offshore, warm water; disperses well in first 24-48 h",
+   "volume_tonnes_min": 500,
+   "volume_tonnes_max": 5000,
+   "volume_note": "notional",
+   "season_weather": "Winter fronts bring sudden wind shifts; summer thunderstorms and hurricanes",
+   "sensitivities": "Barataria/Timbalier marshes, barrier islands, Grand Isle, Fourchon port facilities",
+   "dispersant_policy": "US NCP/RRT VI offshore pre-authorization concept applies beyond a minimum distance/depth (unverified)",
+   "nearest_airport_icao": "KMSY",
+   "nearest_airport_name": "Louis Armstrong New Orleans",
+   "runway_ft_approx": 10104,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "BIKF",
+     "BGBW",
+     "CYYR",
+     "CYHZ",
+     "KJFK",
+     "KMSY"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "BIKF",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BIKF",
+      "to": "BGBW",
+      "nm": 650,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BGBW",
+      "to": "CYYR",
+      "nm": 675,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYYR",
+      "to": "CYHZ",
+      "nm": 521,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYHZ",
+      "to": "KJFK",
+      "nm": 519,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "KJFK",
+      "to": "KMSY",
+      "nm": 1027,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 4435,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 20.2,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "BIKF": 10056,
+     "BGBW": 6004,
+     "CYYR": 11046,
+     "CYHZ": 10500,
+     "KJFK": 14511,
+     "KMSY": 10104
+    }
+   },
+   "briefing_situation": "During VLCC offloading at a deepwater single-point mooring about 20 NM off the Louisiana coast, a floating hose string has parted and crude is leaking before pumps were stopped. A slick of several kilometres is drifting north-west toward the barrier islands in light winds. Response contractors are mobilising vessels; aerial dispersant is requested to treat the thick core before it reaches the 3 NM line and shallow water.",
+   "source_urls": [
+    "https://www.epa.gov/system/files/documents/2023-06/FACT%20SHEET%20-%20NCP%20Subpart%20J_508v3.pdf",
+    "https://admin.osrl.com/globalassets/technical-information-sheets/wide-area-aerial-dispersant-service-b727-tis.pdf"
+   ],
+   "historical_analogue": "US Gulf terminal casualties (generic)",
+   "confidence": "low-medium (notional site; LOOP offshore location approximate)",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "am_houston_ship_channel",
+   "title": "Tanker collision, Galveston Bay approaches",
+   "area": "Texas coast, Houston Ship Channel entrance",
+   "lat": 29.33,
+   "lon": -94.62,
+   "cause_type": "tanker_collision",
+   "oil_type": "Mixed: heavy bunker/HFO plus part-cargo crude or condensate",
+   "dispersibility": "limited",
+   "dispersibility_reason": "Shallow, turbid bay water and HFO fraction reduce dispersant effectiveness; use mostly outside the bay",
+   "volume_tonnes_min": 500,
+   "volume_tonnes_max": 6000,
+   "volume_note": "notional; Texas City Y 2014 bunker spill was a few hundred tonnes (recalled)",
+   "season_weather": "Spring fog closures of the channel; Gulf fronts; hurricane season",
+   "sensitivities": "Galveston Bay oyster reefs, bird rookeries on spoil islands, Bolivar Peninsula beaches",
+   "dispersant_policy": "Nearshore/bay: dispersant normally not pre-authorized; case-by-case OSC approval (unverified)",
+   "nearest_airport_icao": "KHOU",
+   "nearest_airport_name": "Houston Hobby",
+   "runway_ft_approx": 7602,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "BIKF",
+     "BGBW",
+     "CYYR",
+     "CYHZ",
+     "KJFK",
+     "KHOU"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "BIKF",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BIKF",
+      "to": "BGBW",
+      "nm": 650,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BGBW",
+      "to": "CYYR",
+      "nm": 675,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYYR",
+      "to": "CYHZ",
+      "nm": 521,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYHZ",
+      "to": "KJFK",
+      "nm": 519,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "KJFK",
+      "to": "KHOU",
+      "nm": 1240,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 4648,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 21.0,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "BIKF": 10056,
+     "BGBW": 6004,
+     "CYYR": 11046,
+     "CYHZ": 10500,
+     "KJFK": 14511,
+     "KHOU": 7602
+    }
+   },
+   "briefing_situation": "Two vessels have collided in fog at the entrance to the Houston Ship Channel and a tanker's cargo and bunker tanks are open. Oil is moving out of the channel with the ebb and toward Bolivar Roads. Most of it is inside waters where dispersants are rarely approved, so aerial spraying is limited to the offshore edge of the slick while booming and skimming protect the bay. The planner must decide where spraying is permitted and where it is not.",
+   "source_urls": [
+    "https://www.epa.gov/system/files/documents/2023-06/FACT%20SHEET%20-%20NCP%20Subpart%20J_508v3.pdf"
+   ],
+   "historical_analogue": "Houston Ship Channel collisions",
+   "confidence": "low (notional)",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "am_campeche_blowout",
+   "title": "Shallow-water blowout, Campeche Sound",
+   "area": "Southern Gulf of Mexico, Mexico",
+   "lat": 19.4,
+   "lon": -92.32,
+   "cause_type": "shallow_blowout",
+   "oil_type": "Medium crude (~22-30 API, notional); Maya-like heavier components",
+   "dispersibility": "limited",
+   "dispersibility_reason": "Medium-heavy crude with higher viscosity and emulsification; dispersants help in first hours only",
+   "volume_tonnes_min": 10000,
+   "volume_tonnes_max": 100000,
+   "volume_note": "Ixtoc I: ~126 M gal (~3.0 M bbl) released 3 Jun 1979-23 Mar 1980 (WHOI, NOAA) = roughly 410,000 t (converted at ~7.3 bbl/t, my approximation); scenario notional",
+   "season_weather": "Hurricane/northers season; hot summers",
+   "sensitivities": "Laguna de Terminos, mangroves, sea-turtle nesting beaches (Mexico and Texas)",
+   "dispersant_policy": "Mexico dispersant policy unverified; Pemex is lead operator",
+   "nearest_airport_icao": "MMVR",
+   "nearest_airport_name": "Villahermosa",
+   "runway_ft_approx": 7874,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "BIKF",
+     "BGBW",
+     "CYYR",
+     "CYHZ",
+     "KJFK",
+     "KMSY",
+     "MMVR"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "BIKF",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BIKF",
+      "to": "BGBW",
+      "nm": 650,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BGBW",
+      "to": "CYYR",
+      "nm": 675,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYYR",
+      "to": "CYHZ",
+      "nm": 521,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYHZ",
+      "to": "KJFK",
+      "nm": 519,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "KJFK",
+      "to": "KMSY",
+      "nm": 1027,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "KMSY",
+      "to": "MMVR",
+      "nm": 727,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 5162,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 23.6,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "BIKF": 10056,
+     "BGBW": 6004,
+     "CYYR": 11046,
+     "CYHZ": 10500,
+     "KJFK": 14511,
+     "KMSY": 10104,
+     "MMVR": 7874
+    }
+   },
+   "briefing_situation": "A production-platform well in the Campeche Sound has blown out. Surface oil of medium weight is already forming mousse and moving west with the prevailing current. International support has been requested; the 727 would fly spray sorties in the first days while heavier mousse is handled by vessels. Cross-border drift toward Texas is a political and planning factor.",
+   "source_urls": [
+    "https://en.wikipedia.org/wiki/Ixtoc_I_oil_spill",
+    "https://admin.osrl.com/globalassets/technical-information-sheets/wide-area-aerial-dispersant-service-b727-tis.pdf",
+    "https://www.whoi.edu/oil/ixtoc-I",
+    "https://response.restoration.noaa.gov/node/1385"
+   ],
+   "historical_analogue": "Ixtoc I 1979",
+   "confidence": "low (Mexican policy not researched)",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "am_gom_hurricane_infra",
+   "title": "Hurricane damage to platforms and pipelines",
+   "area": "Northern Gulf of Mexico shelf",
+   "lat": 29.0,
+   "lon": -89.5,
+   "cause_type": "hurricane_damage",
+   "oil_type": "Mixed condensate/crude from multiple points",
+   "dispersibility": "good",
+   "dispersibility_reason": "Mostly fresh, light-to-medium crude and condensate",
+   "volume_tonnes_min": 500,
+   "volume_tonnes_max": 10000,
+   "volume_note": "notional; Katrina/Rita 2005 produced many spill points (recalled)",
+   "season_weather": "Peak Aug-Oct; spills appear after storm passage with debris and damaged helidecks",
+   "sensitivities": "Marshes, Chandeleur Islands, commercial fisheries",
+   "dispersant_policy": "US NCP OSC authorization; offshore pre-authorization zones (unverified)",
+   "nearest_airport_icao": "KMSY",
+   "nearest_airport_name": "Louis Armstrong New Orleans",
+   "runway_ft_approx": 10104,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "BIKF",
+     "BGBW",
+     "CYYR",
+     "CYHZ",
+     "KJFK",
+     "KMSY"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "BIKF",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BIKF",
+      "to": "BGBW",
+      "nm": 650,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BGBW",
+      "to": "CYYR",
+      "nm": 675,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYYR",
+      "to": "CYHZ",
+      "nm": 521,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYHZ",
+      "to": "KJFK",
+      "nm": 519,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "KJFK",
+      "to": "KMSY",
+      "nm": 1027,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 4435,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 20.2,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "BIKF": 10056,
+     "BGBW": 6004,
+     "CYYR": 11046,
+     "CYHZ": 10500,
+     "KJFK": 14511,
+     "KMSY": 10104
+    }
+   },
+   "briefing_situation": "After a major hurricane crossed the shelf, aerial surveys show multiple sheens near damaged platforms and a ruptured pipeline. No single source dominates but several slicks total thousands of tonnes and the storm surge has left airfields debris-strewn. Aerial dispersant is requested on the larger offshore slicks; the planner must account for airport closures and residual winds.",
+   "source_urls": [
+    "https://www.epa.gov/system/files/documents/2023-06/FACT%20SHEET%20-%20NCP%20Subpart%20J_508v3.pdf"
+   ],
+   "historical_analogue": "Katrina/Rita 2005, Ida 2021 (analogues)",
+   "confidence": "low-medium",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "am_bahamas_gb",
+   "title": "Hurricane-damaged tank farm, Grand Bahama",
+   "area": "Bahamas, north shore of Grand Bahama",
+   "lat": 26.62,
+   "lon": -78.37,
+   "cause_type": "terminal_hurricane",
+   "oil_type": "Crude/condensate and fuel from storage tanks (notional)",
+   "dispersibility": "limited",
+   "dispersibility_reason": "Mix of fuels; shallow coastal water and reef flats",
+   "volume_tonnes_min": 200,
+   "volume_tonnes_max": 3000,
+   "volume_note": "notional; Dorian 2019 tank-farm release volumes unverified",
+   "season_weather": "Hurricane season Jun-Nov; storm surge flooding",
+   "sensitivities": "Coral reefs, mangrove creeks, Lucayan National Park",
+   "dispersant_policy": "Bahamas dispersant policy unverified",
+   "nearest_airport_icao": "MYGF",
+   "nearest_airport_name": "Grand Bahama International",
+   "runway_ft_approx": 11019,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "BIKF",
+     "BGBW",
+     "CYYR",
+     "CYHZ",
+     "KJFK",
+     "KMIA",
+     "MYGF"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "BIKF",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BIKF",
+      "to": "BGBW",
+      "nm": 650,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BGBW",
+      "to": "CYYR",
+      "nm": 675,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYYR",
+      "to": "CYHZ",
+      "nm": 521,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYHZ",
+      "to": "KJFK",
+      "nm": 519,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "KJFK",
+      "to": "KMIA",
+      "nm": 949,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "KMIA",
+      "to": "MYGF",
+      "nm": 97,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 4454,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 21.0,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "BIKF": 10056,
+     "BGBW": 6004,
+     "CYYR": 11046,
+     "CYHZ": 10500,
+     "KJFK": 14511,
+     "KMIA": 13016,
+     "MYGF": 11019
+    }
+   },
+   "briefing_situation": "A category-4 hurricane has stalled over Grand Bahama and surge has flooded a large oil terminal. Tank damage has released oil into creeks and nearshore waters. Most oil is in very shallow water where dispersants are doubtful, and the airport is only now reopening. The 727 may be tasked with offshore slicks and aerial surveillance.",
+   "source_urls": [
+    "https://en.wikipedia.org/wiki/Hurricane_Dorian"
+   ],
+   "historical_analogue": "Hurricane Dorian 2019",
+   "confidence": "low (volumes unverified)",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "am_statia_sts",
+   "title": "Ship-to-ship transfer leak, St Eustatius",
+   "area": "Eastern Caribbean, St Eustatius",
+   "lat": 17.48,
+   "lon": -62.98,
+   "cause_type": "sts_terminal",
+   "oil_type": "Crude or heavy fuel oil, transshipment (notional)",
+   "dispersibility": "good_to_limited",
+   "dispersibility_reason": "Depends on cargo; fresh medium crude disperses well, HFO does not",
+   "volume_tonnes_min": 1000,
+   "volume_tonnes_max": 20000,
+   "volume_note": "notional",
+   "season_weather": "Trade winds 15-25 kt; hurricane season",
+   "sensitivities": "Statia Marine Park coral reefs, turtle nesting, St Kitts/Saba/St Barts",
+   "dispersant_policy": "Local/Dutch Caribbean policy unverified",
+   "nearest_airport_icao": "TNCM",
+   "nearest_airport_name": "Princess Juliana, St Maarten",
+   "runway_ft_approx": 7546,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "BIKF",
+     "BGBW",
+     "CYYR",
+     "CYHZ",
+     "KJFK",
+     "KMIA",
+     "TNCM"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "BIKF",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BIKF",
+      "to": "BGBW",
+      "nm": 650,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BGBW",
+      "to": "CYYR",
+      "nm": 675,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYYR",
+      "to": "CYHZ",
+      "nm": 521,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYHZ",
+      "to": "KJFK",
+      "nm": 519,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "KJFK",
+      "to": "KMIA",
+      "nm": 949,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "KMIA",
+      "to": "TNCM",
+      "nm": 1063,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 5420,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 24.6,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "BIKF": 10056,
+     "BGBW": 6004,
+     "CYYR": 11046,
+     "CYHZ": 10500,
+     "KJFK": 14511,
+     "KMIA": 13016,
+     "TNCM": 7546
+    }
+   },
+   "briefing_situation": "A hose coupling has failed during a ship-to-ship transfer of crude near the St Eustatius terminal, releasing oil before emergency shutdown. Trade winds are driving the slick west toward Saba and St Kitts reefs. St Maarten is the only nearby airport with a runway suitable for the 727.",
+   "source_urls": [
+    "https://admin.osrl.com/globalassets/technical-information-sheets/wide-area-aerial-dispersant-service-b727-tis.pdf"
+   ],
+   "historical_analogue": "Caribbean transshipment risk (generic)",
+   "confidence": "low-medium (notional)",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "am_aruba_bunker",
+   "title": "Bunkering collision off Aruba",
+   "area": "Southern Caribbean, Aruba and Curacao",
+   "lat": 12.5,
+   "lon": -70.02,
+   "cause_type": "bunkering_collision",
+   "oil_type": "IFO/HFO bunker",
+   "dispersibility": "poor",
+   "dispersibility_reason": "Heavy bunker fuel; high viscosity, dispersant ineffective unless fresh and warm",
+   "volume_tonnes_min": 300,
+   "volume_tonnes_max": 3000,
+   "volume_note": "notional",
+   "season_weather": "Easterly trade winds, calm west-coast lee",
+   "sensitivities": "Coral reefs, mangroves at Spaans Lagoen, tourism beaches",
+   "dispersant_policy": "Local policy unverified",
+   "nearest_airport_icao": "TNCA",
+   "nearest_airport_name": "Aruba Reina Beatrix",
+   "runway_ft_approx": 9000,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "BIKF",
+     "BGBW",
+     "CYYR",
+     "CYHZ",
+     "KJFK",
+     "KMIA",
+     "TNCA"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "BIKF",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BIKF",
+      "to": "BGBW",
+      "nm": 650,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BGBW",
+      "to": "CYYR",
+      "nm": 675,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYYR",
+      "to": "CYHZ",
+      "nm": 521,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYHZ",
+      "to": "KJFK",
+      "nm": 519,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "KJFK",
+      "to": "KMIA",
+      "nm": 949,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "KMIA",
+      "to": "TNCA",
+      "nm": 987,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 5344,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 24.3,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "BIKF": 10056,
+     "BGBW": 6004,
+     "CYYR": 11046,
+     "CYHZ": 10500,
+     "KJFK": 14511,
+     "KMIA": 13016,
+     "TNCA": 9000
+    }
+   },
+   "briefing_situation": "A bunkering barge and a tanker have collided in the lee of the island and fuel oil is spreading north along the tourist coast. The oil is heavy and sticky, so aerial dispersant has little value; the 727 is more useful for spotting and tracking slicks. This scenario demonstrates a case where the planner should flag dispersant as poorly suited.",
+   "source_urls": [
+    "https://www.itopf.org/in-action/case-studies/gulfstream-trinidad-and-tobago-2024/"
+   ],
+   "historical_analogue": "Trinidad 2024 (analogue for HFO)",
+   "confidence": "medium",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "am_trinidad_tobago",
+   "title": "Barge capsize, heavy fuel oil, Tobago",
+   "area": "Trinidad and Tobago, Tobago southwest",
+   "lat": 11.18,
+   "lon": -60.77,
+   "cause_type": "barge_capsize",
+   "oil_type": "Heavy fuel oil",
+   "dispersibility": "poor",
+   "dispersibility_reason": "HFO is persistent and viscous",
+   "volume_tonnes_min": 1000,
+   "volume_tonnes_max": 5000,
+   "volume_note": "IOPC estimated 4,652 t in the 2024 Gulfstream case",
+   "season_weather": "Swell and trade winds; hurricane season edge",
+   "sensitivities": "Buccoo Reef, Bon Accord lagoon, Tobago shoreline tourism",
+   "dispersant_policy": "Local policy unverified",
+   "nearest_airport_icao": "TTPP",
+   "nearest_airport_name": "Piarco, Trinidad",
+   "runway_ft_approx": 10500,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "BIKF",
+     "BGBW",
+     "CYYR",
+     "CYHZ",
+     "KJFK",
+     "KMIA",
+     "TNCM",
+     "TTPP"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "BIKF",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BIKF",
+      "to": "BGBW",
+      "nm": 650,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BGBW",
+      "to": "CYYR",
+      "nm": 675,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYYR",
+      "to": "CYHZ",
+      "nm": 521,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYHZ",
+      "to": "KJFK",
+      "nm": 519,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "KJFK",
+      "to": "KMIA",
+      "nm": 949,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "KMIA",
+      "to": "TNCM",
+      "nm": 1063,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "TNCM",
+      "to": "TTPP",
+      "nm": 459,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 5879,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 27.0,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "BIKF": 10056,
+     "BGBW": 6004,
+     "CYYR": 11046,
+     "CYHZ": 10500,
+     "KJFK": 14511,
+     "KMIA": 13016,
+     "TNCM": 7546,
+     "TTPP": 10500
+    }
+   },
+   "briefing_situation": "A tug-barge unit carrying heavy fuel oil has capsized off Tobago. The oil is leaking and drifting to the shore; dispersant is not suitable for HFO. The response is dominated by shoreline clean-up, wreck salvage and logistics.",
+   "source_urls": [
+    "https://www.itopf.org/in-action/case-studies/gulfstream-trinidad-and-tobago-2024/"
+   ],
+   "historical_analogue": "Gulfstream 2024",
+   "confidence": "high (ITOPF fetched)",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "am_venezuela_paraguana",
+   "title": "Refinery terminal release, Paraguana",
+   "area": "Gulf of Venezuela, Paraguana Peninsula",
+   "lat": 11.74,
+   "lon": -70.22,
+   "cause_type": "terminal_failure",
+   "oil_type": "Medium/heavy crude (notional)",
+   "dispersibility": "limited",
+   "dispersibility_reason": "Heavier crude, warm water; limited effectiveness",
+   "volume_tonnes_min": 500,
+   "volume_tonnes_max": 10000,
+   "volume_note": "notional; access and sanctions constraints",
+   "season_weather": "Strong east winds; hurricane belt margin",
+   "sensitivities": "Mangroves, reefs, flamingo wetlands",
+   "dispersant_policy": "Venezuela dispersant policy unverified",
+   "nearest_airport_icao": "SVJC",
+   "nearest_airport_name": "Josefa Camejo, Paraguana",
+   "runway_ft_approx": 9186,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "BIKF",
+     "BGBW",
+     "CYYR",
+     "CYHZ",
+     "KJFK",
+     "KMIA",
+     "TNCA",
+     "SVJC"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "BIKF",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BIKF",
+      "to": "BGBW",
+      "nm": 650,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BGBW",
+      "to": "CYYR",
+      "nm": 675,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYYR",
+      "to": "CYHZ",
+      "nm": 521,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYHZ",
+      "to": "KJFK",
+      "nm": 519,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "KJFK",
+      "to": "KMIA",
+      "nm": 949,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "KMIA",
+      "to": "TNCA",
+      "nm": 987,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "TNCA",
+      "to": "SVJC",
+      "nm": 44,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 5388,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 25.2,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "BIKF": 10056,
+     "BGBW": 6004,
+     "CYYR": 11046,
+     "CYHZ": 10500,
+     "KJFK": 14511,
+     "KMIA": 13016,
+     "TNCA": 9000,
+     "SVJC": 9186
+    }
+   },
+   "briefing_situation": "A leak at a large refinery export terminal has produced an oil slick in the Gulf of Venezuela that is moving onto the Paraguana coast. Sanctions, airspace and permissions may complicate any foreign aircraft deployment. Treat as a political-access exercise in the planner.",
+   "source_urls": [
+    "https://admin.osrl.com/globalassets/technical-information-sheets/wide-area-aerial-dispersant-service-b727-tis.pdf"
+   ],
+   "historical_analogue": "Venezuela terminal spills (generic)",
+   "confidence": "low",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "am_guyana_stabroek",
+   "title": "FPSO riser or offloading leak, Stabroek Block",
+   "area": "Offshore Guyana (Stabroek) and Suriname Block 58 region",
+   "lat": 7.6,
+   "lon": -57.3,
+   "cause_type": "fpso_riser_offloading",
+   "oil_type": "Light sweet crude (~32 API)",
+   "dispersibility": "good",
+   "dispersibility_reason": "Light, low-wax crude; warm tropical water",
+   "volume_tonnes_min": 500,
+   "volume_tonnes_max": 25000,
+   "volume_note": "notional",
+   "season_weather": "Guiana Current 1-2 kt NW; ITCZ squalls, little hurricane risk",
+   "sensitivities": "Mangrove coast, turtle nesting, Shell Beach, fisheries",
+   "dispersant_policy": "Guyana EPA/operator OSRP includes dispersant planning (unverified details)",
+   "nearest_airport_icao": "SYCJ",
+   "nearest_airport_name": "Cheddi Jagan, Georgetown",
+   "runway_ft_approx": 11023,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "BIKF",
+     "BGBW",
+     "CYYR",
+     "CYHZ",
+     "KJFK",
+     "KMIA",
+     "TNCM",
+     "TTPP",
+     "SYCJ"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "BIKF",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BIKF",
+      "to": "BGBW",
+      "nm": 650,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BGBW",
+      "to": "CYYR",
+      "nm": 675,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYYR",
+      "to": "CYHZ",
+      "nm": 521,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYHZ",
+      "to": "KJFK",
+      "nm": 519,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "KJFK",
+      "to": "KMIA",
+      "nm": 949,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "KMIA",
+      "to": "TNCM",
+      "nm": 1063,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "TNCM",
+      "to": "TTPP",
+      "nm": 459,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "TTPP",
+      "to": "SYCJ",
+      "nm": 307,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 6186,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 28.9,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "BIKF": 10056,
+     "BGBW": 6004,
+     "CYYR": 11046,
+     "CYHZ": 10500,
+     "KJFK": 14511,
+     "KMIA": 13016,
+     "TNCM": 7546,
+     "TTPP": 10500,
+     "SYCJ": 11023
+    }
+   },
+   "briefing_situation": "An FPSO offloading hose or riser leak has released crude about 100 NM offshore. The Guiana Current is carrying the slick north-west along the coast. Vessels from the operator are deploying; the 727 is requested for the first 48 h to treat offshore slicks away from mangroves.",
+   "source_urls": [
+    "https://corporate.exxonmobil.com/-/media/global/files/locations/guyana-operations/oil-spill-response-plan_emgl.pdf",
+    "https://admin.osrl.com/globalassets/technical-information-sheets/wide-area-aerial-dispersant-service-b727-tis.pdf"
+   ],
+   "historical_analogue": "Generic FPSO",
+   "confidence": "low-medium",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "am_brazil_santos",
+   "title": "FPSO offloading incident, Santos Basin pre-salt",
+   "area": "South Atlantic, Santos Basin",
+   "lat": -25.2,
+   "lon": -42.8,
+   "cause_type": "fpso_offloading",
+   "oil_type": "Medium crude (~28-30 API)",
+   "dispersibility": "good",
+   "dispersibility_reason": "Medium crude, moderate wax; warm/cool mix",
+   "volume_tonnes_min": 500,
+   "volume_tonnes_max": 15000,
+   "volume_note": "notional",
+   "season_weather": "Winter fronts; southwesterlies",
+   "sensitivities": "Rio and Santos coast, Ilha Grande, Cabo Frio upwelling",
+   "dispersant_policy": "Brazil: CONAMA 472/2015 regulates dispersant use, with ANVISA/IBAMA product approval (unverified details)",
+   "nearest_airport_icao": "SBGL",
+   "nearest_airport_name": "Rio Galeao",
+   "runway_ft_approx": 13123,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "LPPT",
+     "GCRR",
+     "GVAC",
+     "SBFZ",
+     "SBSV",
+     "SBGL"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "LPPT",
+      "nm": 872,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "LPPT",
+      "to": "GCRR",
+      "nm": 631,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "GCRR",
+      "to": "GVAC",
+      "nm": 896,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "GVAC",
+      "to": "SBFZ",
+      "nm": 1540,
+      "status": "ferry_config_only_unverified"
+     },
+     {
+      "from": "SBFZ",
+      "to": "SBSV",
+      "nm": 548,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "SBSV",
+      "to": "SBGL",
+      "nm": 658,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 5145,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 22.8,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "LPPT": 12500,
+     "GCRR": 7874,
+     "GVAC": 10760,
+     "SBFZ": 9039,
+     "SBSV": 9859,
+     "SBGL": 13123
+    }
+   },
+   "briefing_situation": "A shuttle tanker has parted its hawser during offloading at a pre-salt FPSO. Oil is spreading in rough winter seas. Brazil has strict dispersant rules so aerial spraying requires approval; the planner must show a pre-approval step.",
+   "source_urls": [
+    "https://www.normasbrasil.com.br/norma/resolucao-472-2015_313469.html",
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/brazil/"
+   ],
+   "historical_analogue": "Campos Basin Frade 2011",
+   "confidence": "low-medium",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "am_brazil_campos",
+   "title": "Shuttle-tanker collision, Campos Basin",
+   "area": "South Atlantic, Campos Basin",
+   "lat": -22.5,
+   "lon": -40.0,
+   "cause_type": "tanker_collision",
+   "oil_type": "Medium/heavy crude",
+   "dispersibility": "limited",
+   "dispersibility_reason": "Heavier Campos crudes, emulsify rapidly",
+   "volume_tonnes_min": 1000,
+   "volume_tonnes_max": 15000,
+   "volume_note": "notional",
+   "season_weather": "Southwest swell, cold-front winds",
+   "sensitivities": "Cabo Frio, Abrolhos, coastal resorts",
+   "dispersant_policy": "CONAMA 472/2015 (unverified details)",
+   "nearest_airport_icao": "SBGL",
+   "nearest_airport_name": "Rio Galeao",
+   "runway_ft_approx": 13123,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "LPPT",
+     "GCRR",
+     "GVAC",
+     "SBFZ",
+     "SBSV",
+     "SBGL"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "LPPT",
+      "nm": 872,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "LPPT",
+      "to": "GCRR",
+      "nm": 631,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "GCRR",
+      "to": "GVAC",
+      "nm": 896,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "GVAC",
+      "to": "SBFZ",
+      "nm": 1540,
+      "status": "ferry_config_only_unverified"
+     },
+     {
+      "from": "SBFZ",
+      "to": "SBSV",
+      "nm": 548,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "SBSV",
+      "to": "SBGL",
+      "nm": 658,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 5145,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 22.8,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "LPPT": 12500,
+     "GCRR": 7874,
+     "GVAC": 10760,
+     "SBFZ": 9039,
+     "SBSV": 9859,
+     "SBGL": 13123
+    }
+   },
+   "briefing_situation": "A shuttle tanker has collided with an FPSO supply vessel. Medium to heavy crude is forming mousse. Dispersant window is short.",
+   "source_urls": [
+    "https://www.normasbrasil.com.br/norma/resolucao-472-2015_313469.html"
+   ],
+   "historical_analogue": "Frade 2011",
+   "confidence": "low",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "am_newfoundland_hibernia",
+   "title": "Iceberg or storm damage, Grand Banks",
+   "area": "Offshore Newfoundland, Jeanne d'Arc Basin",
+   "lat": 46.75,
+   "lon": -48.78,
+   "cause_type": "platform_vessel_incident",
+   "oil_type": "Light crude (~34 API)",
+   "dispersibility": "good_when_warm_poor_when_cold",
+   "dispersibility_reason": "Cold water raises viscosity",
+   "volume_tonnes_min": 1000,
+   "volume_tonnes_max": 20000,
+   "volume_note": "notional",
+   "season_weather": "Fog, icebergs spring, North Atlantic storms",
+   "sensitivities": "Seabird colonies, cod/crab fisheries, Witless Bay",
+   "dispersant_policy": "Canadian dispersant approval via C-NLOPB/ECCC (unverified)",
+   "nearest_airport_icao": "CYYT",
+   "nearest_airport_name": "St John's",
+   "runway_ft_approx": 8502,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "BIKF",
+     "BGBW",
+     "CYYR",
+     "CYYT"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "BIKF",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BIKF",
+      "to": "BGBW",
+      "nm": 650,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BGBW",
+      "to": "CYYR",
+      "nm": 675,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYYR",
+      "to": "CYYT",
+      "nm": 450,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 2818,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 12.7,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "BIKF": 10056,
+     "BGBW": 6004,
+     "CYYR": 11046,
+     "CYYT": 8502
+    }
+   },
+   "briefing_situation": "A shuttle tanker has been damaged and is leaking crude near an offshore platform in poor visibility. Cold sea and strong winds shorten dispersant windows. Icebergs are tracked.",
+   "source_urls": [
+    "https://admin.osrl.com/globalassets/technical-information-sheets/wide-area-aerial-dispersant-service-b727-tis.pdf"
+   ],
+   "historical_analogue": "Generic Grand Banks",
+   "confidence": "low-medium",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "am_alaska_pws",
+   "title": "Tanker grounding, Prince William Sound",
+   "area": "Alaska, Prince William Sound",
+   "lat": 60.85,
+   "lon": -147.0,
+   "cause_type": "tanker_grounding",
+   "oil_type": "Alaska North Slope crude (~30 API)",
+   "dispersibility": "good_if_fresh",
+   "dispersibility_reason": "Fresh ANS disperses well; Exxon Valdez trials showed window under ~day in calm",
+   "volume_tonnes_min": 5000,
+   "volume_tonnes_max": 40000,
+   "volume_note": "Exxon Valdez ~37,000 t (ITOPF statistics 2025, Table 1); NOAA lists 11 M gal (261,905 bbl)",
+   "season_weather": "Cold, storms",
+   "sensitivities": "Salmon hatcheries, otters, seabird colonies, fjord shorelines",
+   "dispersant_policy": "Alaska RRT pre-approval zones (unverified)",
+   "nearest_airport_icao": "PACV",
+   "nearest_airport_name": "Cordova Mudhole Smith",
+   "runway_ft_approx": 7500,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "BIKF",
+     "BGSF",
+     "CYFB",
+     "CYYQ",
+     "CYEG",
+     "CYXY",
+     "PACV"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "BIKF",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BIKF",
+      "to": "BGSF",
+      "nm": 716,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "BGSF",
+      "to": "CYFB",
+      "nm": 485,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYFB",
+      "to": "CYYQ",
+      "nm": 789,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYYQ",
+      "to": "CYEG",
+      "nm": 728,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYEG",
+      "to": "CYXY",
+      "nm": 825,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "CYXY",
+      "to": "PACV",
+      "nm": 307,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 4893,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 22.6,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "BIKF": 10056,
+     "BGSF": 9219,
+     "CYFB": 8605,
+     "CYYQ": 9200,
+     "CYEG": 11000,
+     "CYXY": 9497,
+     "PACV": 7500
+    }
+   },
+   "briefing_situation": "A laden tanker has grounded after leaving Valdez. Crude is emerging. Local resources are first responders; the 727 is flown from the UK as a special case with a very long positioning route.",
+   "source_urls": [
+    "https://en.wikipedia.org/wiki/Exxon_Valdez_oil_spill",
+    "https://www.itopf.org/fileadmin/uploads/itopf/data/Stats/Oil_Spill_Stats_brochure_2025_lo.pdf",
+    "https://response.restoration.noaa.gov/node/1385"
+   ],
+   "historical_analogue": "Exxon Valdez",
+   "confidence": "medium",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "ap_singapore_strait",
+   "title": "Collision in the Singapore Strait",
+   "area": "Singapore Strait / Phillip Channel",
+   "lat": 1.17,
+   "lon": 103.7,
+   "cause_type": "tanker_collision",
+   "oil_type": "IFO 380 or crude",
+   "dispersibility": "limited",
+   "dispersibility_reason": "Dense traffic, shallow water; MPA decision",
+   "volume_tonnes_min": 800,
+   "volume_tonnes_max": 10000,
+   "volume_note": "Marine Honour 2024: ~817 m3 IFO 380",
+   "season_weather": "Monsoons NE Dec-Mar, SW Jun-Sep; squalls",
+   "sensitivities": "Sentosa beaches, coral at Pulau Hantu, mangroves",
+   "dispersant_policy": "MPA approval needed (unverified)",
+   "nearest_airport_icao": "WSSS",
+   "nearest_airport_name": "Changi",
+   "runway_ft_approx": 13123,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "LIRF",
+     "HECA",
+     "OBBI",
+     "VABB",
+     "VCBI",
+     "WMKP",
+     "WSSS"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "LIRF",
+      "nm": 753,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "LIRF",
+      "to": "HECA",
+      "nm": 1161,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "HECA",
+      "to": "OBBI",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "OBBI",
+      "to": "VABB",
+      "nm": 1303,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VABB",
+      "to": "VCBI",
+      "nm": 824,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VCBI",
+      "to": "WMKP",
+      "nm": 1222,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "WMKP",
+      "to": "WSSS",
+      "nm": 325,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 6631,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 29.1,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "LIRF": 12801,
+     "HECA": 13124,
+     "OBBI": 12979,
+     "VABB": 11511,
+     "VCBI": 10991,
+     "WMKP": 10997,
+     "WSSS": 13123
+    },
+    "route_note": "HECA-OBBI crosses Egyptian then Saudi airspace (no Syria/Iraq). Overflight permissions unverified."
+   },
+   "briefing_situation": "A collision in the Singapore Strait has opened a tank. Fuel oil is drifting toward Johor and Singapore islands. Dispersants are rarely used inside the strait; most of the response is mechanical.",
+   "source_urls": [
+    "https://www.itopf.org/in-action/case-studies/marine-honour-singapore-2024/"
+   ],
+   "historical_analogue": "Marine Honour 2024",
+   "confidence": "high (ITOPF fetched)",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "ap_malacca_north",
+   "title": "Tanker collision, Strait of Malacca",
+   "area": "Strait of Malacca off Port Klang",
+   "lat": 2.7,
+   "lon": 101.0,
+   "cause_type": "tanker_collision",
+   "oil_type": "Crude or fuel oil",
+   "dispersibility": "limited",
+   "dispersibility_reason": "Shallow, silty, busy lanes",
+   "volume_tonnes_min": 2000,
+   "volume_tonnes_max": 20000,
+   "volume_note": "notional",
+   "season_weather": "Sumatra squalls, SW monsoon",
+   "sensitivities": "Mangroves, fish farms, Pulau Carey",
+   "dispersant_policy": "Malaysia DOE approval (unverified)",
+   "nearest_airport_icao": "WMKK",
+   "nearest_airport_name": "KLIA",
+   "runway_ft_approx": 13530,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "LIRF",
+     "HECA",
+     "OBBI",
+     "VABB",
+     "VCBI",
+     "WMKP",
+     "WMKK"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "LIRF",
+      "nm": 753,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "LIRF",
+      "to": "HECA",
+      "nm": 1161,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "HECA",
+      "to": "OBBI",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "OBBI",
+      "to": "VABB",
+      "nm": 1303,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VABB",
+      "to": "VCBI",
+      "nm": 824,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VCBI",
+      "to": "WMKP",
+      "nm": 1222,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "WMKP",
+      "to": "WMKK",
+      "nm": 176,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 6482,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 28.5,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "LIRF": 12801,
+     "HECA": 13124,
+     "OBBI": 12979,
+     "VABB": 11511,
+     "VCBI": 10991,
+     "WMKP": 10997,
+     "WMKK": 13530
+    },
+    "route_note": "HECA-OBBI crosses Egyptian then Saudi airspace (no Syria/Iraq). Overflight permissions unverified."
+   },
+   "briefing_situation": "A VLCC and a container vessel have collided in the Malacca Strait traffic lane. Oil is leaking south-east toward mangroves. Multiple states are involved and dispersant approval is slow.",
+   "source_urls": [
+    "https://www.itopf.org/in-action/case-studies/marine-honour-singapore-2024/"
+   ],
+   "historical_analogue": "Generic",
+   "confidence": "low",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "ap_natuna",
+   "title": "FPSO leak, Natuna Sea",
+   "area": "South China Sea, Natuna / Anambas",
+   "lat": 4.5,
+   "lon": 107.5,
+   "cause_type": "fpso_leak",
+   "oil_type": "Light crude/condensate",
+   "dispersibility": "good",
+   "dispersibility_reason": "Light crude, warm; evaporates quickly",
+   "volume_tonnes_min": 500,
+   "volume_tonnes_max": 10000,
+   "volume_note": "notional",
+   "season_weather": "Monsoon winds, rare cyclones",
+   "sensitivities": "Reefs, Natuna islands fisheries",
+   "dispersant_policy": "Indonesia approval (unverified)",
+   "nearest_airport_icao": "WIDD",
+   "nearest_airport_name": "Batam Hang Nadim",
+   "runway_ft_approx": 13218,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "LIRF",
+     "HECA",
+     "OBBI",
+     "VABB",
+     "VCBI",
+     "WMKP",
+     "WSSS",
+     "WIDD"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "LIRF",
+      "nm": 753,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "LIRF",
+      "to": "HECA",
+      "nm": 1161,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "HECA",
+      "to": "OBBI",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "OBBI",
+      "to": "VABB",
+      "nm": 1303,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VABB",
+      "to": "VCBI",
+      "nm": 824,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VCBI",
+      "to": "WMKP",
+      "nm": 1222,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "WMKP",
+      "to": "WSSS",
+      "nm": 325,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "WSSS",
+      "to": "WIDD",
+      "nm": 16,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 6647,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 29.9,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "LIRF": 12801,
+     "HECA": 13124,
+     "OBBI": 12979,
+     "VABB": 11511,
+     "VCBI": 10991,
+     "WMKP": 10997,
+     "WSSS": 13123,
+     "WIDD": 13218
+    },
+    "route_note": "HECA-OBBI crosses Egyptian then Saudi airspace (no Syria/Iraq). Overflight permissions unverified."
+   },
+   "briefing_situation": "An FPSO offloading incident has released light crude; most of it evaporates but a slick persists.",
+   "source_urls": [
+    "https://admin.osrl.com/globalassets/technical-information-sheets/wide-area-aerial-dispersant-service-b727-tis.pdf"
+   ],
+   "historical_analogue": "Generic",
+   "confidence": "low",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "ap_gulf_thailand",
+   "title": "SPM hose failure, Map Ta Phut",
+   "area": "Gulf of Thailand, Rayong",
+   "lat": 12.55,
+   "lon": 101.2,
+   "cause_type": "spm_terminal",
+   "oil_type": "Crude, medium",
+   "dispersibility": "good",
+   "dispersibility_reason": "Medium crude, warm",
+   "volume_tonnes_min": 200,
+   "volume_tonnes_max": 2000,
+   "volume_note": "notional",
+   "season_weather": "NE monsoon Nov-Feb; SW May-Oct",
+   "sensitivities": "Samet Island, coral, tourist beaches",
+   "dispersant_policy": "Thailand policy unverified",
+   "nearest_airport_icao": "VTBU",
+   "nearest_airport_name": "U-Tapao",
+   "runway_ft_approx": 11500,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "LIRF",
+     "HECA",
+     "OBBI",
+     "VABB",
+     "VCBI",
+     "WMKP",
+     "VTBU"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "LIRF",
+      "nm": 753,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "LIRF",
+      "to": "HECA",
+      "nm": 1161,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "HECA",
+      "to": "OBBI",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "OBBI",
+      "to": "VABB",
+      "nm": 1303,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VABB",
+      "to": "VCBI",
+      "nm": 824,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VCBI",
+      "to": "WMKP",
+      "nm": 1222,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "WMKP",
+      "to": "VTBU",
+      "nm": 445,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 6751,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 29.5,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "LIRF": 12801,
+     "HECA": 13124,
+     "OBBI": 12979,
+     "VABB": 11511,
+     "VCBI": 10991,
+     "WMKP": 10997,
+     "VTBU": 11500
+    },
+    "route_note": "HECA-OBBI crosses Egyptian then Saudi airspace (no Syria/Iraq). Overflight permissions unverified."
+   },
+   "briefing_situation": "A hose failure at a single point mooring has released crude near Rayong. Wind is pushing slicks toward tourist beaches.",
+   "source_urls": [
+    "https://admin.osrl.com/globalassets/technical-information-sheets/wide-area-aerial-dispersant-service-b727-tis.pdf"
+   ],
+   "historical_analogue": "Rayong 2013",
+   "confidence": "low",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "ap_bohai",
+   "title": "Platform leak, Bohai Bay",
+   "area": "Bohai Bay, China",
+   "lat": 38.3,
+   "lon": 120.0,
+   "cause_type": "platform_leak",
+   "oil_type": "Medium crude plus drilling mud",
+   "dispersibility": "limited",
+   "dispersibility_reason": "Shallow, cold/winter",
+   "volume_tonnes_min": 100,
+   "volume_tonnes_max": 2000,
+   "volume_note": "notional; 2011 incident figures unverified",
+   "season_weather": "Winter ice, summer typhoon fringe",
+   "sensitivities": "Fisheries, Yellow River Delta",
+   "dispersant_policy": "China MSA policy unverified",
+   "nearest_airport_icao": "ZSYT",
+   "nearest_airport_name": "Yantai",
+   "runway_ft_approx": 11155,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "LIRF",
+     "HECA",
+     "OBBI",
+     "VABB",
+     "VCBI",
+     "WMKP",
+     "VHHH",
+     "ZSYT"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "LIRF",
+      "nm": 753,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "LIRF",
+      "to": "HECA",
+      "nm": 1161,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "HECA",
+      "to": "OBBI",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "OBBI",
+      "to": "VABB",
+      "nm": 1303,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VABB",
+      "to": "VCBI",
+      "nm": 824,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VCBI",
+      "to": "WMKP",
+      "nm": 1222,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "WMKP",
+      "to": "VHHH",
+      "nm": 1292,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VHHH",
+      "to": "ZSYT",
+      "nm": 991,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 8589,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 37.1,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "LIRF": 12801,
+     "HECA": 13124,
+     "OBBI": 12979,
+     "VABB": 11511,
+     "VCBI": 10991,
+     "WMKP": 10997,
+     "VHHH": 12467,
+     "ZSYT": 11155
+    },
+    "route_note": "HECA-OBBI crosses Egyptian then Saudi airspace (no Syria/Iraq). Overflight permissions unverified."
+   },
+   "briefing_situation": "An offshore platform leak in Bohai Bay is spreading through shallow semi-enclosed water.",
+   "source_urls": [
+    "https://en.wikipedia.org/wiki/2011_Bohai_Bay_oil_spill"
+   ],
+   "historical_analogue": "Penglai 19-3 2011",
+   "confidence": "low",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "ap_east_china_sea",
+   "title": "Condensate tanker collision, East China Sea",
+   "area": "East China Sea",
+   "lat": 30.0,
+   "lon": 125.0,
+   "cause_type": "tanker_collision_fire",
+   "oil_type": "Condensate",
+   "dispersibility": "poor",
+   "dispersibility_reason": "Evaporates and burns; dispersant not useful",
+   "volume_tonnes_min": 20000,
+   "volume_tonnes_max": 136000,
+   "volume_note": "Sanchi 2018: 136,000 t cargo",
+   "season_weather": "Winter monsoon",
+   "sensitivities": "Ryukyu Islands, fisheries",
+   "dispersant_policy": "Chinese/Japanese authorities unverified",
+   "nearest_airport_icao": "ZSPD",
+   "nearest_airport_name": "Pudong",
+   "runway_ft_approx": 13123,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "LIRF",
+     "HECA",
+     "OBBI",
+     "VABB",
+     "VCBI",
+     "WMKP",
+     "VHHH",
+     "ZSPD"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "LIRF",
+      "nm": 753,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "LIRF",
+      "to": "HECA",
+      "nm": 1161,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "HECA",
+      "to": "OBBI",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "OBBI",
+      "to": "VABB",
+      "nm": 1303,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VABB",
+      "to": "VCBI",
+      "nm": 824,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VCBI",
+      "to": "WMKP",
+      "nm": 1222,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "WMKP",
+      "to": "VHHH",
+      "nm": 1292,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VHHH",
+      "to": "ZSPD",
+      "nm": 678,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 8276,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 35.9,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "LIRF": 12801,
+     "HECA": 13124,
+     "OBBI": 12979,
+     "VABB": 11511,
+     "VCBI": 10991,
+     "WMKP": 10997,
+     "VHHH": 12467,
+     "ZSPD": 13123
+    },
+    "route_note": "HECA-OBBI crosses Egyptian then Saudi airspace (no Syria/Iraq). Overflight permissions unverified."
+   },
+   "briefing_situation": "A condensate tanker collision and fire; oil mostly burns or evaporates; no dispersant.",
+   "source_urls": [
+    "https://cedre.fr/en/resources/incident-information-sheets/mt-sanchi"
+   ],
+   "historical_analogue": "Sanchi 2018",
+   "confidence": "high (Cedre fetched)",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "ap_korea_taean",
+   "title": "Storm collision, Yellow Sea",
+   "area": "West coast of South Korea, Taean",
+   "lat": 36.87,
+   "lon": 126.05,
+   "cause_type": "barge_collision_storm",
+   "oil_type": "Mixed crude",
+   "dispersibility": "limited",
+   "dispersibility_reason": "Cold, near shore, multiple crudes",
+   "volume_tonnes_min": 5000,
+   "volume_tonnes_max": 15000,
+   "volume_note": "Hebei Spirit ~10,800 t",
+   "season_weather": "Winter storms",
+   "sensitivities": "Beaches, aquaculture farms",
+   "dispersant_policy": "Korea policy unverified",
+   "nearest_airport_icao": "RKSI",
+   "nearest_airport_name": "Incheon",
+   "runway_ft_approx": 13123,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "LIRF",
+     "HECA",
+     "OBBI",
+     "VABB",
+     "VCBI",
+     "WMKP",
+     "VHHH",
+     "RKSI"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "LIRF",
+      "nm": 753,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "LIRF",
+      "to": "HECA",
+      "nm": 1161,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "HECA",
+      "to": "OBBI",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "OBBI",
+      "to": "VABB",
+      "nm": 1303,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VABB",
+      "to": "VCBI",
+      "nm": 824,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VCBI",
+      "to": "WMKP",
+      "nm": 1222,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "WMKP",
+      "to": "VHHH",
+      "nm": 1292,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VHHH",
+      "to": "RKSI",
+      "nm": 1117,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 8715,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 37.5,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "LIRF": 12801,
+     "HECA": 13124,
+     "OBBI": 12979,
+     "VABB": 11511,
+     "VCBI": 10991,
+     "WMKP": 10997,
+     "VHHH": 12467,
+     "RKSI": 13123
+    },
+    "route_note": "HECA-OBBI crosses Egyptian then Saudi airspace (no Syria/Iraq). Overflight permissions unverified."
+   },
+   "briefing_situation": "A towed crane barge has broken free in a gale and holed an anchored tanker, spilling crude near Daesan.",
+   "source_urls": [
+    "https://en.wikipedia.org/wiki/Hebei_Spirit_oil_spill"
+   ],
+   "historical_analogue": "Hebei Spirit 2007",
+   "confidence": "medium",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "ap_java_sea",
+   "title": "Well blowout, North West Java",
+   "area": "Java Sea, Indonesia",
+   "lat": -5.9,
+   "lon": 107.75,
+   "cause_type": "shallow_blowout",
+   "oil_type": "Light crude",
+   "dispersibility": "good",
+   "dispersibility_reason": "Light crude",
+   "volume_tonnes_min": 500,
+   "volume_tonnes_max": 5000,
+   "volume_note": "notional; 2019 YYA-1 incident unverified",
+   "season_weather": "Monsoon",
+   "sensitivities": "Mangroves, Thousand Islands",
+   "dispersant_policy": "Indonesia policy unverified",
+   "nearest_airport_icao": "WIII",
+   "nearest_airport_name": "Jakarta Soekarno-Hatta",
+   "runway_ft_approx": 12008,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "LIRF",
+     "HECA",
+     "OBBI",
+     "VABB",
+     "VCBI",
+     "WMKP",
+     "WSSS",
+     "WIII"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "LIRF",
+      "nm": 753,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "LIRF",
+      "to": "HECA",
+      "nm": 1161,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "HECA",
+      "to": "OBBI",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "OBBI",
+      "to": "VABB",
+      "nm": 1303,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VABB",
+      "to": "VCBI",
+      "nm": 824,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VCBI",
+      "to": "WMKP",
+      "nm": 1222,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "WMKP",
+      "to": "WSSS",
+      "nm": 325,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "WSSS",
+      "to": "WIII",
+      "nm": 476,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 7107,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 31.6,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "LIRF": 12801,
+     "HECA": 13124,
+     "OBBI": 12979,
+     "VABB": 11511,
+     "VCBI": 10991,
+     "WMKP": 10997,
+     "WSSS": 13123,
+     "WIII": 12008
+    },
+    "route_note": "HECA-OBBI crosses Egyptian then Saudi airspace (no Syria/Iraq). Overflight permissions unverified."
+   },
+   "briefing_situation": "A shallow well off Java has blown out.",
+   "source_urls": [
+    "https://admin.osrl.com/globalassets/technical-information-sheets/wide-area-aerial-dispersant-service-b727-tis.pdf"
+   ],
+   "historical_analogue": "Pertamina 2019",
+   "confidence": "low",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "ap_montara",
+   "title": "Wellhead platform blowout, Timor Sea",
+   "area": "Timor Sea, NW Australia",
+   "lat": -12.67,
+   "lon": 124.54,
+   "cause_type": "wellhead_blowout",
+   "oil_type": "Light sweet crude",
+   "dispersibility": "good",
+   "dispersibility_reason": "Light crude, warm",
+   "volume_tonnes_min": 2000,
+   "volume_tonnes_max": 10000,
+   "volume_note": "Operator estimate ~64 t/day over 74 days",
+   "season_weather": "Wet season Nov-Apr, dry May-Oct",
+   "sensitivities": "Ashmore Reef, Browse Basin, Rowley Shoals",
+   "dispersant_policy": "AMSA National Plan permits dispersant use; dedicated contracted aircraft",
+   "nearest_airport_icao": "YPDN",
+   "nearest_airport_name": "Darwin",
+   "runway_ft_approx": 11004,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "LIRF",
+     "HECA",
+     "OBBI",
+     "VABB",
+     "VCBI",
+     "WMKP",
+     "WSSS",
+     "WADD",
+     "YPDN"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "LIRF",
+      "nm": 753,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "LIRF",
+      "to": "HECA",
+      "nm": 1161,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "HECA",
+      "to": "OBBI",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "OBBI",
+      "to": "VABB",
+      "nm": 1303,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VABB",
+      "to": "VCBI",
+      "nm": 824,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VCBI",
+      "to": "WMKP",
+      "nm": 1222,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "WMKP",
+      "to": "WSSS",
+      "nm": 325,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "WSSS",
+      "to": "WADD",
+      "nm": 903,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "WADD",
+      "to": "YPDN",
+      "nm": 953,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 8487,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 37.4,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "LIRF": 12801,
+     "HECA": 13124,
+     "OBBI": 12979,
+     "VABB": 11511,
+     "VCBI": 10991,
+     "WMKP": 10997,
+     "WSSS": 13123,
+     "WADD": 9790,
+     "YPDN": 11004
+    },
+    "route_note": "HECA-OBBI crosses Egyptian then Saudi airspace (no Syria/Iraq). Overflight permissions unverified."
+   },
+   "briefing_situation": "A wellhead platform blowout in the Timor Sea; AMSA is lead agency and light crude is spreading.",
+   "source_urls": [
+    "https://amsa.gov.au/marine-environment/incidents-and-exercises/montara-well-head-platform-21-august-2009"
+   ],
+   "historical_analogue": "Montara 2009",
+   "confidence": "high (AMSA fetched)",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  },
+  {
+   "id": "ap_bass_strait",
+   "title": "Tanker grounding, Bass Strait",
+   "area": "Bass Strait, Australia",
+   "lat": -39.8,
+   "lon": 144.0,
+   "cause_type": "tanker_grounding",
+   "oil_type": "HFO bunker",
+   "dispersibility": "poor",
+   "dispersibility_reason": "HFO",
+   "volume_tonnes_min": 300,
+   "volume_tonnes_max": 3000,
+   "volume_note": "notional; Iron Baron 1995 ~300 t",
+   "season_weather": "Southern Ocean swell, westerlies",
+   "sensitivities": "Penguin colonies, King Island",
+   "dispersant_policy": "AMSA/NatPlan",
+   "nearest_airport_icao": "YMML",
+   "nearest_airport_name": "Melbourne",
+   "runway_ft_approx": 11998,
+   "runway_verified": true,
+   "deployment_route": {
+    "stops": [
+     "EGMC",
+     "LIRF",
+     "HECA",
+     "OBBI",
+     "VABB",
+     "VCBI",
+     "WMKP",
+     "WSSS",
+     "WADD",
+     "YPPH",
+     "YPAD",
+     "YMML"
+    ],
+    "legs": [
+     {
+      "from": "EGMC",
+      "to": "LIRF",
+      "nm": 753,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "LIRF",
+      "to": "HECA",
+      "nm": 1161,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "HECA",
+      "to": "OBBI",
+      "nm": 1043,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "OBBI",
+      "to": "VABB",
+      "nm": 1303,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VABB",
+      "to": "VCBI",
+      "nm": 824,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "VCBI",
+      "to": "WMKP",
+      "nm": 1222,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "WMKP",
+      "to": "WSSS",
+      "nm": 325,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "WSSS",
+      "to": "WADD",
+      "nm": 903,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "WADD",
+      "to": "YPPH",
+      "nm": 1393,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "YPPH",
+      "to": "YPAD",
+      "nm": 1142,
+      "status": "ok_boom_config"
+     },
+     {
+      "from": "YPAD",
+      "to": "YMML",
+      "nm": 346,
+      "status": "ok_boom_config"
+     }
+    ],
+    "total_nm": 10415,
+    "est_block_hours_at_270kt_plus_45min_per_stop": 46.1,
+    "stops_runway_ft": {
+     "EGMC": 6089,
+     "LIRF": 12801,
+     "HECA": 13124,
+     "OBBI": 12979,
+     "VABB": 11511,
+     "VCBI": 10991,
+     "WMKP": 10997,
+     "WSSS": 13123,
+     "WADD": 9790,
+     "YPPH": 11299,
+     "YPAD": 10171,
+     "YMML": 11998
+    },
+    "route_note": "HECA-OBBI crosses Egyptian then Saudi airspace (no Syria/Iraq). Overflight permissions unverified."
+   },
+   "briefing_situation": "An iron-ore carrier has grounded near King Island and fuel oil is leaking.",
+   "source_urls": [
+    "https://amsa.gov.au/marine-environment/incidents-and-exercises/montara-well-head-platform-21-august-2009"
+   ],
+   "historical_analogue": "Iron Baron 1995",
+   "confidence": "low",
+   "runway_source": "OurAirports runways.csv (longest non-closed runway), cross-checked Dec 2026",
+   "runway_under_6000_ft": false
+  }
+ ],
+ "high_risk_zones": [
+  {
+   "id": "hr_gom_mc_loop",
+   "name": "Mississippi Canyon / LOOP / Louisiana shelf",
+   "lat": 28.8,
+   "lon": -89.5,
+   "why": "Densest deepwater drilling and VLCC offloading in the Americas; hurricane exposure",
+   "risk_index_1_5_notional": 5
+  },
+  {
+   "id": "hr_houston_sc",
+   "name": "Houston Ship Channel / Galveston Bay",
+   "lat": 29.33,
+   "lon": -94.62,
+   "why": "Heavy tanker traffic and fog closures",
+   "risk_index_1_5_notional": 4
+  },
+  {
+   "id": "hr_florida_bahamas",
+   "name": "Straits of Florida / Bahamas",
+   "lat": 26.5,
+   "lon": -78.5,
+   "why": "Hurricane exposure, tank farms, cruise and tanker traffic",
+   "risk_index_1_5_notional": 3
+  },
+  {
+   "id": "hr_caribbean_hubs",
+   "name": "Caribbean transshipment hubs (Statia, Aruba, Curacao)",
+   "lat": 15.0,
+   "lon": -66.0,
+   "why": "STS transfers, bunkering",
+   "risk_index_1_5_notional": 3
+  },
+  {
+   "id": "hr_guyana",
+   "name": "Guyana/Suriname FPSO cluster",
+   "lat": 7.6,
+   "lon": -57.3,
+   "why": "Rapid growth of FPSO operations",
+   "risk_index_1_5_notional": 3
+  },
+  {
+   "id": "hr_santos_campos",
+   "name": "Santos/Campos pre-salt",
+   "lat": -23.5,
+   "lon": -41.8,
+   "why": "Shuttle tanker traffic, many FPSOs",
+   "risk_index_1_5_notional": 4
+  },
+  {
+   "id": "hr_singapore_malacca",
+   "name": "Singapore Strait / Malacca",
+   "lat": 2.0,
+   "lon": 102.0,
+   "why": "Highest tanker traffic density in region",
+   "risk_index_1_5_notional": 5
+  },
+  {
+   "id": "hr_scs",
+   "name": "South China Sea",
+   "lat": 8.0,
+   "lon": 110.0,
+   "why": "Offshore platforms, typhoons",
+   "risk_index_1_5_notional": 3
+  },
+  {
+   "id": "hr_yellow_bohai",
+   "name": "Bohai / Yellow Sea",
+   "lat": 38.0,
+   "lon": 121.0,
+   "why": "Shallow, platforms, winter ice",
+   "risk_index_1_5_notional": 3
+  },
+  {
+   "id": "hr_timor",
+   "name": "Timor Sea / NW Shelf",
+   "lat": -12.5,
+   "lon": 124.5,
+   "why": "Remote production, cyclones",
+   "risk_index_1_5_notional": 3
+  }
+ ],
+ "aircraft_notes": {
+  "oil_spill_response_727": {
+   "fleet": "OSRL's two B727-2S2F(RE), G-OSRA and G-OSRB; OSRL's TIS states the service is based at London Southend EGMC (stationed there from 1 Aug 2023 per the airport). Earlier moves: Doncaster Sheffield EGCN (closed 30 Nov 2022; freight reopening planned 2027) -> Teesside (Nov 2022) -> Southend. Routes here now start from EGMC.",
+   "dispersant_l": 15000,
+   "range_nm_with_booms": 1400,
+   "range_nm_max_ferry": 2500,
+   "cruise_kt_max_no_booms": 507,
+   "spray": "110 ft swath at 150 ft AGL / 150 kt, 500-1,200 L/min (OSRL TIS)",
+   "min_runway_ft": 6000,
+   "deployment": "primary aircraft within 4 h, backup within 48 h (OSRL TIS, for UKCS/regional)",
+   "feasibility": "Boom-config legs (<=1,400 NM) make the transatlantic route EGMC-BIKF-BGBW-CYYR feasible in 4 legs; Gulf of Mexico about 20 h block / 4-5 stops. Asia via Rome-Cairo-Bahrain-Mumbai-Colombo-Penang (Egypt/Saudi airspace, no Syria/Iraq) is 6,500-10,400 NM, 28-46 h block, 2-3 days; honestly implausible for response timing, and OSRL maintains regional stockpiles and Singapore-based capability (unverified). Only GVAC-SBFZ (1,540 NM) exceeds the boom-config range and needs the ferry configuration (max range 2,500 NM, margins unverified). Great-circle distances computed from approximate coordinates, no winds, no ATC routing, overflight/landing permissions not checked.",
+   "caveat_planner": "Treat the 727 as a first-days wide-area asset; once on site, planner should model reload turnarounds (15,000 L ≈ 12-30 min of spraying at 500-1,200 L/min) and base the aircraft at the suggested airport.",
+   "min_runway_ft_source": "OSRL B727 TIS: \"Minimum Runway: 6,000 ft\""
+  }
+ }
+}
