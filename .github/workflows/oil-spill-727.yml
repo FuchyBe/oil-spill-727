@@ -1,0 +1,30 @@
+# Tests on every PR and push to main. The Windows executable job comes with the app window (next step).
+name: oil-spill-727
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  tests:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -p no:warnings tests
+      - name: Sample mission (briefing PDF, .pln, INS page)
+        if: matrix.os == 'ubuntu-latest'
+        run: python tools/sample_mission.py NWE-06 out
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'ubuntu-latest'
+        with:
+          name: sample-mission-NWE-06
+          path: out/

@@ -1,0 +1,2924 @@
+{
+ "format": "oil-spill-727-incidents",
+ "version": 1,
+ "note": "Simulation only - notional data - built from research/ by tools/build_incidents.py",
+ "incidents": [
+  {
+   "id": "NWE-01",
+   "region": "nw_europe",
+   "title": "Dover Strait TSS collision: tanker vs ferry",
+   "area": "Dover Strait / Dover TSS (SW-bound lane)",
+   "lat": 51.0,
+   "lon": 1.5,
+   "cause": "collision - heavy traffic chokepoint",
+   "oil_class": "ifo180",
+   "oil": "IFO 180 (fresh) — adapted from heavy fuel oil",
+   "level": "urgent",
+   "window_h": 6,
+   "density_t_m3": 0.95,
+   "volume_t": [
+    300,
+    3000
+   ],
+   "adapted": true,
+   "weather": "All year; winter SW gales and fog raise risk; spring tides ~ 6 kt (notional).",
+   "sensitivities": "Kent/Pas-de-Calais coasts, Dover-Folkestone Heritage coast, Goodwin Sands, Marine Conservation Zones, seabirds (eider/seaduck), shellfish beds (verify exact sites).",
+   "coastal_state": "UK/France (traffic-separated, shared)",
+   "policy": "UK (MCA/MMO/Marine Scotland): oil treatment products need approval; use in <20 m depth or within 1 NM of such depths needs case-by-case specific approval; deeper water: regulators normally consulted beforehand unless force majeure/standing approval; Marine Response Centre decides. (ITOPF UK profile, 2015 - verify current MCA policy) | France: France: dispersants and mechanical recovery both used; geographic limits set by quantity to disperse; Maritime Prefect decides case by case after CEDRE/CEPPOL advice, sensitivity charts, NEBA (ITOPF). Numeric depth/distance limits not verified.",
+   "airport": {
+    "icao": "EGMC",
+    "name": "London Southend",
+    "runway_ft": 6089
+   },
+   "route": null,
+   "situation": "A ro-ro passenger ferry crossing the TSS and a southbound product/crude tanker have collided in reduced visibility. The tanker's bunker tanks are holed and an intermediate fuel oil (IFO 180) slick of several hundred tonnes is drifting NE with the tide towards the Belgian-French coast. CNIS and Dover Coastguard coordinate; the Marine Response Centre requests the 727 for dispersant spraying of the thick patches in deep water (>20 m) before the oil emulsifies. Short sortie from Southend.",
+   "sources": [
+    "https://gov.uk/government/publications/dover-strait-crossings-channel-navigation-information-service/dover-strait-crossings-channel-navigation-information-service-cnis",
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/united-kingdom/"
+   ],
+   "confidence": "medium (traffic fact verified: >400 commercial vessels/day, >100 ferry movements/day; scenario notional)"
+  },
+  {
+   "id": "NWE-02",
+   "region": "nw_europe",
+   "title": "Westhinder TSS: laden product tanker collision",
+   "area": "Westhinder / Noord Hinder TSS (southern North Sea)",
+   "lat": 51.45,
+   "lon": 2.45,
+   "cause": "collision - TSS convergence zone",
+   "oil_class": "light_crude",
+   "oil": "Light crude — adapted from a light product",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    500,
+    6000
+   ],
+   "adapted": true,
+   "weather": "Winter storms; summer fog; strong tidal streams.",
+   "sensitivities": "Belgian/Dutch coast, Zeeland Delta, Voordelta SAC, Flemish Banks, tourist beaches.",
+   "coastal_state": "Belgium/Netherlands/UK (Bonn Agreement)",
+   "policy": "Belgium: dispersant policy not verified in this research (notional: authorisation by federal authorities, North Sea Bonn Agreement context). | Netherlands: dispersants permitted only under strict conditions (sea state, oil type/quantity, season, depth), official authorisation required; no national dispersant stock, would seek UK help (ITOPF).",
+   "airport": {
+    "icao": "EBOS",
+    "name": "Ostend-Bruges",
+    "runway_ft": 10499
+   },
+   "route": null,
+   "situation": "Two ships collided near the Westhinder TSS; a product tanker is leaking light crude with some bunker oil. Aerial surveillance shows a 10 km sheen with thicker patches of fuel oil in the north-flowing tidal stream. The Netherlands holds no national dispersant stock and a UK-based aircraft is requested through the Bonn Agreement.",
+   "sources": [
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/netherlands/"
+   ],
+   "confidence": "low-medium (notional; Belgian policy unverified)"
+  },
+  {
+   "id": "NWE-03",
+   "region": "nw_europe",
+   "title": "Ushant TSS: tanker blackout and drift",
+   "area": "Ushant (Ouessant) TSS, inbound lane",
+   "lat": 48.75,
+   "lon": -5.65,
+   "cause": "machinery failure/drifting in TSS",
+   "oil_class": "medium_crude",
+   "oil": "Medium crude cargo — adapted (fuel oil left out)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    5000,
+    60000
+   ],
+   "adapted": true,
+   "weather": "Autumn-winter Atlantic gales, 5-8 m swell; spring-summer calmer.",
+   "sensitivities": "Iroise Marine Park, Molene archipelago, Brittany coast, seaweed beds, seabird colonies (Sept-Iles), shellfish/fisheries.",
+   "coastal_state": "France",
+   "policy": "France: dispersants and mechanical recovery both used; geographic limits set by quantity to disperse; Maritime Prefect decides case by case after CEDRE/CEPPOL advice, sensitivity charts, NEBA (ITOPF). Numeric depth/distance limits not verified.",
+   "airport": {
+    "icao": "LFRB",
+    "name": "Brest Bretagne",
+    "runway_ft": 10171
+   },
+   "route": null,
+   "situation": "About 120 cargo ships a day pass Ushant; inbound lane ~24 NM off Ouessant. A laden 25-year-old tanker lost power in a SW gale and drifts toward the Brittany coast; salvage tugs from Brest are connecting. Sea state limits the use of dispersants to a window; the Prefet maritime asks for aerial spraying support while tugs try to hold the vessel.",
+   "sources": [
+    "https://www.boatnews.com/story/43436/ushant-rail-how-the-sinking-of-the-amoco-cadiz-changed-maritime-traffic",
+    "https://www.itopf.org/in-action/case-studies/amoco-cadiz-france-1978/",
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/france/"
+   ],
+   "confidence": "medium (traffic/rail facts verified; scenario notional)"
+  },
+  {
+   "id": "NWE-04",
+   "region": "nw_europe",
+   "title": "Erika analogue: ageing tanker breaks up in Biscay",
+   "area": "Bay of Biscay shelf off south Brittany",
+   "lat": 47.15,
+   "lon": -5.0,
+   "cause": "structural failure of ageing tanker in storm",
+   "oil_class": "ifo180",
+   "oil": "IFO 180 (fresh) — adapted from heavy fuel oil",
+   "level": "urgent",
+   "window_h": 6,
+   "density_t_m3": 0.95,
+   "volume_t": [
+    10000,
+    25000
+   ],
+   "adapted": true,
+   "weather": "Dec-Feb storms (Erika broke in two 12 Dec 1999 in the Bay of Biscay, ITOPF).",
+   "sensitivities": "Belle-Ile, Quiberon, Loire-Atlantique, Vendee, oyster/mussel farms, Natura 2000 coast; ~400 km of coast oiled in Erika (ITOPF France).",
+   "coastal_state": "France",
+   "policy": "France: dispersants and mechanical recovery both used; geographic limits set by quantity to disperse; Maritime Prefect decides case by case after CEDRE/CEPPOL advice, sensitivity charts, NEBA (ITOPF). Numeric depth/distance limits not verified.",
+   "airport": {
+    "icao": "LFRS",
+    "name": "Nantes Atlantique",
+    "runway_ft": 9514
+   },
+   "route": null,
+   "situation": "An elderly single-hull-class tanker carrying intermediate fuel oil (IFO 180) is breaking up in storm seas off Brittany. First slick edges are weathering quickly; patchy streamers move toward the coast on S-SW winds. The 727 is used to treat fresh edges and test dispersability while response vessels recover emulsion where seas permit.",
+   "sources": [
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/france/",
+    "https://www.itopf.org/in-action/case-studies/erika-west-of-france-1999/"
+   ],
+   "confidence": "medium (Erika figures verified on ITOPF case study, Dec 2026; scenario volume range notional)"
+  },
+  {
+   "id": "NWE-05",
+   "region": "nw_europe",
+   "title": "Torrey Canyon analogue: Seven Stones reef grounding",
+   "area": "Seven Stones reef, NE of Scilly (Western Approaches)",
+   "lat": 50.03,
+   "lon": -6.07,
+   "cause": "grounding on reef - navigation error",
+   "oil_class": "medium_crude",
+   "oil": "Medium/heavy Gulf crude (Torrey Canyon 1967: Kuwait crude, ~119,000 t spilled per ITOPF statistics)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    20000,
+    120000
+   ],
+   "adapted": false,
+   "weather": "Spring (Mar 1967 original); Atlantic swell and westerlies.",
+   "sensitivities": "Isles of Scilly SAC/SPA, Cornish coast (Penzance to Padstow), seabird colonies, tourism, Brittany coast downwind.",
+   "coastal_state": "UK (and France downwind)",
+   "policy": "UK (MCA/MMO/Marine Scotland): oil treatment products need approval; use in <20 m depth or within 1 NM of such depths needs case-by-case specific approval; deeper water: regulators normally consulted beforehand unless force majeure/standing approval; Marine Response Centre decides. (ITOPF UK profile, 2015 - verify current MCA policy)",
+   "airport": {
+    "icao": "EGHQ",
+    "name": "Newquay",
+    "runway_ft": 9003
+   },
+   "route": null,
+   "situation": "A fully laden VLCC-class tanker has grounded on the Seven Stones reef in good visibility. Multiple tanks are breached; oil is spreading eastward under a fresh westerly. Dispersants are cleared offshore where the water is >20 m; the 727 flies repeated sorties from Newquay.",
+   "sources": [
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/united-kingdom/",
+    "https://www.itopf.org/fileadmin/uploads/itopf/data/Stats/Oil_Spill_Stats_brochure_2025_lo.pdf"
+   ],
+   "confidence": "medium (Torrey Canyon volume verified in ITOPF statistics brochure 2025, Table 1; scenario range notional)"
+  },
+  {
+   "id": "NWE-06",
+   "region": "nw_europe",
+   "title": "Sea Empress analogue: Milford Haven approaches",
+   "area": "St Ann's Head / Milford Haven entrance",
+   "lat": 51.65,
+   "lon": -5.25,
+   "cause": "grounding at harbour entrance",
+   "oil_class": "light_crude",
+   "oil": "Light crude cargo — adapted (fuel oil left out)",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    1000,
+    72000
+   ],
+   "adapted": true,
+   "weather": "Feb 1996 event: winter gales; refinery traffic year-round.",
+   "sensitivities": "Pembrokeshire Coast National Park, Skomer/Skokholm seabird SPAs, grey seals, Cleddau estuary, tourism; ~200 km coastline oiled in 1996 (ITOPF).",
+   "coastal_state": "UK (Wales - MMO/NRW)",
+   "policy": "UK (MCA/MMO/Marine Scotland): oil treatment products need approval; use in <20 m depth or within 1 NM of such depths needs case-by-case specific approval; deeper water: regulators normally consulted beforehand unless force majeure/standing approval; Marine Response Centre decides. (ITOPF UK profile, 2015 - verify current MCA policy)",
+   "airport": {
+    "icao": "EGFF",
+    "name": "Cardiff",
+    "runway_ft": 7723
+   },
+   "route": null,
+   "situation": "A laden tanker bound for the Milford Haven refineries is aground at the harbour entrance in rising winds. The Sea Empress event (72,000 t Forties spilled in 1996) is the planning case. The Marine Response Centre needs high-volume aerial dispersal over deep water south of the approaches while salvage tugs try to refloat.",
+   "sources": [
+    "https://www.itopf.org/in-action/case-studies/sea-empress-wales-uk-1996/",
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/united-kingdom/"
+   ],
+   "confidence": "medium-high (historical facts verified)"
+  },
+  {
+   "id": "NWE-07",
+   "region": "nw_europe",
+   "title": "Irish Sea ferry-tanker collision",
+   "area": "Irish Sea mid-channel off Isle of Man",
+   "lat": 54.2,
+   "lon": -4.3,
+   "cause": "collision",
+   "oil_class": "ifo180",
+   "oil": "IFO 180/380 bunkers + MGO",
+   "level": "urgent",
+   "window_h": 6,
+   "density_t_m3": 0.95,
+   "volume_t": [
+    200,
+    2500
+   ],
+   "adapted": false,
+   "weather": "Winter gales; summer fog.",
+   "sensitivities": "Isle of Man, Cumbria, Galloway, Northern Ireland coasts, seabirds, Solway Firth.",
+   "coastal_state": "UK/Ireland (NI: Dept of Environment; Isle of Man separate)",
+   "policy": "UK (MCA/MMO/Marine Scotland): oil treatment products need approval; use in <20 m depth or within 1 NM of such depths needs case-by-case specific approval; deeper water: regulators normally consulted beforehand unless force majeure/standing approval; Marine Response Centre decides. (ITOPF UK profile, 2015 - verify current MCA policy) | Ireland: dispersants not favoured, esp. inshore/estuaries; Coast Guard may consider offshore use if untreated oil likely to reach shore; only UK-approved products; no national stock (ITOPF).",
+   "airport": {
+    "icao": "EGAA",
+    "name": "Belfast International",
+    "runway_ft": 9121
+   },
+   "route": null,
+   "situation": "A passenger ferry and a coastal tanker collided mid-channel. The tanker is leaking bunker oil; wind from SW pushes it to the Isle of Man. The aerial dispersal is limited to the thicker patches.",
+   "sources": [
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/united-kingdom/",
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/ireland/"
+   ],
+   "confidence": "low (notional)"
+  },
+  {
+   "id": "NWE-08",
+   "region": "nw_europe",
+   "title": "Celtic Sea / south of Ireland tanker incident",
+   "area": "Celtic Sea ~50 NM S of Fastnet",
+   "lat": 50.8,
+   "lon": -9.6,
+   "cause": "cause unknown/leak (Admiral Kuznetsov 2009 analogue, ~300 t)",
+   "oil_class": "light_crude",
+   "oil": "Light crude/diesel mix",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    300,
+    5000
+   ],
+   "adapted": false,
+   "weather": "All year; frequent Atlantic swell.",
+   "sensitivities": "SW Ireland coast, Cork/Kerry, seabird colonies (Skelligs), fisheries.",
+   "coastal_state": "Ireland",
+   "policy": "Ireland: dispersants not favoured, esp. inshore/estuaries; Coast Guard may consider offshore use if untreated oil likely to reach shore; only UK-approved products; no national stock (ITOPF).",
+   "airport": {
+    "icao": "EICK",
+    "name": "Cork",
+    "runway_ft": 6998
+   },
+   "route": null,
+   "situation": "An unidentified slick is reported south of Fastnet near the Cork tanker lanes; the Irish Coast Guard asks for UK-approved dispersant aircraft support through OSRL.",
+   "sources": [
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/ireland/"
+   ],
+   "confidence": "low-medium"
+  },
+  {
+   "id": "NWE-09",
+   "region": "nw_europe",
+   "title": "Pentland Firth tanker engine failure",
+   "area": "Pentland Firth, between Caithness and Orkney",
+   "lat": 58.7,
+   "lon": -3.1,
+   "cause": "machinery failure in high-tidal-stream passage",
+   "oil_class": "light_crude",
+   "oil": "Light crude cargo — adapted (fuel oil left out)",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    500,
+    10000
+   ],
+   "adapted": true,
+   "weather": "Winter gales, summer fog; tides up to ~12 kt in places (verify).",
+   "sensitivities": "Orkney and Caithness coasts, Pentland Firth SPAs, Dunnet Head seabird cliffs, seals, fishing.",
+   "coastal_state": "UK (Marine Scotland)",
+   "policy": "UK (MCA/MMO/Marine Scotland): oil treatment products need approval; use in <20 m depth or within 1 NM of such depths needs case-by-case specific approval; deeper water: regulators normally consulted beforehand unless force majeure/standing approval; Marine Response Centre decides. (ITOPF UK profile, 2015 - verify current MCA policy)",
+   "airport": {
+    "icao": "EGPD",
+    "name": "Aberdeen",
+    "runway_ft": 6407
+   },
+   "route": null,
+   "situation": "145 tankers were tracked in a 56-day AIS survey of the Pentland Firth; a laden Aframax lost propulsion in a gale and drifts in the tidal stream. Aerial dispersant is possible only over the western deeper approaches, not in the tidal races.",
+   "sources": [
+    "https://www.gov.scot/publications/shipping-study-pentland-firth-orkney-waters/pages/7/"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "NWE-10",
+   "region": "nw_europe",
+   "title": "Braer analogue: Shetland south mainland grounding",
+   "area": "South of Sumburgh, Fair Isle Channel",
+   "lat": 59.85,
+   "lon": -1.35,
+   "cause": "grounding in storm after engine failure",
+   "oil_class": "light_crude",
+   "oil": "Gullfaks crude (84,700 t) + 1,500 t heavy bunkers",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    5000,
+    85000
+   ],
+   "adapted": false,
+   "weather": "January-type storms; Dec-Mar.",
+   "sensitivities": "Shetland SPAs (Sumburgh Head, Fitful Head), salmon farms, shellfish, Fair Isle.",
+   "coastal_state": "UK (Scotland)",
+   "policy": "UK (MCA/MMO/Marine Scotland): oil treatment products need approval; use in <20 m depth or within 1 NM of such depths needs case-by-case specific approval; deeper water: regulators normally consulted beforehand unless force majeure/standing approval; Marine Response Centre decides. (ITOPF UK profile, 2015 - verify current MCA policy)",
+   "airport": {
+    "icao": "EGPD",
+    "name": "Aberdeen",
+    "runway_ft": 6407
+   },
+   "route": null,
+   "situation": "A laden tanker lost power in a winter storm and grounded south of Sumburgh. Whole cargo risks release; the 727 can disperse during lulls. Most oil mixes into the water column in the storm, threatening salmon farms and fisheries.",
+   "sources": [
+    "https://www.itopf.org/in-action/case-studies/braer-uk-1993"
+   ],
+   "confidence": "high (Braer facts verified)"
+  },
+  {
+   "id": "NWE-11",
+   "region": "nw_europe",
+   "title": "Sullom Voe terminal: loading-arm leak",
+   "area": "Sullom Voe approaches, Shetland",
+   "lat": 60.55,
+   "lon": -1.35,
+   "cause": "terminal transfer leak",
+   "oil_class": "light_crude",
+   "oil": "North Sea blend crude (Brent type, unverified)",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    100,
+    3000
+   ],
+   "adapted": false,
+   "weather": "Strong winds common.",
+   "sensitivities": "Yell Sound SPAs, otters, seals, fisheries.",
+   "coastal_state": "UK (Scotland)",
+   "policy": "UK (MCA/MMO/Marine Scotland): oil treatment products need approval; use in <20 m depth or within 1 NM of such depths needs case-by-case specific approval; deeper water: regulators normally consulted beforehand unless force majeure/standing approval; Marine Response Centre decides. (ITOPF UK profile, 2015 - verify current MCA policy) Some ports/terminals hold standing approval for limited volumes.",
+   "airport": {
+    "icao": "EGPD",
+    "name": "Aberdeen",
+    "runway_ft": 6407
+   },
+   "route": null,
+   "situation": "A leak during crude transfer at Sullom Voe produces a slick moving into Yell Sound. Terminal's own response is underway; the 727 is requested for offshore patches.",
+   "sources": [
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/united-kingdom/",
+    "https://www.shetland.gov.uk/sullom-voe/vessel-traffic-services"
+   ],
+   "confidence": "low-medium"
+  },
+  {
+   "id": "NWE-12",
+   "region": "nw_europe",
+   "title": "Flotta terminal jetty spill in Scapa Flow",
+   "area": "Scapa Flow / Flotta oil terminal",
+   "lat": 58.83,
+   "lon": -3.13,
+   "cause": "terminal transfer leak",
+   "oil_class": "medium_crude",
+   "oil": "Flotta blend (Orkney)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    50,
+    1500
+   ],
+   "adapted": false,
+   "weather": "All year.",
+   "sensitivities": "Scapa Flow, Orkney coast, seabirds.",
+   "coastal_state": "UK (Scotland)",
+   "policy": "UK (MCA/MMO/Marine Scotland): oil treatment products need approval; use in <20 m depth or within 1 NM of such depths needs case-by-case specific approval; deeper water: regulators normally consulted beforehand unless force majeure/standing approval; Marine Response Centre decides. (ITOPF UK profile, 2015 - verify current MCA policy)",
+   "airport": {
+    "icao": "EGPD",
+    "name": "Aberdeen",
+    "runway_ft": 6407
+   },
+   "route": null,
+   "situation": "A leak during tanker loading at Flotta. Shallow water means dispersant use is restricted; the aircraft is used only on an offshore patch drifting out of Scapa Flow.",
+   "sources": [
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/united-kingdom/",
+    "https://www.gov.scot/publications/shipping-study-pentland-firth-orkney-waters/pages/7/"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "NWE-13",
+   "region": "nw_europe",
+   "title": "Northern North Sea riser/FPSO leak",
+   "area": "Northern North Sea Brent/Magnus area (area-level)",
+   "lat": 61.0,
+   "lon": 1.7,
+   "cause": "riser/pipeline leak at platform",
+   "oil_class": "light_crude",
+   "oil": "Brent-type paraffinic crude (unverified)",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    100,
+    5000
+   ],
+   "adapted": false,
+   "weather": "Winter 5-8 m seas; summer calm.",
+   "sensitivities": "Offshore seabird foraging areas (fulmars, gannets), Shetland far downwind.",
+   "coastal_state": "UK (Scotland)",
+   "policy": "UK (MCA/MMO/Marine Scotland): oil treatment products need approval; use in <20 m depth or within 1 NM of such depths needs case-by-case specific approval; deeper water: regulators normally consulted beforehand unless force majeure/standing approval; Marine Response Centre decides. (ITOPF UK profile, 2015 - verify current MCA policy)",
+   "airport": {
+    "icao": "EGPD",
+    "name": "Aberdeen",
+    "runway_ft": 6407
+   },
+   "route": null,
+   "situation": "A subsea leak is reported near an offshore production area in the northern North Sea; aerial surveillance shows a long slick. Operators request air dispersants while the source is isolated.",
+   "sources": [
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/united-kingdom/"
+   ],
+   "confidence": "low-medium"
+  },
+  {
+   "id": "NWE-14",
+   "region": "nw_europe",
+   "title": "Gannet-type pipeline leak",
+   "area": "Central North Sea ~110 miles east of Aberdeen",
+   "lat": 57.2,
+   "lon": 0.85,
+   "cause": "subsea pipeline leak",
+   "oil_class": "light_crude",
+   "oil": "Light crude",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    100,
+    1500
+   ],
+   "adapted": false,
+   "weather": "Summer calm to winter swells.",
+   "sensitivities": "Offshore seabirds, fisheries.",
+   "coastal_state": "UK",
+   "policy": "UK (MCA/MMO/Marine Scotland): oil treatment products need approval; use in <20 m depth or within 1 NM of such depths needs case-by-case specific approval; deeper water: regulators normally consulted beforehand unless force majeure/standing approval; Marine Response Centre decides. (ITOPF UK profile, 2015 - verify current MCA policy)",
+   "airport": {
+    "icao": "EGPD",
+    "name": "Aberdeen",
+    "runway_ft": 6407
+   },
+   "route": null,
+   "situation": "Subsea leak at a tie-back installation, similar to the 2011 Gannet event (112 miles / 180 km east of Aberdeen, volume >100 t). The slick is not expected to reach shore; the aircraft is used for training/validation of dispersant effectiveness.",
+   "sources": [
+    "https://phys.org/news/2011-08-north-sea-oil-leak-biggest.amp",
+    "https://www.gov.uk/government/news/statement-on-oil-leak-from-pipeline-at-the-gannet-alpha-platform"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "NWE-15",
+   "region": "nw_europe",
+   "title": "Ekofisk-area riser leak (Norwegian sector)",
+   "area": "Central North Sea, Ekofisk area (area-level)",
+   "lat": 56.55,
+   "lon": 3.21,
+   "cause": "riser/pipeline leak",
+   "oil_class": "light_crude",
+   "oil": "Ekofisk blend (light paraffinic crude, unverified)",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    200,
+    20000
+   ],
+   "adapted": false,
+   "weather": "Winter storms; summer calm.",
+   "sensitivities": "Offshore seabirds, Danish/ Dutch coasts far downwind.",
+   "coastal_state": "Norway/Denmark",
+   "policy": "Norway: mechanical recovery near source is the priority; dispersants supplementary; Norwegian Environment Agency approves dispersants; NOFO helicopters support limited spraying. (ITOPF Norway 2024 profile; depth/distance limits not verified)",
+   "airport": {
+    "icao": "ENZV",
+    "name": "Stavanger Sola",
+    "runway_ft": 9369
+   },
+   "route": null,
+   "situation": "A leak at a production installation in the Norwegian sector is observed on satellite imagery. NOFO and the operator mobilise; Norwegian authorities request external aerial dispersant under Norwegian procedures.",
+   "sources": [
+    "https://www.itopf.org/fileadmin/uploads/itopf/data/Documents/Country_Profiles/norway2024.pdf"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "NWE-16",
+   "region": "nw_europe",
+   "title": "Humber approaches tanker collision",
+   "area": "Humber approaches / Spurn, southern North Sea",
+   "lat": 53.6,
+   "lon": 0.6,
+   "cause": "collision near pilot station",
+   "oil_class": "ifo180",
+   "oil": "IFO 180 (fresh) — adapted from heavy fuel oil",
+   "level": "urgent",
+   "window_h": 6,
+   "density_t_m3": 0.95,
+   "volume_t": [
+    200,
+    3000
+   ],
+   "adapted": true,
+   "weather": "All year.",
+   "sensitivities": "Humber Estuary SAC/SPA, Lincolnshire/Yorkshire coast, seals.",
+   "coastal_state": "UK (England - MMO)",
+   "policy": "UK (MCA/MMO/Marine Scotland): oil treatment products need approval; use in <20 m depth or within 1 NM of such depths needs case-by-case specific approval; deeper water: regulators normally consulted beforehand unless force majeure/standing approval; Marine Response Centre decides. (ITOPF UK profile, 2015 - verify current MCA policy)",
+   "airport": {
+    "icao": "EGNJ",
+    "name": "Humberside",
+    "runway_ft": 7218
+   },
+   "route": null,
+   "situation": "Two ships collided near Humber approaches; leaking intermediate fuel oil (IFO 180) spreads. Dispersants require specific approval close to shore; 727 is flown from Southend (Doncaster EGCN has been closed since Nov 2022) with Humberside as the forward airfield for offshore patches.",
+   "sources": [
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/united-kingdom/"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "NWE-17",
+   "region": "nw_europe",
+   "title": "German Bight TSS collision",
+   "area": "Terschelling-German Bight TSS",
+   "lat": 54.1,
+   "lon": 6.7,
+   "cause": "collision",
+   "oil_class": "ifo180",
+   "oil": "IFO 180 (fresh) — adapted from heavy fuel oil",
+   "level": "urgent",
+   "window_h": 6,
+   "density_t_m3": 0.95,
+   "volume_t": [
+    200,
+    2000
+   ],
+   "adapted": true,
+   "weather": "Winter storms.",
+   "sensitivities": "Wadden Sea National Parks (UNESCO), seabirds; Pallas (1998) killed ~15,000 seabirds (ITOPF).",
+   "coastal_state": "Germany",
+   "policy": "Germany: mechanical first, dispersants last resort, CCME authorises; prohibited <10 m and limited-exchange areas, restricted 10-20 m, no restriction >20 m; forbidden in Baltic and Wadden Sea sectors; not used in ~20 years (ITOPF, EMSA 2010).",
+   "airport": {
+    "icao": "EDDW",
+    "name": "Bremen",
+    "runway_ft": 8642
+   },
+   "route": null,
+   "situation": "A bulker and a container ship collided in the German Bight TSS; one has a ruptured bunker tank. Germany has not used dispersants in ~20 years; mechanical recovery first. Decision on aircraft is political.",
+   "sources": [
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/germany/"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "NWE-18",
+   "region": "nw_europe",
+   "title": "Rotterdam / Maasmond approaches crude tanker",
+   "area": "Maas approaches / Europoort",
+   "lat": 52.0,
+   "lon": 3.9,
+   "cause": "collision",
+   "oil_class": "medium_crude",
+   "oil": "Medium crude cargo — adapted (fuel oil left out)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    500,
+    10000
+   ],
+   "adapted": true,
+   "weather": "All year.",
+   "sensitivities": "Zeeland Delta, Voordelta, Dutch dune coast.",
+   "coastal_state": "Netherlands",
+   "policy": "Netherlands: dispersants permitted only under strict conditions (sea state, oil type/quantity, season, depth), official authorisation required; no national dispersant stock, would seek UK help (ITOPF).",
+   "airport": {
+    "icao": "EHRD",
+    "name": "Rotterdam The Hague",
+    "runway_ft": 7218
+   },
+   "route": null,
+   "situation": "Rotterdam handled 435.8 Mt and 97.8 Mt of crude in 2024; a crude carrier and container ship collide at the Maasmond. NL has no dispersant stock and calls for UK help.",
+   "sources": [
+    "https://portofrotterdam.com/en/node/4758",
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/netherlands/"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "NWE-19",
+   "region": "nw_europe",
+   "title": "Mongstad approaches shuttle tanker",
+   "area": "Fedje approaches, west Norway",
+   "lat": 60.8,
+   "lon": 4.7,
+   "cause": "collision/grounding",
+   "oil_class": "light_crude",
+   "oil": "Troll/Gullfaks-type crude",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    500,
+    10000
+   ],
+   "adapted": false,
+   "weather": "Winter storms.",
+   "sensitivities": "Skerries, seabird colonies, salmon farms.",
+   "coastal_state": "Norway",
+   "policy": "Norway: mechanical recovery near source is the priority; dispersants supplementary; Norwegian Environment Agency approves dispersants; NOFO helicopters support limited spraying. (ITOPF Norway 2024 profile; depth/distance limits not verified)",
+   "airport": {
+    "icao": "ENBR",
+    "name": "Bergen Flesland",
+    "runway_ft": 9810
+   },
+   "route": null,
+   "situation": "A loaded tanker departing Mongstad is hit by a smaller vessel; crude released in the approaches. Norway prioritises mechanical recovery but may use dispersant offshore.",
+   "sources": [
+    "https://www.itopf.org/fileadmin/uploads/itopf/data/Documents/Country_Profiles/norway2024.pdf"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "NWE-20",
+   "region": "nw_europe",
+   "title": "Norwegian Sea shuttle tanker loading incident",
+   "area": "Haltenbanken (area-level)",
+   "lat": 65.1,
+   "lon": 6.8,
+   "cause": "transfer leak during offshore loading",
+   "oil_class": "medium_crude",
+   "oil": "Medium-light crude",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    100,
+    5000
+   ],
+   "adapted": false,
+   "weather": "Autumn-winter storms.",
+   "sensitivities": "Cold-water coral, seabird colonies, Lofoten/Trondelag coast.",
+   "coastal_state": "Norway",
+   "policy": "Norway: mechanical recovery near source is the priority; dispersants supplementary; Norwegian Environment Agency approves dispersants; NOFO helicopters support limited spraying. (ITOPF Norway 2024 profile; depth/distance limits not verified)",
+   "airport": {
+    "icao": "ENVA",
+    "name": "Trondheim Vaernes",
+    "runway_ft": 9052
+   },
+   "route": null,
+   "situation": "A hose failure during FPSO loading leaks crude. The 727 deploys from Trondheim for a long-range sortie.",
+   "sources": [
+    "https://www.itopf.org/fileadmin/uploads/itopf/data/Documents/Country_Profiles/norway2024.pdf"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "NWE-21",
+   "region": "nw_europe",
+   "title": "Skagerrak collision",
+   "area": "Skagen / Skagerrak",
+   "lat": 57.8,
+   "lon": 10.9,
+   "cause": "collision in congested approaches",
+   "oil_class": "ifo180",
+   "oil": "IFO 180 (fresh) — adapted from heavy fuel oil",
+   "level": "urgent",
+   "window_h": 6,
+   "density_t_m3": 0.95,
+   "volume_t": [
+    300,
+    5000
+   ],
+   "adapted": true,
+   "weather": "All year.",
+   "sensitivities": "Danish west coast, Swedish Bohuslan, seabirds.",
+   "coastal_state": "Denmark/Sweden",
+   "policy": "Denmark: mechanical recovery preferred; dispersants last resort with prior EPA authorisation, case by case; North Sea sector only if mechanical impossible and sensitive resources threatened; not supported in Baltic sector; no Danish dispersant stock (ITOPF 2015 profile, may be outdated). | Sweden/Denmark Baltic approaches: dispersants not supported in Baltic sector (Danish policy, ITOPF); Swedish policy unverified.",
+   "airport": {
+    "icao": "EKYT",
+    "name": "Aalborg",
+    "runway_ft": 8707
+   },
+   "route": null,
+   "situation": "Two ships collide north of Skagen; oil moves towards Danish coast.",
+   "sources": [
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/denmark/"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "NWE-22",
+   "region": "nw_europe",
+   "title": "Great Belt: shadow-fleet tanker engine failure",
+   "area": "Great Belt (Storebaelt)",
+   "lat": 55.35,
+   "lon": 11.0,
+   "cause": "engine failure of ageing, poorly maintained tanker",
+   "oil_class": "medium_crude",
+   "oil": "Russian-origin crude (e.g., Urals-type, unverified)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    1000,
+    30000
+   ],
+   "adapted": false,
+   "weather": "Winter ice and storms.",
+   "sensitivities": "Danish islands, seals, Natura 2000.",
+   "coastal_state": "Denmark",
+   "policy": "Denmark: mechanical recovery preferred; dispersants last resort with prior EPA authorisation, case by case; North Sea sector only if mechanical impossible and sensitive resources threatened; not supported in Baltic sector; no Danish dispersant stock (ITOPF 2015 profile, may be outdated).",
+   "airport": {
+    "icao": "EKCH",
+    "name": "Copenhagen Kastrup",
+    "runway_ft": 11811
+   },
+   "route": null,
+   "situation": "An ageing tanker with doubtful insurance loses propulsion in the Great Belt; shadow-fleet concerns are public (Danish inspections). Dispersants unlikely; role of the 727 minimal -> good test of policy.",
+   "sources": [
+    "https://maritime-executive.com/article/denmark-increases-inspections-of-shadow-fleet-s-old-and-worthless-ships"
+   ],
+   "confidence": "low-medium"
+  },
+  {
+   "id": "NWE-23",
+   "region": "nw_europe",
+   "title": "Falmouth Bay STS transfer",
+   "area": "Falmouth Bay",
+   "lat": 50.1,
+   "lon": -4.95,
+   "cause": "ship-to-ship transfer leak",
+   "oil_class": "medium_crude",
+   "oil": "Crude",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    50,
+    2000
+   ],
+   "adapted": false,
+   "weather": "All year; SW gales.",
+   "sensitivities": "Fal Estuary, Helford, Cornish coast.",
+   "coastal_state": "UK",
+   "policy": "UK (MCA/MMO/Marine Scotland): oil treatment products need approval; use in <20 m depth or within 1 NM of such depths needs case-by-case specific approval; deeper water: regulators normally consulted beforehand unless force majeure/standing approval; Marine Response Centre decides. (ITOPF UK profile, 2015 - verify current MCA policy)",
+   "airport": {
+    "icao": "EGHQ",
+    "name": "Newquay",
+    "runway_ft": 9003
+   },
+   "route": null,
+   "situation": "A hose failure during STS crude transfer in Falmouth Bay leaks oil.",
+   "sources": [
+    "https://falmouthharbour.co.uk/wp-content/uploads/2025/08/Ship-to-Ship-Transfers-FAQ-Aug-2025.pdf"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "NWE-24",
+   "region": "nw_europe",
+   "title": "Fawley / Solent bunkering",
+   "area": "East Solent / Nab",
+   "lat": 50.75,
+   "lon": -1.05,
+   "cause": "bunkering transfer leak",
+   "oil_class": "ifo180",
+   "oil": "IFO 180 (fresh) — adapted from heavy fuel oil",
+   "level": "urgent",
+   "window_h": 6,
+   "density_t_m3": 0.95,
+   "volume_t": [
+    20,
+    500
+   ],
+   "adapted": true,
+   "weather": "All year.",
+   "sensitivities": "Solent SAC/SPA.",
+   "coastal_state": "UK",
+   "policy": "UK (MCA/MMO/Marine Scotland): oil treatment products need approval; use in <20 m depth or within 1 NM of such depths needs case-by-case specific approval; deeper water: regulators normally consulted beforehand unless force majeure/standing approval; Marine Response Centre decides. (ITOPF UK profile, 2015 - verify current MCA policy)",
+   "airport": {
+    "icao": "EGHH",
+    "name": "Bournemouth",
+    "runway_ft": 7454
+   },
+   "route": null,
+   "situation": "A bunker barge leaks; dispersants not authorised in the Solent.",
+   "sources": [
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/united-kingdom/"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "NWE-25",
+   "region": "nw_europe",
+   "title": "Firth of Forth Hound Point",
+   "area": "Hound Point terminal",
+   "lat": 56.0,
+   "lon": -3.37,
+   "cause": "transfer leak",
+   "oil_class": "light_crude",
+   "oil": "Forties blend",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    100,
+    5000
+   ],
+   "adapted": false,
+   "weather": "All year.",
+   "sensitivities": "Forth islands seabirds.",
+   "coastal_state": "UK (Scotland)",
+   "policy": "UK (MCA/MMO/Marine Scotland): oil treatment products need approval; use in <20 m depth or within 1 NM of such depths needs case-by-case specific approval; deeper water: regulators normally consulted beforehand unless force majeure/standing approval; Marine Response Centre decides. (ITOPF UK profile, 2015 - verify current MCA policy)",
+   "airport": {
+    "icao": "EGPH",
+    "name": "Edinburgh",
+    "runway_ft": 8392
+   },
+   "route": null,
+   "situation": "Forties transfer leak at Hound Point.",
+   "sources": [
+    "https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/042720-forties-crude-tracker-hound-point-loaded-three-aframaxes-last-week-platts-cflow"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "MED-01",
+   "region": "med_africa_mideast",
+   "title": "Strait of Gibraltar collision, Levante conditions",
+   "area": "Strait of Gibraltar (eastern approaches / Alboran edge)",
+   "lat": 35.98,
+   "lon": -5.45,
+   "cause": "Chokepoint traffic collision (tanker vs LPG/cargo vessel in TSS)",
+   "oil_class": "ifo180",
+   "oil": "IFO 180 (fresh) — adapted from heavy fuel oil",
+   "level": "urgent",
+   "window_h": 6,
+   "density_t_m3": 0.95,
+   "volume_t": [
+    1000,
+    12000
+   ],
+   "adapted": true,
+   "weather": "Levante (easterly) brings fog/poor visibility and pushes oil into Bay of Gibraltar/Spanish coast; Poniente (westerly) reverses drift. Strong tidal streams and current through the Strait.",
+   "sensitivities": "Strait of Gibraltar natural park and cetacean areas, Alboran Sea, Bay of Algeciras/Gibraltar beaches and ports, tourism coasts (Costa del Sol), fisheries; Moroccan coast.",
+   "coastal_state": "Spain / UK (Gibraltar) / Morocco",
+   "policy": "Mediterranean states follow REMPEC regional guidelines (2011, 4 parts; under review 2025) with national approval/decision; case-by-case, net-environmental-benefit approach (national specifics unverified).",
+   "airport": {
+    "icao": "LEMG",
+    "name": "",
+    "runway_ft": 10500
+   },
+   "route": [
+    "EGMC",
+    "LEMG"
+   ],
+   "situation": "Two vessels have collided in the Strait of Gibraltar traffic separation scheme in reduced visibility. A tanker is holed with intermediate fuel oil (IFO 180) escaping on the westward current and drifting toward Algeciras Bay under Levante winds. Spanish maritime rescue (Salvamento Maritimo) coordinates; operator and national authorities request fixed-wing dispersant support while the oil is fresh. Window for dispersant use is short; volume estimate is rising.",
+   "sources": [
+    "https://incidentnews.noaa.gov/incident/6754",
+    "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants",
+    "https://www.rempec.org/en/knowledge-centre/online-catalogue/rempec_guidelines-for-the-use-of-dispersants-en.pdf"
+   ],
+   "confidence": "Analogue verified (NOAA); location/volumes notional."
+  },
+  {
+   "id": "MED-02",
+   "region": "med_africa_mideast",
+   "title": "Algeciras Bay bunkering transfer spill",
+   "area": "Bay of Algeciras / Gibraltar bunkering anchorages",
+   "lat": 36.08,
+   "lon": -5.38,
+   "cause": "Bunkering hub accident (hose/transfer failure, barge collision at anchor)",
+   "oil_class": "ifo180",
+   "oil": "IFO 180 (fresh) — adapted from heavy fuel oil",
+   "level": "urgent",
+   "window_h": 6,
+   "density_t_m3": 0.95,
+   "volume_t": [
+    20,
+    500
+   ],
+   "adapted": true,
+   "weather": "Poniente/Levante alternation; Levante fog. Heavy anchorage traffic year-round.",
+   "sensitivities": "Bay beaches, port and industrial intakes, Gibraltar nature reserve, marinas, tourism, shellfish.",
+   "coastal_state": "Spain / UK (Gibraltar)",
+   "policy": "REMPEC regional guidance; near-shore dispersant use normally restricted (national rules unverified); mechanical recovery preferred in the bay.",
+   "airport": {
+    "icao": "LEJR",
+    "name": "",
+    "runway_ft": 7546
+   },
+   "route": [
+    "EGMC",
+    "LEJR"
+   ],
+   "situation": "A bunker barge transferring fuel to a large merchant vessel at anchor in the Bay of Algeciras has released intermediate fuel oil (IFO 180) during a transfer failure. Slicks drift toward the bay's eastern shore. Local contractors are on scene; the 727 is requested as a surge asset mainly for aerial surveillance and limited dispersant application on offshore patches that break away toward the Strait.",
+   "sources": [
+    "https://www.consumer.es/?p=35522",
+    "https://maritime-executive.com/article/paraffin-washes-up-in-algeciras-after-tanker-collision",
+    "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants"
+   ],
+   "confidence": "Risk context verified via press; incident notional."
+  },
+  {
+   "id": "MED-03",
+   "region": "med_africa_mideast",
+   "title": "Off Malta STS crude transfer failure",
+   "area": "Malta / Hurd's Bank STS area (Sicily Channel east)",
+   "lat": 35.9,
+   "lon": 14.75,
+   "cause": "STS transfer area accident (hose failure/fender collision)",
+   "oil_class": "light_crude",
+   "oil": "Es Sider (light, sweet; roughly API mid-30s, see assay)",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    100,
+    5000
+   ],
+   "adapted": false,
+   "weather": "Gregale (NE) in winter, Sirocco (S/SE) can bring haze and heat; summer calms favour evaporation. NW Maestrale pushes slick toward Libya/open sea.",
+   "sensitivities": "Maltese coasts and marine protected areas, Posidonia meadows, tourism, desalination plants (Malta relies heavily on desalination), fisheries.",
+   "coastal_state": "Malta (also Italy/Libya downstream)",
+   "policy": "REMPEC (based in Malta) regional guidelines; Malta national contingency plan approves dispersant use case-by-case (details unverified).",
+   "airport": {
+    "icao": "LMML",
+    "name": "",
+    "runway_ft": 10991
+   },
+   "route": [
+    "EGMC",
+    "LFML",
+    "LMML"
+   ],
+   "situation": "During a crude oil ship-to-ship transfer in the designated anchorage east of Malta, a transfer hose has parted and light crude is spreading on the surface. A 3-4 knot-equivalent drift under Gregale pushes the slick southwest toward the Maltese coast. REMPEC is notified and the Malta authorities request aerial dispersant support while the crude is still fresh.",
+   "sources": [
+    "https://trading.totalenergies.com/wp-content/uploads/2025/11/ES-SIDER.pdf",
+    "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants",
+    "https://itopf.org/in-action/case-studies/independenta-bosphorus-turkey-1979"
+   ],
+   "confidence": "Location/volume notional; crude type verified via assay link."
+  },
+  {
+   "id": "MED-04",
+   "region": "med_africa_mideast",
+   "title": "Sicily Channel ageing tanker casualty",
+   "area": "Sicily Channel (between Tunisia, Sicily, Pantelleria)",
+   "lat": 36.6,
+   "lon": 12.3,
+   "cause": "Chokepoint traffic / ageing tanker (engine failure, grounding risk)",
+   "oil_class": "medium_crude",
+   "oil": "Medium crude cargo — adapted (fuel oil left out)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    5000,
+    40000
+   ],
+   "adapted": true,
+   "weather": "Sirocco and Maestrale; winter storms create high seas; summer heat accelerates evaporation.",
+   "sensitivities": "Pelagie Islands, Lampedusa turtle nesting (Caretta caretta), Pantelleria, Tunisian and Sicilian coasts, tuna/shrimp fisheries, Posidonia.",
+   "coastal_state": "Italy / Tunisia / Malta",
+   "policy": "REMPEC regional; Italian national authorisation required (details unverified).",
+   "airport": {
+    "icao": "LICJ",
+    "name": "",
+    "runway_ft": 10912
+   },
+   "route": [
+    "EGMC",
+    "LFML",
+    "LICJ"
+   ],
+   "situation": "A loaded tanker with propulsion failure has been drifting in heavy seas in the Sicily Channel and has grounded on a shoal after a failed tow. Tanks are holed and crude is escaping. Italian Coast Guard and Tunisian authorities coordinate; sea state is marginal for skimmers, so an aerial dispersant option is requested within the first day.",
+   "sources": [
+    "https://www.itopf.org/in-action/case-studies/haven-italy-1991/",
+    "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants"
+   ],
+   "confidence": "Notional scenario."
+  },
+  {
+   "id": "MED-05",
+   "region": "med_africa_mideast",
+   "title": "Genoa Roads anchorage fire and sinking",
+   "area": "Gulf of Genoa / Genoa Roads",
+   "lat": 44.3,
+   "lon": 8.95,
+   "cause": "Terminal-anchorage explosion and fire during tank cleaning (Haven-type)",
+   "oil_class": "medium_crude",
+   "oil": "Medium crude cargo — adapted (fuel oil left out)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    3000,
+    30000
+   ],
+   "adapted": true,
+   "weather": "Mistral/Tramontana; winter storms (Haven oil was pushed ashore by storms); summer sea-breeze.",
+   "sensitivities": "Ligurian coast, French Riviera and Monaco downstream, Pelagos Sanctuary (cetaceans), Cinque Terre, tourism, ports (Genoa).",
+   "coastal_state": "Italy (France/Monaco downstream)",
+   "policy": "Italy: national authorisation; regional REMPEC guidance; Haven response used mostly mechanical/booms near shore per ITOPF (dispersants not noted).",
+   "airport": {
+    "icao": "LIMJ",
+    "name": "",
+    "runway_ft": 9564
+   },
+   "route": [
+    "EGMC",
+    "LIMJ"
+   ],
+   "situation": "An explosion and fire aboard a laden tanker at the Genoa anchorage during tank operations has opened the hull. Fire fighting continues; crude is leaking and burning on the surface and a westward drift threatens the Ligurian coast and French waters. The Italian authorities and REMPEC request all available aerial resources. Expect prolonged seepage if the wreck settles.",
+   "sources": [
+    "https://www.itopf.org/in-action/case-studies/haven-italy-1991/",
+    "https://cedre.fr/en/resources/incident-information-sheets/haven",
+    "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants"
+   ],
+   "confidence": "Analogue verified; scenario notional."
+  },
+  {
+   "id": "MED-06",
+   "region": "med_africa_mideast",
+   "title": "Fos-Lavera SPM loading rupture",
+   "area": "Gulf of Fos approaches / Marseille-Fos",
+   "lat": 43.33,
+   "lon": 4.9,
+   "cause": "Terminal/SPM loading accident (hose/riser failure)",
+   "oil_class": "medium_crude",
+   "oil": "Mixed import crude (notional)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    200,
+    3000
+   ],
+   "adapted": false,
+   "weather": "Mistral is the key factor: strong NW winds push slicks southeast out to sea and complicate boom work. Summer thermal breezes.",
+   "sensitivities": "Camargue, Calanques, Cote Bleue marine park, Pelagos Sanctuary, tourism, Fos industrial intakes.",
+   "coastal_state": "France",
+   "policy": "France: dispersant use requires Prefet Maritime decision; REMPEC regional guidance. (details paraphrased from general knowledge, unverified)",
+   "airport": {
+    "icao": "LFML",
+    "name": "",
+    "runway_ft": 11483
+   },
+   "route": [
+    "EGMC",
+    "LFML"
+   ],
+   "situation": "A crude loading hose at a single point mooring off Fos has ruptured during cargo operations. A slick extends several kilometres under strong Mistral. French authorities and the terminal operator mobilise vessels; further aerial application is requested for the offshore edge of the slick away from Camargue shorelines.",
+   "sources": [
+    "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants",
+    "https://www.rempec.org/en/knowledge-centre/online-catalogue/rempec_guidelines-for-the-use-of-dispersants-en.pdf"
+   ],
+   "confidence": "Notional; locations area-level."
+  },
+  {
+   "id": "MED-07",
+   "region": "med_africa_mideast",
+   "title": "Trieste (TAL/SIOT) terminal loading spill",
+   "area": "Gulf of Trieste, northern Adriatic",
+   "lat": 45.6,
+   "lon": 13.7,
+   "cause": "Terminal loading accident / pipeline leak at crude import terminal",
+   "oil_class": "medium_crude",
+   "oil": "Medium crude (notional)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    1000,
+    10000
+   ],
+   "adapted": false,
+   "weather": "Bora (cold, violent NE) in winter pushes oil away from Trieste to open Adriatic or Slovenian/Croatian coast; summer calms.",
+   "sensitivities": "Miramare marine reserve, Grado and Marano lagoons, Slovenian coast (Piran), Istrian tourism, shellfish farms.",
+   "coastal_state": "Italy / Slovenia / Croatia",
+   "policy": "REMPEC regional guidance; Italy national authorisation (unverified).",
+   "airport": {
+    "icao": "LIPQ",
+    "name": "",
+    "runway_ft": 9843
+   },
+   "route": [
+    "EGMC",
+    "LIPQ"
+   ],
+   "situation": "A loading incident at the Trieste crude terminal has released oil into the Gulf. Bora is blowing and booms are overwhelmed. The three coastal states request outside support; dispersant application is limited to offshore patches beyond the shallow inner gulf.",
+   "sources": [
+    "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants",
+    "https://www.itopf.org/in-action/case-studies/haven-italy-1991/"
+   ],
+   "confidence": "Notional."
+  },
+  {
+   "id": "MED-08",
+   "region": "med_africa_mideast",
+   "title": "Bosphorus southern approaches collision and fire",
+   "area": "Sea of Marmara / Bosphorus southern entrance (Haydarpasa)",
+   "lat": 40.97,
+   "lon": 29.0,
+   "cause": "Chokepoint traffic collision with fire",
+   "oil_class": "light_crude",
+   "oil": "Es Sider (analogue)",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    2000,
+    50000
+   ],
+   "adapted": false,
+   "weather": "Poyraz (NE) and Lodos (SW) winds; fog; strong Bosphorus surface current to Marmara.",
+   "sensitivities": "Istanbul waterfront, Prince's Islands, Marmara fisheries, Bosphorus urban shorelines.",
+   "coastal_state": "Turkey",
+   "policy": "Turkey: national authorisation; Turkish Straits are sensitive (details unverified).",
+   "airport": {
+    "icao": "LTFM",
+    "name": "",
+    "runway_ft": 13451
+   },
+   "route": [
+    "EGMC",
+    "LIPQ",
+    "LTFM"
+   ],
+   "situation": "A laden tanker has collided with a cargo ship near the Bosphorus entrance and is on fire. Crude is burning on the water and flowing toward Haydarpasa. The straits traffic is halted. Turkish authorities coordinate; fixed-wing dispersant support is requested for any unburnt oil spreading toward open Marmara waters.",
+   "sources": [
+    "https://itopf.org/in-action/case-studies/independenta-bosphorus-turkey-1979",
+    "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants"
+   ],
+   "confidence": "Analogue verified."
+  },
+  {
+   "id": "MED-09",
+   "region": "med_africa_mideast",
+   "title": "Coastal power-station intermediate fuel oil (IFO 180) release (Jiyeh-type)",
+   "area": "Eastern Mediterranean, Lebanese coast",
+   "lat": 33.65,
+   "lon": 35.4,
+   "cause": "Conflict-related damage to a coastal fuel facility (historical analogue)",
+   "oil_class": "ifo180",
+   "oil": "IFO 180 (fresh) — adapted from heavy fuel oil",
+   "level": "urgent",
+   "window_h": 6,
+   "density_t_m3": 0.95,
+   "volume_t": [
+    10000,
+    30000
+   ],
+   "adapted": true,
+   "weather": "Summer: calm to moderate seas, prevailing westerly; oil moved northward along coast in 2006.",
+   "sensitivities": "Lebanese coast, Byblos, Syrian coast, turtle beaches, fisheries, Cyprus/Turkey at risk downstream.",
+   "coastal_state": "Lebanon (Syria downstream)",
+   "policy": "REMPEC provided assistance in 2006; dispersants unlikely for HFO.",
+   "airport": {
+    "icao": "LCLK",
+    "name": "",
+    "runway_ft": 9823
+   },
+   "route": [
+    "EGMC",
+    "LIRF",
+    "LCLK"
+   ],
+   "situation": "Following damage to a coastal power station fuel storage, intermediate fuel oil (IFO 180) is entering the sea and spreading along roughly 150 km of coast. REMPEC and UN agencies coordinate international assistance. The 727 is tasked mainly for surveillance and treatment of any lighter, fresher fractions at sea; intermediate fuel oil (IFO 180) is largely non-dispersible.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Jiyeh_Power_Station_oil_spill",
+    "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/accident-map/2006-jiyeh-power-plant-oil-spill"
+   ],
+   "confidence": "Analogue verified; kept factual and non-operational."
+  },
+  {
+   "id": "MED-10",
+   "region": "med_africa_mideast",
+   "title": "Eastern Med offshore gas platform light crude release",
+   "area": "Eastern Mediterranean offshore gas fields (Levantine Basin)",
+   "lat": 33.0,
+   "lon": 33.5,
+   "cause": "Offshore platform / subsea well incident",
+   "oil_class": "light_crude",
+   "oil": "Light crude — adapted from a light product",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    50,
+    2000
+   ],
+   "adapted": true,
+   "weather": "Winter storms with deep lows; summer calm. Surface current counter-clockwise along Levant coast.",
+   "sensitivities": "Turtle nesting beaches (Israel, Lebanon, Cyprus, Egypt), deep-sea habitats, cross-border exposure.",
+   "coastal_state": "Israel / Cyprus / Egypt / Lebanon (maritime boundaries disputed)",
+   "policy": "National approvals; REMPEC regional guidance.",
+   "airport": {
+    "icao": "LCLK",
+    "name": "",
+    "runway_ft": 9823
+   },
+   "route": [
+    "EGMC",
+    "LIRF",
+    "LCLK"
+   ],
+   "situation": "A subsea line serving an offshore gas platform has leaked light crude; a sheen and thin slick are visible across several nautical miles. Light product evaporates quickly. Operators request aerial surveillance and a dispersant assessment; actual spraying is likely only for thicker patches.",
+   "sources": [
+    "https://hakaimagazine.com/news/the-deep-threat-of-levantine-drilling/",
+    "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants"
+   ],
+   "confidence": "Notional; platform positions area-level only."
+  },
+  {
+   "id": "MED-11",
+   "region": "med_africa_mideast",
+   "title": "Libyan terminal storage/loading leak",
+   "area": "Libya coast: Es Sider / Ras Lanuf (Gulf of Sirte) and Zawiya/Mellitah (west)",
+   "lat": 30.65,
+   "lon": 18.55,
+   "cause": "Terminal loading / storage leak under unstable security (access problems)",
+   "oil_class": "light_crude",
+   "oil": "Es Sider",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    1000,
+    20000
+   ],
+   "adapted": false,
+   "weather": "Winter storms in Gulf of Sirte; Ghibli (hot southerly) in spring/summer; strong NW winds drive slicks east.",
+   "sensitivities": "Sirte Gulf coast, seabirds, fisheries; west coast: Zawiya refinery area, Mellitah, Lampedusa/Sicily downstream.",
+   "coastal_state": "Libya (limited public dispersant policy - unverified)",
+   "policy": "Not public (unverified); REMPEC support available to Libya as a Barcelona Convention party.",
+   "airport": {
+    "icao": "LMML",
+    "name": "",
+    "runway_ft": 10991
+   },
+   "route": [
+    "EGMC",
+    "LFML",
+    "LMML"
+   ],
+   "situation": "A leak at a Libyan crude storage/loading terminal has released light sweet crude into coastal waters. Security conditions restrict access, so international response is flown from Malta; REMPEC coordinates. Operators request aerial dispersion of offshore slicks before they reach unmanaged shorelines.",
+   "sources": [
+    "https://trading.totalenergies.com/wp-content/uploads/2025/11/ES-SIDER.pdf",
+    "https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/052725-oil-spill-south-of-libyas-zawiya-ongoing-amid-tripoli-tensions",
+    "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants"
+   ],
+   "confidence": "Analogue per press headline; notional specifics."
+  },
+  {
+   "id": "MED-12",
+   "region": "med_africa_mideast",
+   "title": "Suez Canal northern approach collision",
+   "area": "Port Said / Suez Canal northern entrance",
+   "lat": 31.35,
+   "lon": 32.4,
+   "cause": "Chokepoint traffic collision/grounding in canal convoy",
+   "oil_class": "medium_crude",
+   "oil": "Medium crude cargo — adapted (fuel oil left out)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    1000,
+    9000
+   ],
+   "adapted": true,
+   "weather": "Khamsin (spring) dust; NW winds funnel oil southwest; convoy scheduling constraints.",
+   "sensitivities": "Lake Manzala wetlands, Port Said, Nile delta coast, fisheries, Mediterranean entrance.",
+   "coastal_state": "Egypt",
+   "policy": "Egypt national authorisation (details unverified); Al Samidoun response information was limited.",
+   "airport": {
+    "icao": "HEBA",
+    "name": "",
+    "runway_ft": 11156
+   },
+   "route": [
+    "EGMC",
+    "LIRF",
+    "HEBA"
+   ],
+   "situation": "A laden tanker has collided with a bank/vessel in the northern canal approach and is leaking heavy crude. Convoy traffic is delayed. Authorities request assistance for the open-water extension of the slick moving offshore from Port Said.",
+   "sources": [
+    "https://cedre.fr/en/resources/incident-information-sheets/al-samidoun",
+    "https://www.rempec.org/en/our-work/pollution-preparedness-and-response/response/use-of-dispersants"
+   ],
+   "confidence": "Analogue verified."
+  },
+  {
+   "id": "ME-01",
+   "region": "med_africa_mideast",
+   "title": "Strait of Hormuz TSS collision",
+   "area": "Strait of Hormuz traffic separation scheme",
+   "lat": 26.5,
+   "lon": 56.4,
+   "cause": "Chokepoint traffic collision",
+   "oil_class": "light_crude",
+   "oil": "Arab Light / Murban (notional)",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    5000,
+    50000
+   ],
+   "adapted": false,
+   "weather": "Summer NW shamal (June-July) and haze; very high temperatures; winter shamal events; SW monsoon swell reaches Gulf of Oman.",
+   "sensitivities": "Musandam coast (Oman), UAE east coast, coral and mangroves in Gulf of Oman, desalination intakes (UAE/Oman), fisheries.",
+   "coastal_state": "Oman / UAE / Iran (security-sensitive)",
+   "policy": "Gulf states use ROPME-approved dispersant lists via MEMAC (Bahrain); decisions national (Kuwait example: case-by-case, >=15 m depth, not near intakes - ITOPF).",
+   "airport": {
+    "icao": "OMFJ",
+    "name": "",
+    "runway_ft": 10007
+   },
+   "route": [
+    "EGMC",
+    "LIRF",
+    "HECA",
+    "OBBI",
+    "OMFJ"
+   ],
+   "situation": "Two tankers have collided in the Strait of Hormuz traffic separation scheme. A laden tanker is leaking crude on a westerly set toward Musandam. MEMAC and Omani/UAE authorities coordinate international support. Airspace and routing restrictions apply; slicks have the best dispersant window in the first 6-12 hours.",
+   "sources": [
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/kuwait/",
+    "https://www.itopf.org/fileadmin/uploads/itopf/data/Documents/Country_Profiles/uae.pdf",
+    "https://gcaptain.com/attacks-on-tankers-near-fujairah-a-threat-to-oil-shuttling-trade/"
+   ],
+   "confidence": "Notional; airspace caveat."
+  },
+  {
+   "id": "ME-02",
+   "region": "med_africa_mideast",
+   "title": "Fujairah anchorage STS spill reaching beaches",
+   "area": "Fujairah anchorage and Dibba/Al Aqah coast, Gulf of Oman",
+   "lat": 25.25,
+   "lon": 56.55,
+   "cause": "STS transfer area / bunkering hub accident or illegal tank cleaning",
+   "oil_class": "medium_crude",
+   "oil": "Medium crude cargo — adapted (fuel oil left out)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    500,
+    10000
+   ],
+   "adapted": true,
+   "weather": "Winter NE winds push towards UAE east coast; SW monsoon swells (Jun-Sep) increase sea state; very warm water.",
+   "sensitivities": "Beaches and hotels at Al Aqah, Dibba, Khor Fakkan; coral and fisheries; Oman Musandam.",
+   "coastal_state": "UAE / Oman",
+   "policy": "UAE: national authorities; ROPME-approved list via MEMAC (unverified detail).",
+   "airport": {
+    "icao": "OMFJ",
+    "name": "",
+    "runway_ft": 10007
+   },
+   "route": [
+    "EGMC",
+    "LIRF",
+    "HECA",
+    "OBBI",
+    "OMFJ"
+   ],
+   "situation": "Heavy oil has washed ashore along the Fujairah east coast, thought to originate from transfer or tank-cleaning activity at the outer anchorage. Heavy traffic, bunkering and STS activity make the source difficult to identify. UAE agencies clean beaches; aerial surveillance and treatment of remaining offshore slicks are requested.",
+   "sources": [
+    "https://www.thenationalnews.com/uae/environment/oil-transfer-at-sea-may-have-caused-fujairah-spill-1.701281",
+    "https://gcaptain.com/attacks-on-tankers-near-fujairah-a-threat-to-oil-shuttling-trade/",
+    "https://www.itopf.org/fileadmin/uploads/itopf/data/Documents/Country_Profiles/uae.pdf"
+   ],
+   "confidence": "Analogue verified."
+  },
+  {
+   "id": "ME-03",
+   "region": "med_africa_mideast",
+   "title": "Ras Tanura export terminal loading spill",
+   "area": "Ras Tanura / Juaymah, Saudi Arabian Gulf",
+   "lat": 26.7,
+   "lon": 50.2,
+   "cause": "Terminal/SPM loading accident",
+   "oil_class": "medium_crude",
+   "oil": "Medium crude cargo — adapted (fuel oil left out)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    1000,
+    20000
+   ],
+   "adapted": true,
+   "weather": "NW shamal (summer and winter) with dust; extreme summer temperatures and humidity.",
+   "sensitivities": "Tarut Bay mangroves, seagrass, desalination intakes (Jubail), Bahrain downstream, fisheries.",
+   "coastal_state": "Saudi Arabia",
+   "policy": "Saudi/ROPME-MEMAC framework (details unverified).",
+   "airport": {
+    "icao": "OEDF",
+    "name": "",
+    "runway_ft": 13124
+   },
+   "route": [
+    "EGMC",
+    "LIRF",
+    "HECA",
+    "OEDF"
+   ],
+   "situation": "A loading incident at the Ras Tanura terminal has released crude, drifting southeast under shamal conditions toward Bahrain waters. Desalination intakes are at risk and the national responders request aerial application on offshore patches outside the shallow bays.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gulf_War_oil_spill",
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/kuwait/"
+   ],
+   "confidence": "Notional."
+  },
+  {
+   "id": "ME-04",
+   "region": "med_africa_mideast",
+   "title": "Kuwait Sea Island loading accident",
+   "area": "Mina Al-Ahmadi / Sea Island, Kuwait",
+   "lat": 29.07,
+   "lon": 48.25,
+   "cause": "Terminal loading accident (Gulf War analogue scale reference)",
+   "oil_class": "medium_crude",
+   "oil": "Kuwait Blend (medium-heavy sour)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    2000,
+    30000
+   ],
+   "adapted": false,
+   "weather": "Shamal; summer heat; low-visibility dust.",
+   "sensitivities": "Kuwait Bay, Bubiyan Island, mangroves/mudflats, desalination intakes, fisheries; Saudi coast downstream.",
+   "coastal_state": "Kuwait",
+   "policy": "Per ITOPF: case-by-case by on-scene commander with EPA; >=15 m depth; not near intakes; ROPME-approved list; MEMAC support.",
+   "airport": {
+    "icao": "OKKK",
+    "name": "",
+    "runway_ft": 11483
+   },
+   "route": [
+    "EGMC",
+    "LIRF",
+    "HECA",
+    "OKKK"
+   ],
+   "situation": "A loading incident at Sea Island has spilled crude. Prevailing northwesterlies push oil south toward Saudi waters. Kuwait EPA and KOC response teams are deployed; additional aircraft are requested for offshore dispersal in water deeper than 15 m.",
+   "sources": [
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/kuwait/",
+    "https://en.wikipedia.org/wiki/Gulf_War_oil_spill",
+    "https://incidentnews.noaa.gov/incident/6786"
+   ],
+   "confidence": "Analogue verified."
+  },
+  {
+   "id": "ME-05",
+   "region": "med_africa_mideast",
+   "title": "Northern Gulf shallow-water terminal incident",
+   "area": "Basrah oil terminal approaches / Khor Al-Amaya",
+   "lat": 29.7,
+   "lon": 48.8,
+   "cause": "Offshore terminal/pipeline leak (legacy infrastructure)",
+   "oil_class": "medium_crude",
+   "oil": "Basrah Medium",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    5000,
+    40000
+   ],
+   "adapted": false,
+   "weather": "Summer shamal and heat; winter storms; marsh/estuary currents from Shatt al-Arab.",
+   "sensitivities": "Shatt al-Arab marshes, Khor Abdullah mudflats, Bubiyan Island, shrimp fisheries.",
+   "coastal_state": "Iraq (Kuwait/Iran adjacent)",
+   "policy": "Limited public information (unverified).",
+   "airport": {
+    "icao": "OKKK",
+    "name": "",
+    "runway_ft": 11483
+   },
+   "route": [
+    "EGMC",
+    "LIRF",
+    "HECA",
+    "OKKK"
+   ],
+   "situation": "A leak at an offshore export pipeline has released Basrah Medium crude into the northern Gulf. The bay is shallow with limited dispersant suitability; the response targets the deeper outer edge of the slick.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gulf_War_oil_spill"
+   ],
+   "confidence": "Notional."
+  },
+  {
+   "id": "ME-06",
+   "region": "med_africa_mideast",
+   "title": "Ageing storage vessel (Safer-type) release",
+   "area": "Red Sea off Hodeidah, Yemen",
+   "lat": 15.12,
+   "lon": 42.59,
+   "cause": "Ageing FSO / storage tanker structural failure (historical risk, now mitigated)",
+   "oil_class": "light_crude",
+   "oil": "Marib Light (light crude; API unverified)",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    20000,
+    150000
+   ],
+   "adapted": false,
+   "weather": "Southern Red Sea: SE winds in winter, northerlies in summer; high temperatures; dust.",
+   "sensitivities": "Coral reefs, mangroves, Hodeidah and Salif ports, fishing communities, desalination, Eritrean Dahlak islands downstream.",
+   "coastal_state": "Yemen (conflict zone)",
+   "policy": "Regional PERSGA framework (general knowledge, unverified).",
+   "airport": {
+    "icao": "HDAM",
+    "name": "",
+    "runway_ft": 10335
+   },
+   "route": [
+    "EGMC",
+    "LIRF",
+    "HECA",
+    "OEJN",
+    "HDAM"
+   ],
+   "situation": "A deteriorating moored storage tanker holding about 1.1 million barrels is reported to be leaking. The UN and regional states coordinate; access is difficult due to the security situation. This scenario is a notional re-run of a risk that was addressed by the UN-led transfer of the oil in 2023.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/FSO_Safer",
+    "https://www.imo.org/en/mediacentre/hottopics/pages/fso-safer-oil-spill-risk.aspx"
+   ],
+   "confidence": "Analogue verified; scenario notional (risk since removed)."
+  },
+  {
+   "id": "ME-07",
+   "region": "med_africa_mideast",
+   "title": "Southern Red Sea / Bab-el-Mandeb damaged laden tanker",
+   "area": "Southern Red Sea approaches to Bab-el-Mandeb",
+   "lat": 14.28,
+   "lon": 42.31,
+   "cause": "Conflict-related tanker damage (historical analogue, factual only)",
+   "oil_class": "medium_crude",
+   "oil": "Basrah Medium",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    5000,
+    60000
+   ],
+   "adapted": false,
+   "weather": "Prevailing southerly in winter and northerly in summer; high heat; strong currents near the strait.",
+   "sensitivities": "Coral reefs, Hanish islands, Eritrean/Yemeni fisheries, shipping lanes.",
+   "coastal_state": "Yemen / Eritrea / Djibouti",
+   "policy": "PERSGA / regional (unverified).",
+   "airport": {
+    "icao": "HDAM",
+    "name": "",
+    "runway_ft": 10335
+   },
+   "route": [
+    "EGMC",
+    "LIRF",
+    "HECA",
+    "OEJN",
+    "HDAM"
+   ],
+   "situation": "A laden crude tanker has been damaged and abandoned in the southern Red Sea; fire and loss of propulsion have been reported. Salvage and naval coordination are in progress. Authorities prepare for a possible release of Basrah Medium crude and request pre-positioned aerial dispersant capability.",
+   "sources": [
+    "https://incidentnews.noaa.gov/incident/10842"
+   ],
+   "confidence": "Analogue verified."
+  },
+  {
+   "id": "ME-08",
+   "region": "med_africa_mideast",
+   "title": "Gulf of Suez platform / pipeline leak",
+   "area": "Gulf of Suez offshore fields (Ras Gharib area)",
+   "lat": 28.4,
+   "lon": 33.0,
+   "cause": "Offshore platform/pipeline leak or vessel capsizing",
+   "oil_class": "medium_crude",
+   "oil": "Suez Blend (properties unverified)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    500,
+    8000
+   ],
+   "adapted": false,
+   "weather": "Strong northerlies funnel down the Gulf of Suez year-round; sandstorms.",
+   "sensitivities": "Ras Mohammed and Sinai coral reefs, Hurghada tourism, Gulf of Suez fisheries.",
+   "coastal_state": "Egypt",
+   "policy": "Unverified.",
+   "airport": {
+    "icao": "HEGN",
+    "name": "",
+    "runway_ft": 13171
+   },
+   "route": [
+    "EGMC",
+    "LIRF",
+    "HECA",
+    "HEGN"
+   ],
+   "situation": "A leak in an offshore line in the Gulf of Suez has released crude. Persistent northerly winds drive oil south toward Sinai and Red Sea reefs. Aerial response is requested for the open-water slick.",
+   "sources": [
+    "https://www.euronews.com/2025/07/02/four-dead-after-oil-vessel-capsizes-in-egypts-gulf-of-suez"
+   ],
+   "confidence": "Notional."
+  },
+  {
+   "id": "WA-01",
+   "region": "med_africa_mideast",
+   "title": "Bonny Terminal SPM loading release",
+   "area": "Bonny Offshore Terminal, Niger Delta",
+   "lat": 4.3,
+   "lon": 7.2,
+   "cause": "Terminal/SPM loading accident",
+   "oil_class": "light_crude",
+   "oil": "Bonny Light (light sweet)",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    100,
+    3000
+   ],
+   "adapted": false,
+   "weather": "West African monsoon (Jun-Sep) brings squalls and swells; harmattan (Dec-Mar) reduces visibility.",
+   "sensitivities": "Niger Delta mangroves, nearshore fisheries, communities, Bonny Island LNG.",
+   "coastal_state": "Nigeria",
+   "policy": "Per ITOPF: dispersants permitted only offshore and only from an accepted list; NOSDRA coordinates.",
+   "airport": {
+    "icao": "DNPO",
+    "name": "",
+    "runway_ft": 9843
+   },
+   "route": [
+    "EGMC",
+    "LPPT",
+    "GCLP",
+    "GOOY",
+    "DIAP",
+    "DNPO"
+   ],
+   "situation": "An oil sheen has appeared at a loading buoy during export operations and has grown to a slick drifting toward the delta shoreline. The operator and NOSDRA coordinate. Dispersant application is permitted only offshore, so aircraft target slicks beyond the nearshore limit.",
+   "sources": [
+    "https://allafrica.com/stories/202412160394.html",
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/nigeria/",
+    "https://nairametrics.com/2025/02/05/shell-reports-another-oil-spill-in-niger-delta-over-130-spills-in-2024"
+   ],
+   "confidence": "Analogue verified."
+  },
+  {
+   "id": "WA-02",
+   "region": "med_africa_mideast",
+   "title": "Deepwater FPSO riser leak (Bonga-type)",
+   "area": "Nigerian deepwater, ~120 km offshore",
+   "lat": 4.6,
+   "lon": 4.5,
+   "cause": "Offshore FPSO / loading line leak",
+   "oil_class": "medium_crude",
+   "oil": "Bonga (notional properties)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    1000,
+    6000
+   ],
+   "adapted": false,
+   "weather": "Monsoon swells; squall lines; harmattan haze Dec-Mar.",
+   "sensitivities": "Offshore fisheries, sea turtles; slick may reach delta coast.",
+   "coastal_state": "Nigeria",
+   "policy": "Dispersants permitted offshore from accepted list (ITOPF).",
+   "airport": {
+    "icao": "DNPO",
+    "name": "",
+    "runway_ft": 9843
+   },
+   "route": [
+    "EGMC",
+    "LPPT",
+    "GCLP",
+    "GOOY",
+    "DIAP",
+    "DNPO"
+   ],
+   "situation": "A transfer line fault at an FPSO has caused a large offshore release. Production is shut in. The slick is stretched tens of kilometres by current; operator vessels apply dispersant while aircraft are requested for wide-area coverage.",
+   "sources": [
+    "https://phys.org/news/2011-12-ships-planes-major-shell-oil.html",
+    "https://skytruth.org/2011/12/shell-oil-spill-off-nigeria-how-big/",
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/nigeria/"
+   ],
+   "confidence": "Analogue verified."
+  },
+  {
+   "id": "WA-03",
+   "region": "med_africa_mideast",
+   "title": "Angola Block 17 FPSO offloading buoy release",
+   "area": "Angola deepwater Block 17 (Girassol/Dalia area)",
+   "lat": -7.45,
+   "lon": 12.0,
+   "cause": "Offshore FPSO offloading accident",
+   "oil_class": "medium_crude",
+   "oil": "Dalia/Girassol (properties unverified)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    500,
+    8000
+   ],
+   "adapted": false,
+   "weather": "Dry season (May-Sep) cooler; strong swells from the South Atlantic; Congo River plume.",
+   "sensitivities": "Congo River mouths, mangrove estuaries, fisheries.",
+   "coastal_state": "Angola",
+   "policy": "See ITOPF Angola profile.",
+   "airport": {
+    "icao": "FNLU",
+    "name": "",
+    "runway_ft": 12190
+   },
+   "route": [
+    "EGMC",
+    "LPPT",
+    "GCLP",
+    "GOOY",
+    "DIAP",
+    "FOOL",
+    "FNLU"
+   ],
+   "situation": "During offloading to a shuttle tanker, a release of crude occurred at the FPSO loading buoy. A slick extends several kilometres and is drifting offshore. Aerial dispersant application is requested.",
+   "sources": [
+    "https://cedre.fr/en/resources/incident-information-sheets/fpso-dalia",
+    "https://itopf.org/knowledge-resources/countries-territories-regions/angola",
+    "https://skytruth.org/2017/06/oil-leaks-in-angolas-golden-block/"
+   ],
+   "confidence": "Analogue verified."
+  },
+  {
+   "id": "WA-04",
+   "region": "med_africa_mideast",
+   "title": "Ghana offshore FPSO leak",
+   "area": "Ghana Tano basin / Jubilee-TEN area",
+   "lat": 4.35,
+   "lon": -2.85,
+   "cause": "Offshore FPSO or subsea line leak",
+   "oil_class": "light_crude",
+   "oil": "Jubilee (properties unverified)",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    300,
+    4000
+   ],
+   "adapted": false,
+   "weather": "Monsoon (Jun-Sep) with coastal upwelling; harmattan haze Dec-Mar.",
+   "sensitivities": "Artisanal fisheries (canoe fleet), coastal wetlands, beaches, turtle nesting.",
+   "coastal_state": "Ghana",
+   "policy": "Unverified.",
+   "airport": {
+    "icao": "DGAA",
+    "name": "",
+    "runway_ft": 11165
+   },
+   "route": [
+    "EGMC",
+    "LPPT",
+    "GCLP",
+    "GOOY",
+    "DIAP",
+    "DGAA"
+   ],
+   "situation": "A leak on an FPSO subsea line has released light crude. Ghanaian authorities coordinate with the operator and request aerial dispersal support.",
+   "sources": [
+    "https://phys.org/news/2011-12-ships-planes-major-shell-oil.html"
+   ],
+   "confidence": "Notional."
+  },
+  {
+   "id": "am_gom_mc_blowout",
+   "region": "americas_asia",
+   "title": "Deepwater subsea blowout, Mississippi Canyon",
+   "area": "Gulf of Mexico, northern deepwater",
+   "lat": 28.74,
+   "lon": -88.37,
+   "cause": "deepwater_blowout",
+   "oil_class": "light_crude",
+   "oil": "Light sweet Gulf crude (~35-40 API, notional); fresh oil + gas",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    20000,
+    300000
+   ],
+   "adapted": false,
+   "weather": "Hurricane season Jun-Nov; Loop Current eddies can carry slicks east/south; summer calm gives good spraying windows",
+   "sensitivities": "Deep-sea corals, Louisiana marsh/Chandeleur, shrimp/oyster grounds, Loop Current to Florida Keys",
+   "coastal_state": "",
+   "policy": "US NCP: dispersant use needs OSC authorization with RRT consultation; regional RRT pre-authorization zones exist offshore (distance/depth thresholds unverified in this session). Subpart J requires monitoring for major/subsurface use",
+   "airport": {
+    "icao": "KMSY",
+    "name": "Louis Armstrong New Orleans",
+    "runway_ft": 10104
+   },
+   "route": [
+    "EGMC",
+    "BIKF",
+    "BGBW",
+    "CYYR",
+    "CYHZ",
+    "KJFK",
+    "KMSY"
+   ],
+   "situation": "A drilling rig working a deepwater prospect in the northern Gulf has lost well control. A subsea plume is feeding a surface slick that is spreading in a light south-easterly flow, and a floating sheen is already within a day's drift of fishing grounds. The unified command has asked for aerial dispersant sorties against the thickest fresh oil while source-control is prepared. Your sortie window is limited by daylight, a developing sea breeze and coordination with other spray and surveillance aircraft in the response area.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Deepwater_Horizon_oil_spill",
+    "https://www.epa.gov/system/files/documents/2023-06/FACT%20SHEET%20-%20NCP%20Subpart%20J_508v3.pdf",
+    "https://admin.osrl.com/globalassets/technical-information-sheets/wide-area-aerial-dispersant-service-b727-tis.pdf",
+    "https://response.restoration.noaa.gov/node/1385",
+    "https://www.pbs.org/newshour/science/new-estimate-puts-oil-leak-at-49-million-barrels"
+   ],
+   "confidence": "medium (DWH volumes verified: NOAA ORR and PBS/government estimate; tonne conversion approximate)"
+  },
+  {
+   "id": "am_gom_loop_spm",
+   "region": "americas_asia",
+   "title": "LOOP single-point-mooring hose failure",
+   "area": "Gulf of Mexico, offshore Louisiana (LOOP)",
+   "lat": 28.89,
+   "lon": -90.03,
+   "cause": "terminal_spm",
+   "oil_class": "medium_crude",
+   "oil": "Medium sour crude (~30 API, notional)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    500,
+    5000
+   ],
+   "adapted": false,
+   "weather": "Winter fronts bring sudden wind shifts; summer thunderstorms and hurricanes",
+   "sensitivities": "Barataria/Timbalier marshes, barrier islands, Grand Isle, Fourchon port facilities",
+   "coastal_state": "",
+   "policy": "US NCP/RRT VI offshore pre-authorization concept applies beyond a minimum distance/depth (unverified)",
+   "airport": {
+    "icao": "KMSY",
+    "name": "Louis Armstrong New Orleans",
+    "runway_ft": 10104
+   },
+   "route": [
+    "EGMC",
+    "BIKF",
+    "BGBW",
+    "CYYR",
+    "CYHZ",
+    "KJFK",
+    "KMSY"
+   ],
+   "situation": "During VLCC offloading at a deepwater single-point mooring about 20 NM off the Louisiana coast, a floating hose string has parted and crude is leaking before pumps were stopped. A slick of several kilometres is drifting north-west toward the barrier islands in light winds. Response contractors are mobilising vessels; aerial dispersant is requested to treat the thick core before it reaches the 3 NM line and shallow water.",
+   "sources": [
+    "https://www.epa.gov/system/files/documents/2023-06/FACT%20SHEET%20-%20NCP%20Subpart%20J_508v3.pdf",
+    "https://admin.osrl.com/globalassets/technical-information-sheets/wide-area-aerial-dispersant-service-b727-tis.pdf"
+   ],
+   "confidence": "low-medium (notional site; LOOP offshore location approximate)"
+  },
+  {
+   "id": "am_houston_ship_channel",
+   "region": "americas_asia",
+   "title": "Tanker collision, Galveston Bay approaches",
+   "area": "Texas coast, Houston Ship Channel entrance",
+   "lat": 29.33,
+   "lon": -94.62,
+   "cause": "tanker_collision",
+   "oil_class": "medium_crude",
+   "oil": "Medium crude cargo — adapted (fuel oil left out)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    500,
+    6000
+   ],
+   "adapted": true,
+   "weather": "Spring fog closures of the channel; Gulf fronts; hurricane season",
+   "sensitivities": "Galveston Bay oyster reefs, bird rookeries on spoil islands, Bolivar Peninsula beaches",
+   "coastal_state": "",
+   "policy": "Nearshore/bay: dispersant normally not pre-authorized; case-by-case OSC approval (unverified)",
+   "airport": {
+    "icao": "KHOU",
+    "name": "Houston Hobby",
+    "runway_ft": 7602
+   },
+   "route": [
+    "EGMC",
+    "BIKF",
+    "BGBW",
+    "CYYR",
+    "CYHZ",
+    "KJFK",
+    "KHOU"
+   ],
+   "situation": "Two vessels have collided in fog at the entrance to the Houston Ship Channel and a tanker's cargo and bunker tanks are open. Oil is moving out of the channel with the ebb and toward Bolivar Roads. Most of it is inside waters where dispersants are rarely approved, so aerial spraying is limited to the offshore edge of the slick while booming and skimming protect the bay. The planner must decide where spraying is permitted and where it is not.",
+   "sources": [
+    "https://www.epa.gov/system/files/documents/2023-06/FACT%20SHEET%20-%20NCP%20Subpart%20J_508v3.pdf"
+   ],
+   "confidence": "low (notional)"
+  },
+  {
+   "id": "am_campeche_blowout",
+   "region": "americas_asia",
+   "title": "Shallow-water blowout, Campeche Sound",
+   "area": "Southern Gulf of Mexico, Mexico",
+   "lat": 19.4,
+   "lon": -92.32,
+   "cause": "shallow_blowout",
+   "oil_class": "medium_crude",
+   "oil": "Medium crude (~22-30 API, notional); Maya-like heavier components",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    10000,
+    100000
+   ],
+   "adapted": false,
+   "weather": "Hurricane/northers season; hot summers",
+   "sensitivities": "Laguna de Terminos, mangroves, sea-turtle nesting beaches (Mexico and Texas)",
+   "coastal_state": "",
+   "policy": "Mexico dispersant policy unverified; Pemex is lead operator",
+   "airport": {
+    "icao": "MMVR",
+    "name": "Villahermosa",
+    "runway_ft": 7874
+   },
+   "route": [
+    "EGMC",
+    "BIKF",
+    "BGBW",
+    "CYYR",
+    "CYHZ",
+    "KJFK",
+    "KMSY",
+    "MMVR"
+   ],
+   "situation": "A production-platform well in the Campeche Sound has blown out. Surface oil of medium weight is already forming mousse and moving west with the prevailing current. International support has been requested; the 727 would fly spray sorties in the first days while heavier mousse is handled by vessels. Cross-border drift toward Texas is a political and planning factor.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ixtoc_I_oil_spill",
+    "https://admin.osrl.com/globalassets/technical-information-sheets/wide-area-aerial-dispersant-service-b727-tis.pdf",
+    "https://www.whoi.edu/oil/ixtoc-I",
+    "https://response.restoration.noaa.gov/node/1385"
+   ],
+   "confidence": "low (Mexican policy not researched)"
+  },
+  {
+   "id": "am_gom_hurricane_infra",
+   "region": "americas_asia",
+   "title": "Hurricane damage to platforms and pipelines",
+   "area": "Northern Gulf of Mexico shelf",
+   "lat": 29.0,
+   "lon": -89.5,
+   "cause": "hurricane_damage",
+   "oil_class": "medium_crude",
+   "oil": "Mixed condensate/crude from multiple points",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    500,
+    10000
+   ],
+   "adapted": false,
+   "weather": "Peak Aug-Oct; spills appear after storm passage with debris and damaged helidecks",
+   "sensitivities": "Marshes, Chandeleur Islands, commercial fisheries",
+   "coastal_state": "",
+   "policy": "US NCP OSC authorization; offshore pre-authorization zones (unverified)",
+   "airport": {
+    "icao": "KMSY",
+    "name": "Louis Armstrong New Orleans",
+    "runway_ft": 10104
+   },
+   "route": [
+    "EGMC",
+    "BIKF",
+    "BGBW",
+    "CYYR",
+    "CYHZ",
+    "KJFK",
+    "KMSY"
+   ],
+   "situation": "After a major hurricane crossed the shelf, aerial surveys show multiple sheens near damaged platforms and a ruptured pipeline. No single source dominates but several slicks total thousands of tonnes and the storm surge has left airfields debris-strewn. Aerial dispersant is requested on the larger offshore slicks; the planner must account for airport closures and residual winds.",
+   "sources": [
+    "https://www.epa.gov/system/files/documents/2023-06/FACT%20SHEET%20-%20NCP%20Subpart%20J_508v3.pdf"
+   ],
+   "confidence": "low-medium"
+  },
+  {
+   "id": "am_bahamas_gb",
+   "region": "americas_asia",
+   "title": "Hurricane-damaged tank farm, Grand Bahama",
+   "area": "Bahamas, north shore of Grand Bahama",
+   "lat": 26.62,
+   "lon": -78.37,
+   "cause": "terminal_hurricane",
+   "oil_class": "medium_crude",
+   "oil": "Crude/condensate and fuel from storage tanks (notional)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    200,
+    3000
+   ],
+   "adapted": false,
+   "weather": "Hurricane season Jun-Nov; storm surge flooding",
+   "sensitivities": "Coral reefs, mangrove creeks, Lucayan National Park",
+   "coastal_state": "",
+   "policy": "Bahamas dispersant policy unverified",
+   "airport": {
+    "icao": "MYGF",
+    "name": "Grand Bahama International",
+    "runway_ft": 11019
+   },
+   "route": [
+    "EGMC",
+    "BIKF",
+    "BGBW",
+    "CYYR",
+    "CYHZ",
+    "KJFK",
+    "KMIA",
+    "MYGF"
+   ],
+   "situation": "A category-4 hurricane has stalled over Grand Bahama and surge has flooded a large oil terminal. Tank damage has released oil into creeks and nearshore waters. Most oil is in very shallow water where dispersants are doubtful, and the airport is only now reopening. The 727 may be tasked with offshore slicks and aerial surveillance.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Hurricane_Dorian"
+   ],
+   "confidence": "low (volumes unverified)"
+  },
+  {
+   "id": "am_statia_sts",
+   "region": "americas_asia",
+   "title": "Ship-to-ship transfer leak, St Eustatius",
+   "area": "Eastern Caribbean, St Eustatius",
+   "lat": 17.48,
+   "lon": -62.98,
+   "cause": "sts_terminal",
+   "oil_class": "medium_crude",
+   "oil": "Medium crude cargo — adapted (fuel oil left out)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    1000,
+    20000
+   ],
+   "adapted": true,
+   "weather": "Trade winds 15-25 kt; hurricane season",
+   "sensitivities": "Statia Marine Park coral reefs, turtle nesting, St Kitts/Saba/St Barts",
+   "coastal_state": "",
+   "policy": "Local/Dutch Caribbean policy unverified",
+   "airport": {
+    "icao": "TNCM",
+    "name": "Princess Juliana, St Maarten",
+    "runway_ft": 7546
+   },
+   "route": [
+    "EGMC",
+    "BIKF",
+    "BGBW",
+    "CYYR",
+    "CYHZ",
+    "KJFK",
+    "KMIA",
+    "TNCM"
+   ],
+   "situation": "A hose coupling has failed during a ship-to-ship transfer of crude near the St Eustatius terminal, releasing oil before emergency shutdown. Trade winds are driving the slick west toward Saba and St Kitts reefs. St Maarten is the only nearby airport with a runway suitable for the 727.",
+   "sources": [
+    "https://admin.osrl.com/globalassets/technical-information-sheets/wide-area-aerial-dispersant-service-b727-tis.pdf"
+   ],
+   "confidence": "low-medium (notional)"
+  },
+  {
+   "id": "am_aruba_bunker",
+   "region": "americas_asia",
+   "title": "Bunkering collision off Aruba",
+   "area": "Southern Caribbean, Aruba and Curacao",
+   "lat": 12.5,
+   "lon": -70.02,
+   "cause": "bunkering_collision",
+   "oil_class": "ifo180",
+   "oil": "IFO 180 (fresh) — adapted from heavy fuel oil",
+   "level": "urgent",
+   "window_h": 6,
+   "density_t_m3": 0.95,
+   "volume_t": [
+    300,
+    3000
+   ],
+   "adapted": true,
+   "weather": "Easterly trade winds, calm west-coast lee",
+   "sensitivities": "Coral reefs, mangroves at Spaans Lagoen, tourism beaches",
+   "coastal_state": "",
+   "policy": "Local policy unverified",
+   "airport": {
+    "icao": "TNCA",
+    "name": "Aruba Reina Beatrix",
+    "runway_ft": 9000
+   },
+   "route": [
+    "EGMC",
+    "BIKF",
+    "BGBW",
+    "CYYR",
+    "CYHZ",
+    "KJFK",
+    "KMIA",
+    "TNCA"
+   ],
+   "situation": "A bunkering barge and a tanker have collided in the lee of the island and intermediate fuel oil (IFO 180) is spreading north along the tourist coast. The oil is heavy and sticky, so aerial dispersant has little value; the 727 is more useful for spotting and tracking slicks. This scenario demonstrates a case where the planner should flag dispersant as poorly suited.",
+   "sources": [
+    "https://www.itopf.org/in-action/case-studies/gulfstream-trinidad-and-tobago-2024/"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "am_trinidad_tobago",
+   "region": "americas_asia",
+   "title": "Barge capsize, intermediate fuel oil (IFO 180), Tobago",
+   "area": "Trinidad and Tobago, Tobago southwest",
+   "lat": 11.18,
+   "lon": -60.77,
+   "cause": "barge_capsize",
+   "oil_class": "ifo180",
+   "oil": "IFO 180 (fresh) — adapted from heavy fuel oil",
+   "level": "urgent",
+   "window_h": 6,
+   "density_t_m3": 0.95,
+   "volume_t": [
+    1000,
+    5000
+   ],
+   "adapted": true,
+   "weather": "Swell and trade winds; hurricane season edge",
+   "sensitivities": "Buccoo Reef, Bon Accord lagoon, Tobago shoreline tourism",
+   "coastal_state": "",
+   "policy": "Local policy unverified",
+   "airport": {
+    "icao": "TTPP",
+    "name": "Piarco, Trinidad",
+    "runway_ft": 10500
+   },
+   "route": [
+    "EGMC",
+    "BIKF",
+    "BGBW",
+    "CYYR",
+    "CYHZ",
+    "KJFK",
+    "KMIA",
+    "TNCM",
+    "TTPP"
+   ],
+   "situation": "A tug-barge unit carrying intermediate fuel oil (IFO 180) has capsized off Tobago. The oil is leaking and drifting to the shore; dispersant is not suitable for intermediate fuel oil (IFO 180). The response is dominated by shoreline clean-up, wreck salvage and logistics.",
+   "sources": [
+    "https://www.itopf.org/in-action/case-studies/gulfstream-trinidad-and-tobago-2024/"
+   ],
+   "confidence": "high (ITOPF fetched)"
+  },
+  {
+   "id": "am_venezuela_paraguana",
+   "region": "americas_asia",
+   "title": "Refinery terminal release, Paraguana",
+   "area": "Gulf of Venezuela, Paraguana Peninsula",
+   "lat": 11.74,
+   "lon": -70.22,
+   "cause": "terminal_failure",
+   "oil_class": "medium_crude",
+   "oil": "Medium crude cargo — adapted (fuel oil left out)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    500,
+    10000
+   ],
+   "adapted": true,
+   "weather": "Strong east winds; hurricane belt margin",
+   "sensitivities": "Mangroves, reefs, flamingo wetlands",
+   "coastal_state": "",
+   "policy": "Venezuela dispersant policy unverified",
+   "airport": {
+    "icao": "SVJC",
+    "name": "Josefa Camejo, Paraguana",
+    "runway_ft": 9186
+   },
+   "route": [
+    "EGMC",
+    "BIKF",
+    "BGBW",
+    "CYYR",
+    "CYHZ",
+    "KJFK",
+    "KMIA",
+    "TNCA",
+    "SVJC"
+   ],
+   "situation": "A leak at a large refinery export terminal has produced an oil slick in the Gulf of Venezuela that is moving onto the Paraguana coast. Sanctions, airspace and permissions may complicate any foreign aircraft deployment. Treat as a political-access exercise in the planner.",
+   "sources": [
+    "https://admin.osrl.com/globalassets/technical-information-sheets/wide-area-aerial-dispersant-service-b727-tis.pdf"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "am_guyana_stabroek",
+   "region": "americas_asia",
+   "title": "FPSO riser or offloading leak, Stabroek Block",
+   "area": "Offshore Guyana (Stabroek) and Suriname Block 58 region",
+   "lat": 7.6,
+   "lon": -57.3,
+   "cause": "fpso_riser_offloading",
+   "oil_class": "light_crude",
+   "oil": "Light sweet crude (~32 API)",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    500,
+    25000
+   ],
+   "adapted": false,
+   "weather": "Guiana Current 1-2 kt NW; ITCZ squalls, little hurricane risk",
+   "sensitivities": "Mangrove coast, turtle nesting, Shell Beach, fisheries",
+   "coastal_state": "",
+   "policy": "Guyana EPA/operator OSRP includes dispersant planning (unverified details)",
+   "airport": {
+    "icao": "SYCJ",
+    "name": "Cheddi Jagan, Georgetown",
+    "runway_ft": 11023
+   },
+   "route": [
+    "EGMC",
+    "BIKF",
+    "BGBW",
+    "CYYR",
+    "CYHZ",
+    "KJFK",
+    "KMIA",
+    "TNCM",
+    "TTPP",
+    "SYCJ"
+   ],
+   "situation": "An FPSO offloading hose or riser leak has released crude about 100 NM offshore. The Guiana Current is carrying the slick north-west along the coast. Vessels from the operator are deploying; the 727 is requested for the first 48 h to treat offshore slicks away from mangroves.",
+   "sources": [
+    "https://corporate.exxonmobil.com/-/media/global/files/locations/guyana-operations/oil-spill-response-plan_emgl.pdf",
+    "https://admin.osrl.com/globalassets/technical-information-sheets/wide-area-aerial-dispersant-service-b727-tis.pdf"
+   ],
+   "confidence": "low-medium"
+  },
+  {
+   "id": "am_brazil_santos",
+   "region": "americas_asia",
+   "title": "FPSO offloading incident, Santos Basin pre-salt",
+   "area": "South Atlantic, Santos Basin",
+   "lat": -25.2,
+   "lon": -42.8,
+   "cause": "fpso_offloading",
+   "oil_class": "medium_crude",
+   "oil": "Medium crude (~28-30 API)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    500,
+    15000
+   ],
+   "adapted": false,
+   "weather": "Winter fronts; southwesterlies",
+   "sensitivities": "Rio and Santos coast, Ilha Grande, Cabo Frio upwelling",
+   "coastal_state": "",
+   "policy": "Brazil: CONAMA 472/2015 regulates dispersant use, with ANVISA/IBAMA product approval (unverified details)",
+   "airport": {
+    "icao": "SBGL",
+    "name": "Rio Galeao",
+    "runway_ft": 13123
+   },
+   "route": [
+    "EGMC",
+    "LPPT",
+    "GCRR",
+    "GVAC",
+    "SBFZ",
+    "SBSV",
+    "SBGL"
+   ],
+   "situation": "A shuttle tanker has parted its hawser during offloading at a pre-salt FPSO. Oil is spreading in rough winter seas. Brazil has strict dispersant rules so aerial spraying requires approval; the planner must show a pre-approval step.",
+   "sources": [
+    "https://www.normasbrasil.com.br/norma/resolucao-472-2015_313469.html",
+    "https://www.itopf.org/knowledge-resources/countries-territories-regions/brazil/"
+   ],
+   "confidence": "low-medium"
+  },
+  {
+   "id": "am_brazil_campos",
+   "region": "americas_asia",
+   "title": "Shuttle-tanker collision, Campos Basin",
+   "area": "South Atlantic, Campos Basin",
+   "lat": -22.5,
+   "lon": -40.0,
+   "cause": "tanker_collision",
+   "oil_class": "medium_crude",
+   "oil": "Medium crude cargo — adapted (fuel oil left out)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    1000,
+    15000
+   ],
+   "adapted": true,
+   "weather": "Southwest swell, cold-front winds",
+   "sensitivities": "Cabo Frio, Abrolhos, coastal resorts",
+   "coastal_state": "",
+   "policy": "CONAMA 472/2015 (unverified details)",
+   "airport": {
+    "icao": "SBGL",
+    "name": "Rio Galeao",
+    "runway_ft": 13123
+   },
+   "route": [
+    "EGMC",
+    "LPPT",
+    "GCRR",
+    "GVAC",
+    "SBFZ",
+    "SBSV",
+    "SBGL"
+   ],
+   "situation": "A shuttle tanker has collided with an FPSO supply vessel. Medium to heavy crude is forming mousse. Dispersant window is short.",
+   "sources": [
+    "https://www.normasbrasil.com.br/norma/resolucao-472-2015_313469.html"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "am_newfoundland_hibernia",
+   "region": "americas_asia",
+   "title": "Iceberg or storm damage, Grand Banks",
+   "area": "Offshore Newfoundland, Jeanne d'Arc Basin",
+   "lat": 46.75,
+   "lon": -48.78,
+   "cause": "platform_vessel_incident",
+   "oil_class": "light_crude",
+   "oil": "Light crude (~34 API)",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    1000,
+    20000
+   ],
+   "adapted": false,
+   "weather": "Fog, icebergs spring, North Atlantic storms",
+   "sensitivities": "Seabird colonies, cod/crab fisheries, Witless Bay",
+   "coastal_state": "",
+   "policy": "Canadian dispersant approval via C-NLOPB/ECCC (unverified)",
+   "airport": {
+    "icao": "CYYT",
+    "name": "St John's",
+    "runway_ft": 8502
+   },
+   "route": [
+    "EGMC",
+    "BIKF",
+    "BGBW",
+    "CYYR",
+    "CYYT"
+   ],
+   "situation": "A shuttle tanker has been damaged and is leaking crude near an offshore platform in poor visibility. Cold sea and strong winds shorten dispersant windows. Icebergs are tracked.",
+   "sources": [
+    "https://admin.osrl.com/globalassets/technical-information-sheets/wide-area-aerial-dispersant-service-b727-tis.pdf"
+   ],
+   "confidence": "low-medium"
+  },
+  {
+   "id": "am_alaska_pws",
+   "region": "americas_asia",
+   "title": "Tanker grounding, Prince William Sound",
+   "area": "Alaska, Prince William Sound",
+   "lat": 60.85,
+   "lon": -147.0,
+   "cause": "tanker_grounding",
+   "oil_class": "medium_crude",
+   "oil": "Alaska North Slope crude (~30 API)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    5000,
+    40000
+   ],
+   "adapted": false,
+   "weather": "Cold, storms",
+   "sensitivities": "Salmon hatcheries, otters, seabird colonies, fjord shorelines",
+   "coastal_state": "",
+   "policy": "Alaska RRT pre-approval zones (unverified)",
+   "airport": {
+    "icao": "PACV",
+    "name": "Cordova Mudhole Smith",
+    "runway_ft": 7500
+   },
+   "route": [
+    "EGMC",
+    "BIKF",
+    "BGSF",
+    "CYFB",
+    "CYYQ",
+    "CYEG",
+    "CYXY",
+    "PACV"
+   ],
+   "situation": "A laden tanker has grounded after leaving Valdez. Crude is emerging. Local resources are first responders; the 727 is flown from the UK as a special case with a very long positioning route.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Exxon_Valdez_oil_spill",
+    "https://www.itopf.org/fileadmin/uploads/itopf/data/Stats/Oil_Spill_Stats_brochure_2025_lo.pdf",
+    "https://response.restoration.noaa.gov/node/1385"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "ap_singapore_strait",
+   "region": "americas_asia",
+   "title": "Collision in the Singapore Strait",
+   "area": "Singapore Strait / Phillip Channel",
+   "lat": 1.17,
+   "lon": 103.7,
+   "cause": "tanker_collision",
+   "oil_class": "medium_crude",
+   "oil": "Medium crude cargo — adapted (fuel oil left out)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    800,
+    10000
+   ],
+   "adapted": true,
+   "weather": "Monsoons NE Dec-Mar, SW Jun-Sep; squalls",
+   "sensitivities": "Sentosa beaches, coral at Pulau Hantu, mangroves",
+   "coastal_state": "",
+   "policy": "MPA approval needed (unverified)",
+   "airport": {
+    "icao": "WSSS",
+    "name": "Changi",
+    "runway_ft": 13123
+   },
+   "route": [
+    "EGMC",
+    "LIRF",
+    "HECA",
+    "OBBI",
+    "VABB",
+    "VCBI",
+    "WMKP",
+    "WSSS"
+   ],
+   "situation": "A collision in the Singapore Strait has opened a tank. Fuel oil is drifting toward Johor and Singapore islands. Dispersants are rarely used inside the strait; most of the response is mechanical.",
+   "sources": [
+    "https://www.itopf.org/in-action/case-studies/marine-honour-singapore-2024/"
+   ],
+   "confidence": "high (ITOPF fetched)"
+  },
+  {
+   "id": "ap_malacca_north",
+   "region": "americas_asia",
+   "title": "Tanker collision, Strait of Malacca",
+   "area": "Strait of Malacca off Port Klang",
+   "lat": 2.7,
+   "lon": 101.0,
+   "cause": "tanker_collision",
+   "oil_class": "medium_crude",
+   "oil": "Medium crude cargo — adapted (fuel oil left out)",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    2000,
+    20000
+   ],
+   "adapted": true,
+   "weather": "Sumatra squalls, SW monsoon",
+   "sensitivities": "Mangroves, fish farms, Pulau Carey",
+   "coastal_state": "",
+   "policy": "Malaysia DOE approval (unverified)",
+   "airport": {
+    "icao": "WMKK",
+    "name": "KLIA",
+    "runway_ft": 13530
+   },
+   "route": [
+    "EGMC",
+    "LIRF",
+    "HECA",
+    "OBBI",
+    "VABB",
+    "VCBI",
+    "WMKP",
+    "WMKK"
+   ],
+   "situation": "A VLCC and a container vessel have collided in the Malacca Strait traffic lane. Oil is leaking south-east toward mangroves. Multiple states are involved and dispersant approval is slow.",
+   "sources": [
+    "https://www.itopf.org/in-action/case-studies/marine-honour-singapore-2024/"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "ap_natuna",
+   "region": "americas_asia",
+   "title": "FPSO leak, Natuna Sea",
+   "area": "South China Sea, Natuna / Anambas",
+   "lat": 4.5,
+   "lon": 107.5,
+   "cause": "fpso_leak",
+   "oil_class": "light_crude",
+   "oil": "Light crude/condensate",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    500,
+    10000
+   ],
+   "adapted": false,
+   "weather": "Monsoon winds, rare cyclones",
+   "sensitivities": "Reefs, Natuna islands fisheries",
+   "coastal_state": "",
+   "policy": "Indonesia approval (unverified)",
+   "airport": {
+    "icao": "WIDD",
+    "name": "Batam Hang Nadim",
+    "runway_ft": 13218
+   },
+   "route": [
+    "EGMC",
+    "LIRF",
+    "HECA",
+    "OBBI",
+    "VABB",
+    "VCBI",
+    "WMKP",
+    "WSSS",
+    "WIDD"
+   ],
+   "situation": "An FPSO offloading incident has released light crude; most of it evaporates but a slick persists.",
+   "sources": [
+    "https://admin.osrl.com/globalassets/technical-information-sheets/wide-area-aerial-dispersant-service-b727-tis.pdf"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "ap_gulf_thailand",
+   "region": "americas_asia",
+   "title": "SPM hose failure, Map Ta Phut",
+   "area": "Gulf of Thailand, Rayong",
+   "lat": 12.55,
+   "lon": 101.2,
+   "cause": "spm_terminal",
+   "oil_class": "medium_crude",
+   "oil": "Crude, medium",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    200,
+    2000
+   ],
+   "adapted": false,
+   "weather": "NE monsoon Nov-Feb; SW May-Oct",
+   "sensitivities": "Samet Island, coral, tourist beaches",
+   "coastal_state": "",
+   "policy": "Thailand policy unverified",
+   "airport": {
+    "icao": "VTBU",
+    "name": "U-Tapao",
+    "runway_ft": 11500
+   },
+   "route": [
+    "EGMC",
+    "LIRF",
+    "HECA",
+    "OBBI",
+    "VABB",
+    "VCBI",
+    "WMKP",
+    "VTBU"
+   ],
+   "situation": "A hose failure at a single point mooring has released crude near Rayong. Wind is pushing slicks toward tourist beaches.",
+   "sources": [
+    "https://admin.osrl.com/globalassets/technical-information-sheets/wide-area-aerial-dispersant-service-b727-tis.pdf"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "ap_bohai",
+   "region": "americas_asia",
+   "title": "Platform leak, Bohai Bay",
+   "area": "Bohai Bay, China",
+   "lat": 38.3,
+   "lon": 120.0,
+   "cause": "platform_leak",
+   "oil_class": "medium_crude",
+   "oil": "Medium crude plus drilling mud",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    100,
+    2000
+   ],
+   "adapted": false,
+   "weather": "Winter ice, summer typhoon fringe",
+   "sensitivities": "Fisheries, Yellow River Delta",
+   "coastal_state": "",
+   "policy": "China MSA policy unverified",
+   "airport": {
+    "icao": "ZSYT",
+    "name": "Yantai",
+    "runway_ft": 11155
+   },
+   "route": [
+    "EGMC",
+    "LIRF",
+    "HECA",
+    "OBBI",
+    "VABB",
+    "VCBI",
+    "WMKP",
+    "VHHH",
+    "ZSYT"
+   ],
+   "situation": "An offshore platform leak in Bohai Bay is spreading through shallow semi-enclosed water.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/2011_Bohai_Bay_oil_spill"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "ap_east_china_sea",
+   "region": "americas_asia",
+   "title": "light crude tanker collision, East China Sea",
+   "area": "East China Sea",
+   "lat": 30.0,
+   "lon": 125.0,
+   "cause": "tanker_collision_fire",
+   "oil_class": "light_crude",
+   "oil": "Light crude — adapted from a light product",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    20000,
+    136000
+   ],
+   "adapted": true,
+   "weather": "Winter monsoon",
+   "sensitivities": "Ryukyu Islands, fisheries",
+   "coastal_state": "",
+   "policy": "Chinese/Japanese authorities unverified",
+   "airport": {
+    "icao": "ZSPD",
+    "name": "Pudong",
+    "runway_ft": 13123
+   },
+   "route": [
+    "EGMC",
+    "LIRF",
+    "HECA",
+    "OBBI",
+    "VABB",
+    "VCBI",
+    "WMKP",
+    "VHHH",
+    "ZSPD"
+   ],
+   "situation": "A light crude tanker collision and fire; oil mostly burns or evaporates; no dispersant.",
+   "sources": [
+    "https://cedre.fr/en/resources/incident-information-sheets/mt-sanchi"
+   ],
+   "confidence": "high (Cedre fetched)"
+  },
+  {
+   "id": "ap_korea_taean",
+   "region": "americas_asia",
+   "title": "Storm collision, Yellow Sea",
+   "area": "West coast of South Korea, Taean",
+   "lat": 36.87,
+   "lon": 126.05,
+   "cause": "barge_collision_storm",
+   "oil_class": "medium_crude",
+   "oil": "Mixed crude",
+   "level": "urgent",
+   "window_h": 24,
+   "density_t_m3": 0.88,
+   "volume_t": [
+    5000,
+    15000
+   ],
+   "adapted": false,
+   "weather": "Winter storms",
+   "sensitivities": "Beaches, aquaculture farms",
+   "coastal_state": "",
+   "policy": "Korea policy unverified",
+   "airport": {
+    "icao": "RKSI",
+    "name": "Incheon",
+    "runway_ft": 13123
+   },
+   "route": [
+    "EGMC",
+    "LIRF",
+    "HECA",
+    "OBBI",
+    "VABB",
+    "VCBI",
+    "WMKP",
+    "VHHH",
+    "RKSI"
+   ],
+   "situation": "A towed crane barge has broken free in a gale and holed an anchored tanker, spilling crude near Daesan.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Hebei_Spirit_oil_spill"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "ap_java_sea",
+   "region": "americas_asia",
+   "title": "Well blowout, North West Java",
+   "area": "Java Sea, Indonesia",
+   "lat": -5.9,
+   "lon": 107.75,
+   "cause": "shallow_blowout",
+   "oil_class": "light_crude",
+   "oil": "Light crude",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    500,
+    5000
+   ],
+   "adapted": false,
+   "weather": "Monsoon",
+   "sensitivities": "Mangroves, Thousand Islands",
+   "coastal_state": "",
+   "policy": "Indonesia policy unverified",
+   "airport": {
+    "icao": "WIII",
+    "name": "Jakarta Soekarno-Hatta",
+    "runway_ft": 12008
+   },
+   "route": [
+    "EGMC",
+    "LIRF",
+    "HECA",
+    "OBBI",
+    "VABB",
+    "VCBI",
+    "WMKP",
+    "WSSS",
+    "WIII"
+   ],
+   "situation": "A shallow well off Java has blown out.",
+   "sources": [
+    "https://admin.osrl.com/globalassets/technical-information-sheets/wide-area-aerial-dispersant-service-b727-tis.pdf"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "ap_montara",
+   "region": "americas_asia",
+   "title": "Wellhead platform blowout, Timor Sea",
+   "area": "Timor Sea, NW Australia",
+   "lat": -12.67,
+   "lon": 124.54,
+   "cause": "wellhead_blowout",
+   "oil_class": "light_crude",
+   "oil": "Light sweet crude",
+   "level": "dispersible",
+   "window_h": 48,
+   "density_t_m3": 0.84,
+   "volume_t": [
+    2000,
+    10000
+   ],
+   "adapted": false,
+   "weather": "Wet season Nov-Apr, dry May-Oct",
+   "sensitivities": "Ashmore Reef, Browse Basin, Rowley Shoals",
+   "coastal_state": "",
+   "policy": "AMSA National Plan permits dispersant use; dedicated contracted aircraft",
+   "airport": {
+    "icao": "YPDN",
+    "name": "Darwin",
+    "runway_ft": 11004
+   },
+   "route": [
+    "EGMC",
+    "LIRF",
+    "HECA",
+    "OBBI",
+    "VABB",
+    "VCBI",
+    "WMKP",
+    "WSSS",
+    "WADD",
+    "YPDN"
+   ],
+   "situation": "A wellhead platform blowout in the Timor Sea; AMSA is lead agency and light crude is spreading.",
+   "sources": [
+    "https://amsa.gov.au/marine-environment/incidents-and-exercises/montara-well-head-platform-21-august-2009"
+   ],
+   "confidence": "high (AMSA fetched)"
+  },
+  {
+   "id": "ap_bass_strait",
+   "region": "americas_asia",
+   "title": "Tanker grounding, Bass Strait",
+   "area": "Bass Strait, Australia",
+   "lat": -39.8,
+   "lon": 144.0,
+   "cause": "tanker_grounding",
+   "oil_class": "ifo180",
+   "oil": "IFO 180 (fresh) — adapted from heavy fuel oil",
+   "level": "urgent",
+   "window_h": 6,
+   "density_t_m3": 0.95,
+   "volume_t": [
+    300,
+    3000
+   ],
+   "adapted": true,
+   "weather": "Southern Ocean swell, westerlies",
+   "sensitivities": "Penguin colonies, King Island",
+   "coastal_state": "",
+   "policy": "AMSA/NatPlan",
+   "airport": {
+    "icao": "YMML",
+    "name": "Melbourne",
+    "runway_ft": 11998
+   },
+   "route": [
+    "EGMC",
+    "LIRF",
+    "HECA",
+    "OBBI",
+    "VABB",
+    "VCBI",
+    "WMKP",
+    "WSSS",
+    "WADD",
+    "YPPH",
+    "YPAD",
+    "YMML"
+   ],
+   "situation": "An iron-ore carrier has grounded near King Island and intermediate fuel oil (IFO 180) is leaking.",
+   "sources": [
+    "https://amsa.gov.au/marine-environment/incidents-and-exercises/montara-well-head-platform-21-august-2009"
+   ],
+   "confidence": "low"
+  }
+ ]
+}
