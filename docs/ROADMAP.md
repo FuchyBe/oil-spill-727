@@ -14,3 +14,7 @@
 - Spotter aircraft reports using the Bonn Agreement oil appearance code (1 µm = 1 m³/km²).
 - Long-range deployments with fuel stops (legs ≤ 1,400 NM with booms); Asia as long-haul exception.
 - Briefing (PDF) and debrief (area treated, dispersant used, deviations).
+- Visible oil slick in MSFS: a small add-on package (flat slick tiles, textures per Bonn code: sheen, rainbow,
+  metallic, true colour) spawned by the app through SimConnect at the incident, drifting with wind/current; tiles
+  lighten as passes treat them. Spray coverage tracked from the aircraft's position, height and speed (spray switch
+  only if the 727 add-on exposes it). Needs a prototype first (sea-level rendering, tile size, performance).

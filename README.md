@@ -5,6 +5,9 @@ Plan oil-spill response missions in a Boeing 727-2S2F(RE) spray aircraft: incide
 
 Status: **pre-alpha** — work in progress. Simulation only — notional data — not for real-world use.
 
+## Licence
+Copyright (C) 2026 Fabian Fuchs. GNU General Public License v3.0 or later — see `LICENSE`. Missions you generate are yours.
+
 ## Support
 - Support the project (Ko-fi): https://ko-fi.com/fabianfuchs
 - Join the Discord (support, bugs, ideas): Cross-Tell Sim Companion — https://discord.gg/DM8kzF3gJE
