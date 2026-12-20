@@ -18,3 +18,6 @@
   metallic, true colour) spawned by the app through SimConnect at the incident, drifting with wind/current; tiles
   lighten as passes treat them. Spray coverage tracked from the aircraft's position, height and speed (spray switch
   only if the 727 add-on exposes it). Needs a prototype first (sea-level rendering, tile size, performance).
+- In-sim page: an **MSFS 2024 EFB app** (official EFB API, TypeScript; shows on every aircraft's tablet, VR-friendly)
+  showing the briefing card, current pass, spray status and spotter messages; an **in-game toolbar panel** as an
+  alternative. Link with the Windows app through 127.0.0.1 or SimConnect — to prototype first.

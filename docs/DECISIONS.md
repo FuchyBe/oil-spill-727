@@ -8,3 +8,4 @@
 - 2026-12-20 — Two incident levels only: **Dispersible** and **Urgent** (short dispersibility window, shown as a
   countdown). No "wrong tool" incidents in the game: research scenarios whose oil cannot be dispersed (HFO / IFO 380,
   gas oil, condensate) are rewritten with a dispersible oil (fresh IFO 180, crude cargo) and become Urgent.
+- 2026-12-20 — Mock-up approved (Incident and Mission plan screens). Priority: **mission briefing, in-flight tracking and debrief**.
