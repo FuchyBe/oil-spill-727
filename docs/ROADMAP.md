@@ -21,3 +21,7 @@
 - In-sim page: an **MSFS 2024 EFB app** (official EFB API, TypeScript; shows on every aircraft's tablet, VR-friendly)
   showing the briefing card, current pass, spray status and spotter messages; an **in-game toolbar panel** as an
   alternative. Link with the Windows app through 127.0.0.1 or SimConnect — to prototype first.
+- Weather flow: real METAR/TAF check -> go with live weather, or write `OilSpill727 <mission>.WPR` (exactly 3 cloud
+  layers, MSFS 2024 quirks: preset rewritten by the Flight Conditions page, wind near the ground) into the user's
+  MSFS weather presets folder; StrataWx option once its interface for other apps is known. In flight: wind,
+  visibility and precipitation at the aircraft from SimConnect, checked against the limits and logged for the debrief.

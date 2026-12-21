@@ -20,8 +20,9 @@ Separate app from STRATA (decided 2026-12-20). Public repository, code and relea
    Briefings carry "simulation only - notional data". Research files live in `research/` with their sources.
 2. No real organisation's logo or name as the app's branding; the colour scheme follows the aircraft livery
    (red, white, dark grey).
-3. Network: nothing leaves the PC except links the user clicks (Ko-fi, Discord) and, later, an update check
-   to GitHub (HTTPS only, can be switched off). No telemetry.
+3. Network: nothing leaves the PC except links the user clicks (Ko-fi, Discord), the public METAR/TAF download
+   from aviationweather.gov (HTTPS, can be switched off; Fabian, 2026-12-21) and, later, an update check to GitHub
+   (HTTPS only, can be switched off). No telemetry.
 4. No personal data (e-mail, user paths) in code, logs or published screenshots.
 5. Interface texts in English and French.
 6. Support links: Ko-fi https://ko-fi.com/fabianfuchs and Discord "Cross-Tell Sim Companion" https://discord.gg/DM8kzF3gJE.
