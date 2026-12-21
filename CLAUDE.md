@@ -3,8 +3,12 @@
 oil-spill-727: Windows application for **Microsoft Flight Simulator 2024** that plans **aerial oil-dispersant missions
 flown in a Boeing 727-2S2F(RE)** spray aircraft: incident scenario, deployment and flight plan (SimBrief / FMS export,
 lat/lon waypoints), spray plan (racetrack, passes, sorties), full briefing and debrief.
-Author: Fabian Fuchs (Cross-Tell). Status: **pre-alpha**. It is a **game simulation**: notional data, not for real-world use.
+Author: Fabian Fuchs (Cross-Tell). Status: **BETA**. It is a **game simulation**: notional data, not for real-world use.
 Separate app from STRATA (decided 2026-12-20). Public repository, code and releases in the same repo.
+
+Architecture: `oilspill/engine/` (mission plan, exports, briefing PDF — testable without Qt), `oilspill/core.py`
+(version, settings, mission files), `oilspill/server.py` (local API, **127.0.0.1:47840 only**), `oilspill/app.py`
+(Qt window), `web/` (interface), `data/` (incidents, airports, land), `research/`, `tools/`, `tests/`, `docs/`.
 
 ## Fabian decides
 

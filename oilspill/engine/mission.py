@@ -216,7 +216,7 @@ def plan_mission(iid: str, alert_utc: datetime | None = None, seed: int = 1, bas
         "base": {"icao": home["icao"], "name": home["name"], "runway_ft": home["runway_ft"]},
         "operating_base": {"icao": op["icao"], "name": op["name"], "runway_ft": op["runway_ft"],
                            "lat": op["lat"], "lon": op["lon"]},
-        "deployment": deployment, "site": site, "dist_nm": int(round(d_op)), "sortie_radius_nm": int(radius),
+        "deployment": deployment, "home_nm": int(round(d_home)), "site": site, "dist_nm": int(round(d_op)), "sortie_radius_nm": int(radius),
         "heading": int(heading) or 360, "waypoints": wpts, "alternates": alternates,
         "times": {"spill": spill_time, "alert": alert, "wheels_up": wheels_up, "on_station": on_station,
                   "off_station": off_station, "landing": landing, "window_close": window_close,
@@ -259,34 +259,54 @@ def _checks(inc, wx, sp, op, fuel_kg, tow, block_min, on_station, off_station, w
             deployment, d_op, radius, continuous) -> list[dict]:
     c = []
 
-    def add(key, ok, text, level="fail"):
-        c.append({"key": key, "status": "ok" if ok else level, "text": text})
+    def add(key, ok, text, fr, level="fail"):
+        c.append({"key": key, "status": "ok" if ok else level, "text": text, "text_fr": fr})
 
-    add("wind", wx["wind_kt"] <= LIMITS["wind_max_kt"], f"Wind {wx['wind_kt']} kt (max {LIMITS['wind_max_kt']})")
-    add("mixing", wx["wind_kt"] >= LIMITS["wind_min_kt"] and wx["sea_state"] >= LIMITS["sea_state_min"],
-        f"Sea state {wx['sea_state']}: {'enough' if wx['sea_state'] >= 3 else 'little'} mixing energy", "warn")
-    add("visibility", wx["vis_km"] >= LIMITS["vis_min_km"], f"Visibility {wx['vis_km']:.0f} km (min 5)")
-    add("ceiling", wx["ceiling_ft"] >= LIMITS["ceiling_min_ft"], f"Ceiling {wx['ceiling_ft']} ft (min 1,000)")
+    def n(v):
+        return f"{v:,.0f}".replace(",", " ")
+
+    add("wind", wx["wind_kt"] <= LIMITS["wind_max_kt"], f"Wind {wx['wind_kt']} kt (max {LIMITS['wind_max_kt']})",
+        f"Vent {wx['wind_kt']} kt (max {LIMITS['wind_max_kt']})")
+    mix = wx["wind_kt"] >= LIMITS["wind_min_kt"] and wx["sea_state"] >= LIMITS["sea_state_min"]
+    add("mixing", mix, f"Sea state {wx['sea_state']}: {'enough' if mix else 'little'} mixing energy",
+        f"État de la mer {wx['sea_state']} : {'assez' if mix else 'peu'} de brassage", "warn")
+    add("visibility", wx["vis_km"] >= LIMITS["vis_min_km"], f"Visibility {wx['vis_km']:.0f} km (min 5)",
+        f"Visibilité {wx['vis_km']:.0f} km (min 5)")
+    add("ceiling", wx["ceiling_ft"] >= LIMITS["ceiling_min_ft"], f"Ceiling {wx['ceiling_ft']:,} ft (min 1,000)",
+        f"Plafond {n(wx['ceiling_ft'])} ft (min 1 000)")
     if rise and sset:
         m = timedelta(minutes=LIMITS["daylight_margin_min"])
         add("daylight", on_station >= rise + m and off_station <= sset - m,
-            f"Daylight: on station {on_station:%H%M}Z-{off_station:%H%M}Z, sunset {sset:%H%M}Z")
+            f"Daylight: on station {on_station:%H%M}Z-{off_station:%H%M}Z, sunset {sset:%H%M}Z",
+            f"Jour : sur zone {on_station:%H%M}Z-{off_station:%H%M}Z, coucher du soleil {sset:%H%M}Z")
     else:
-        add("daylight", False, "No sunrise or sunset at this date and latitude", "warn")
+        add("daylight", False, "No sunrise or sunset at this date and latitude",
+            "Pas de lever ni de coucher du soleil à cette date et cette latitude", "warn")
     if continuous:
-        add("window", True, f"Continuous release: fresh oil keeps surfacing ({inc['window_h']} h window per batch)")
+        add("window", True, f"Continuous release: fresh oil keeps surfacing ({inc['window_h']} h window per batch)",
+            f"Fuite continue : du pétrole frais remonte toujours (fenêtre de {inc['window_h']} h par arrivée)")
     else:
         add("window", off_station <= window_close,
-            f"Dispersibility window closes {window_close:%d %H%M}Z ({inc['window_h']} h after the spill)")
-    add("radius", d_op <= radius, f"Work area {d_op:.0f} NM from {op['icao']} (sortie radius {radius:.0f} NM)")
-    add("runway", op["runway_ft"] >= AC["min_runway_ft"], f"{op['icao']} runway {op['runway_ft']:,} ft (min 6,000)")
-    add("fuel", fuel_kg <= AC["max_fuel_kg"], f"Fuel {fuel_kg:,} kg (max {AC['max_fuel_kg']:,})")
-    add("mtow", tow <= AC["mtow_kg"], f"Take-off weight {tow:,.0f} kg (max {AC['mtow_kg']:,})")
-    add("endurance", block_min / 60 <= AC["endurance_h"], f"Sortie {block_min / 60:.1f} h (endurance 3.6 h)")
+            f"Dispersibility window closes {window_close:%d %H%M}Z ({inc['window_h']} h after the spill)",
+            f"La fenêtre de dispersion ferme le {window_close:%d à %H%M}Z ({inc['window_h']} h après la fuite)")
+    add("radius", d_op <= radius, f"Work area {d_op:.0f} NM from {op['icao']} (sortie radius {radius:.0f} NM)",
+        f"Zone de travail à {d_op:.0f} NM de {op['icao']} (rayon d'une sortie {radius:.0f} NM)")
+    add("runway", op["runway_ft"] >= AC["min_runway_ft"], f"{op['icao']} runway {op['runway_ft']:,} ft (min 6,000)",
+        f"Piste de {op['icao']} {n(op['runway_ft'])} ft (min 6 000)")
+    add("fuel", fuel_kg <= AC["max_fuel_kg"], f"Fuel {fuel_kg:,} kg (max {AC['max_fuel_kg']:,})",
+        f"Carburant {n(fuel_kg)} kg (max {n(AC['max_fuel_kg'])})")
+    add("mtow", tow <= AC["mtow_kg"], f"Take-off weight {tow:,.0f} kg (max {AC['mtow_kg']:,})",
+        f"Masse au décollage {n(tow)} kg (max {n(AC['mtow_kg'])})")
+    add("endurance", block_min / 60 <= AC["endurance_h"], f"Sortie {block_min / 60:.1f} h (endurance 3.6 h)",
+        f"Sortie de {block_min / 60:.1f} h (autonomie 3,6 h)".replace(".", ",", 1))
     if deployment:
-        add("deployment", not deployment["ferry_legs"],
+        nf = len(deployment["ferry_legs"])
+        add("deployment", not nf,
             f"Deployment {deployment['total_nm']:,} NM in {len(deployment['legs'])} legs"
-            + (f"; {len(deployment['ferry_legs'])} leg(s) over 1,400 NM need the ferry configuration"
-               if deployment["ferry_legs"] else ""), "warn")
-    add("approval", False, f"Dispersant approval: {inc['coastal_state'] or 'coastal state'} (see briefing)", "warn")
+            + (f"; {nf} leg(s) over 1,400 NM need the ferry configuration" if nf else ""),
+            f"Déploiement de {n(deployment['total_nm'])} NM en {len(deployment['legs'])} étapes"
+            + (f" ; {nf} étape(s) de plus de 1 400 NM à faire sans les rampes" if nf else ""), "warn")
+    state = inc["coastal_state"] or "coastal state"
+    add("approval", False, f"Dispersant approval: {state} (see briefing)",
+        f"Autorisation d'emploi du dispersant : {state} (voir le briefing)", "warn")
     return c
