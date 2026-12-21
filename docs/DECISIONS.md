@@ -14,3 +14,8 @@
 - 2026-12-20 — Engine first (no window yet): incident library, mission plan, exports (.pln, SimBrief link, INS page),
   briefing PDF. Base EGMC; a work area beyond the sortie radius means a deployment to a forward base; a damaged
   ship or a blowout that keeps leaking makes the dispersibility window apply per batch of fresh oil.
+- 2026-12-21 — Weather: the app checks the **real weather** (public METAR/TAF near the work area) against the mission
+  limits. Compatible: fly with MSFS live weather. Not compatible: the app offers to create a **scenario weather
+  preset (.WPR)** to load in MSFS 2024 and, as an option, injection through **StrataWx** (only if StrataWx offers a
+  way for other apps to feed it; to verify). In flight, the sim's weather at the aircraft is checked through SimConnect.
+- 2026-12-21 — Network exception approved: METAR/TAF download from aviationweather.gov (HTTPS, can be switched off).
