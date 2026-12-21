@@ -25,3 +25,4 @@
   layers, MSFS 2024 quirks: preset rewritten by the Flight Conditions page, wind near the ground) into the user's
   MSFS weather presets folder; StrataWx option once its interface for other apps is known. In flight: wind,
   visibility and precipitation at the aircraft from SimConnect, checked against the limits and logged for the debrief.
+- R&D round 2 (technique and ergonomics): see `docs/RND-2026-12-21.md` — proposals to sort.
