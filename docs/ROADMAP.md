@@ -26,3 +26,6 @@
   MSFS weather presets folder; StrataWx option once its interface for other apps is known. In flight: wind,
   visibility and precipitation at the aircraft from SimConnect, checked against the limits and logged for the debrief.
 - R&D round 2 (technique and ergonomics): see `docs/RND-2026-12-21.md` — proposals to sort.
+- Next after 0.1.0-beta.1: real-weather check (METAR/TAF) and scenario `.WPR`; EFB app and link prototype; spray
+  L-var of the FSS 727; slick tile prototype; in-flight tracking (audio, glance view) and debrief; units setting
+  (kg/lb, L/US gal); save and resume a deployment; kneeboard card; first-start set-up; installer and update check.

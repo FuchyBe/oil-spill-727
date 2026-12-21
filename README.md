@@ -3,7 +3,9 @@
 Plan oil-spill response missions in a Boeing 727-2S2F(RE) spray aircraft: incident, deployment, flight plan
 (SimBrief / FMS), spray plan, briefing and debrief.
 
-Status: **pre-alpha** — work in progress. Simulation only — notional data — not for real-world use.
+Status: **beta 0.1** — incident library, mission plan, briefing and exports (MSFS `.pln`, SimBrief, INS page, PDF).
+In-flight tracking and debrief come next. Windows 10/11, 64-bit. Made for the FlightSim Studio B727-200F
+(Oil Spill Response variant); not affiliated with FlightSim Studio, Oil Spill Response Limited or 2Excel. Simulation only — notional data — not for real-world use.
 
 ## Licence
 Copyright (C) 2026 Fabian Fuchs. GNU General Public License v3.0 or later — see `LICENSE`. Missions you generate are yours.

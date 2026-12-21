@@ -19,3 +19,9 @@
   preset (.WPR)** to load in MSFS 2024 and, as an option, injection through **StrataWx** (only if StrataWx offers a
   way for other apps to feed it; to verify). In flight, the sim's weather at the aircraft is checked through SimConnect.
 - 2026-12-21 — Network exception approved: METAR/TAF download from aviationweather.gov (HTTPS, can be switched off).
+- 2026-12-21 — After R&D round 2 (`docs/RND-2026-12-21.md`): (1) the in-sim page is an **EFB app**, not a toolbar
+  panel; (2) in flight, **audio and a glance view first**, the full screen stays for a second monitor; (3) pass spacing
+  has two settings, **realistic (±15 m)** and **relaxed (±50 m)**; (4) the incident list shows the **duration** and
+  has **filters** (≤ 2 h, 2–4 h, deployment, urgent). Alerts in amber with an icon; red stays the brand colour.
+- 2026-12-21 — First window (0.1.0-beta.1): Incident, Mission plan and Briefing screens with the exports. In flight
+  and Debrief wait for the link to MSFS.

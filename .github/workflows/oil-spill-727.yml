@@ -1,4 +1,4 @@
-# Tests on every PR and push to main. The Windows executable job comes with the app window (next step).
+# Tests on every PR and push to main, then the Windows executable to download and try.
 name: oil-spill-727
 
 on:
@@ -9,10 +9,7 @@ on:
 
 jobs:
   tests:
-    strategy:
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,11 +17,80 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python -m pytest -q -p no:warnings tests
-      - name: Sample mission (briefing PDF, .pln, INS page)
-        if: matrix.os == 'ubuntu-latest'
-        run: python tools/sample_mission.py NWE-06 out
-      - uses: actions/upload-artifact@v4
-        if: matrix.os == 'ubuntu-latest'
+
+  windows-exe:
+    runs-on: windows-latest
+    needs: tests
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          name: sample-mission-NWE-06
-          path: out/
+          python-version: "3.12"
+      - run: pip install -r requirements-build.txt
+      - name: Tests on Windows
+        run: python -m pytest -q -p no:warnings tests
+      - name: Build (folder mode)
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --clean --onedir --windowed --name OilSpill727 --icon web\icon.ico `
+            --add-data "web;web" --add-data "data;data" --add-data "licenses;licenses" --add-data "LICENSE;." `
+            --collect-submodules oilspill oilspill_main.py
+      - name: Smoke test of the executable (window starts, server answers, a mission is exported)
+        shell: pwsh
+        env:
+          OILSPILL_NO_OPEN: "1"
+        run: |
+          $p = Start-Process -FilePath dist\OilSpill727\OilSpill727.exe -PassThru
+          $ok = $false
+          for ($i = 0; $i -lt 30; $i++) {
+            Start-Sleep -Seconds 2
+            try { $r = Invoke-RestMethod http://127.0.0.1:47840/api/incidents; if ($r.Count -eq 74) { $ok = $true; break } } catch {}
+          }
+          if ($ok) {
+            $page = Invoke-WebRequest http://127.0.0.1:47840/ -UseBasicParsing
+            if ($page.Content -notmatch "oil-spill-727") { $ok = $false }
+            $body = '{"id":"NWE-06","seed":1,"alert":"2026-12-20T11:05Z","open":"pdf"}'
+            $e = Invoke-RestMethod http://127.0.0.1:47840/api/export -Method Post -ContentType "application/json" -Body $body
+            foreach ($f in $e.files.pdf, $e.files.pln, $e.files.ins) { if (-not (Test-Path $f)) { $ok = $false } }
+            if ((Get-Item $e.files.pdf).Length -lt 20000) { $ok = $false }
+          }
+          $alive = -not $p.HasExited
+          Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+          if (-not $ok) { throw "OilSpill727.exe did not answer or did not export" }
+          if (-not $alive) { throw "OilSpill727.exe closed by itself" }
+      - name: Portable zip and checksum
+        shell: pwsh
+        run: |
+          New-Item -ItemType File dist\OilSpill727\portable.flag | Out-Null
+          Compress-Archive -Path dist\OilSpill727 -DestinationPath dist\OilSpill727_portable.zip
+          $h = (Get-FileHash dist\OilSpill727_portable.zip -Algorithm SHA256).Hash.ToLower()
+          "$h  OilSpill727_portable.zip" | Out-File -Encoding ascii dist\OilSpill727_portable.zip.sha256
+      - uses: actions/upload-artifact@v4
+        id: exe
+        with:
+          name: OilSpill727-portable
+          path: |
+            dist/OilSpill727_portable.zip
+            dist/OilSpill727_portable.zip.sha256
+      # Fabian always wants the direct link to the executable: PR comment, refreshed on every run.
+      - name: Executable link in the PR
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.exe.outputs.artifact-url }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          body="**oil-spill-727 to test** (commit ${SHA:0:7}): [download the zip](${URL}) - contains OilSpill727_portable.zip - you must be signed in to GitHub."
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --edit-last --body "$body" \
+            || gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "$body"
+      - name: Executable link (run summary)
+        shell: bash
+        env:
+          URL: ${{ steps.exe.outputs.artifact-url }}
+        run: |
+          echo "**OilSpill727_portable.zip** - $URL" >> "$GITHUB_STEP_SUMMARY"
