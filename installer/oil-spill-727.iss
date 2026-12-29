@@ -27,8 +27,7 @@ SolidCompression=yes
 WizardStyle=modern
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
-CloseApplications=yes
-RestartApplications=no
+CloseApplications=no
 UninstallDisplayIcon={app}\OilSpill727.exe
 LicenseFile=..\LICENSE
 
@@ -54,3 +53,15 @@ Name: "{userdesktop}\oil-spill-727"; Filename: "{app}\OilSpill727.exe"; Tasks: d
 
 [Run]
 Filename: "{app}\OilSpill727.exe"; Description: "{cm:LaunchProgram,oil-spill-727}"; Flags: nowait postinstall skipifsilent
+
+[Code]
+// An update must work while the app is open: close it (and its Qt WebEngine child processes) before the files
+// are replaced. Windows' own "close applications" step does not always manage it for this kind of program.
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  Code: Integer;
+begin
+  Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /T /IM OilSpill727.exe', '', SW_HIDE, ewWaitUntilTerminated, Code);
+  Sleep(1500);
+  Result := '';
+end;
