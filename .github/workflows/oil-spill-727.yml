@@ -61,18 +61,65 @@ jobs:
           Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
           if (-not $ok) { throw "OilSpill727.exe did not answer or did not export" }
           if (-not $alive) { throw "OilSpill727.exe closed by itself" }
-      - name: Portable zip and checksum
+      - name: Version
+        id: ver
+        shell: pwsh
+        run: |
+          $v = python -c "from oilspill.core import VERSION; print(VERSION)"
+          "version=$v" >> $env:GITHUB_OUTPUT
+      - name: Installer (Inno Setup)
+        shell: pwsh
+        run: |
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue)) { choco install innosetup -y --no-progress | Out-Null }
+          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
+          if (-not $iscc) { $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+          & $iscc "/DAppVersion=${{ steps.ver.outputs.version }}" installer\oil-spill-727.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
+      - name: Installer test (install, run, install again over it, settings kept)
+        shell: pwsh
+        env:
+          OILSPILL_NO_OPEN: "1"
+        run: |
+          $exe = "$env:LOCALAPPDATA\Programs\OilSpill727\OilSpill727.exe"
+          function Install { $p = Start-Process dist\OilSpill727_setup.exe -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -PassThru -Wait; if ($p.ExitCode -ne 0) { throw "setup exit code $($p.ExitCode)" } }
+          function Check {
+            $p = Start-Process $exe -PassThru; $v = $null
+            for ($i = 0; $i -lt 30; $i++) { Start-Sleep -Seconds 2; try { $v = (Invoke-RestMethod http://127.0.0.1:47840/api/info); break } catch {} }
+            if (-not $v) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue; throw "installed app did not answer" }
+            return @($p, $v)
+          }
+          Install
+          if (-not (Test-Path $exe)) { throw "not installed in the user's Programs folder" }
+          if (Test-Path "$env:LOCALAPPDATA\Programs\OilSpill727\portable.flag") { throw "portable flag in the installed app" }
+          $r = Check
+          if ($r[1].version -ne "${{ steps.ver.outputs.version }}") { throw "wrong version $($r[1].version)" }
+          if ($r[1].missions_dir -notlike "$env:LOCALAPPDATA\OilSpill727\*") { throw "data folder is $($r[1].missions_dir)" }
+          Invoke-RestMethod http://127.0.0.1:47840/api/settings -Method Post -ContentType "application/json" -Body '{"lang":"fr"}' | Out-Null
+          # second install while the app is running: the installer closes it and replaces the files
+          Install
+          Start-Sleep -Seconds 2
+          Get-Process OilSpill727 -ErrorAction SilentlyContinue | Stop-Process -Force
+          $r = Check
+          if ($r[1].settings.lang -ne "fr") { throw "settings lost by the update" }
+          Stop-Process -Id $r[0].Id -Force -ErrorAction SilentlyContinue
+          $n = @(Get-ChildItem "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall" | Where-Object { $_.GetValue("DisplayName") -like "oil-spill-727*" }).Count
+          if ($n -ne 1) { throw "$n entries in Installed apps, expected 1" }
+      - name: Portable zip and checksums
         shell: pwsh
         run: |
           New-Item -ItemType File dist\OilSpill727\portable.flag | Out-Null
           Compress-Archive -Path dist\OilSpill727 -DestinationPath dist\OilSpill727_portable.zip
-          $h = (Get-FileHash dist\OilSpill727_portable.zip -Algorithm SHA256).Hash.ToLower()
-          "$h  OilSpill727_portable.zip" | Out-File -Encoding ascii dist\OilSpill727_portable.zip.sha256
+          foreach ($f in "OilSpill727_setup.exe", "OilSpill727_portable.zip") {
+            $h = (Get-FileHash "dist\$f" -Algorithm SHA256).Hash.ToLower()
+            "$h  $f" | Out-File -Encoding ascii "dist\$f.sha256"
+          }
       - uses: actions/upload-artifact@v4
         id: exe
         with:
-          name: OilSpill727-portable
+          name: OilSpill727-setup-and-portable
           path: |
+            dist/OilSpill727_setup.exe
+            dist/OilSpill727_setup.exe.sha256
             dist/OilSpill727_portable.zip
             dist/OilSpill727_portable.zip.sha256
       # Fabian always wants the direct link to the executable: PR comment, refreshed on every run.
@@ -85,7 +132,7 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
           SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          body="**oil-spill-727 to test** (commit ${SHA:0:7}): [download the zip](${URL}) - contains OilSpill727_portable.zip - you must be signed in to GitHub."
+          body="**oil-spill-727 to test** (commit ${SHA:0:7}): [download the zip](${URL}) - contains OilSpill727_setup.exe (installer) and OilSpill727_portable.zip - you must be signed in to GitHub."
           gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --edit-last --body "$body" \
             || gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "$body"
       - name: Executable link (run summary)
@@ -93,4 +140,4 @@ jobs:
         env:
           URL: ${{ steps.exe.outputs.artifact-url }}
         run: |
-          echo "**OilSpill727_portable.zip** - $URL" >> "$GITHUB_STEP_SUMMARY"
+          echo "**OilSpill727_setup.exe and OilSpill727_portable.zip** - $URL" >> "$GITHUB_STEP_SUMMARY"

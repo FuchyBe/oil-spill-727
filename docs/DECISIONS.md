@@ -25,3 +25,5 @@
   has **filters** (≤ 2 h, 2–4 h, deployment, urgent). Alerts in amber with an icon; red stays the brand colour.
 - 2026-12-21 — First window (0.1.0-beta.1): Incident, Mission plan and Briefing screens with the exports. In flight
   and Debrief wait for the link to MSFS.
+- 2026-12-29 — The app is **installable** (per-user installer, no administrator rights); installing a newer version
+  replaces the older one in place and keeps settings and missions. The portable zip stays available.
