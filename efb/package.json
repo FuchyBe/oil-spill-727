@@ -1,0 +1,19 @@
+{
+  "name": "oil-spill-727-efb",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MSFS 2024 EFB (tablet) app of oil-spill-727",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@microsoft/msfs-efb-api": "1.0.2",
+    "@microsoft/msfs-sdk": "2.3.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

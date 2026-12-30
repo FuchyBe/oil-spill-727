@@ -10,3 +10,5 @@ oil-spill-727 itself: GPL-3.0-or-later (see `../LICENSE`). Third-party parts kee
 
 Incident scenarios in `data/incidents.json` are built from `research/` (public sources, area-level positions,
 notional where marked). Simulation only - not for real-world use.
+
+- `@microsoft/msfs-efb-api` 1.0.2 (Asobo Studio, MIT): bundled in the MSFS 2024 tablet app, notice in `efb/THIRD_PARTY.txt`.

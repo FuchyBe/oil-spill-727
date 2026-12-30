@@ -27,3 +27,5 @@
   and Debrief wait for the link to MSFS.
 - 2026-12-29 — The app is **installable** (per-user installer, no administrator rights); installing a newer version
   replaces the older one in place and keeps settings and missions. The portable zip stays available.
+- 2026-12-30 — The tablet app is made now for the **standard MSFS 2024 tablet** (2D window at worst), not for the FSS
+  727 clipboard. It reads the current mission from the PC app (127.0.0.1, read only) and the aircraft from the simulator.

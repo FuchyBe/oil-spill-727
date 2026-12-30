@@ -29,7 +29,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - run: pip install -r requirements-build.txt
+      - name: Tablet app for MSFS 2024 (tests, package, zip)
+        shell: pwsh
+        working-directory: efb
+        run: |
+          npm ci --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { throw "npm ci failed" }
+          npm test
+          if ($LASTEXITCODE -ne 0) { throw "tablet app tests failed" }
+          npm run build
+          if ($LASTEXITCODE -ne 0) { throw "tablet app build failed" }
+          $pkg = "dist\fuchybe-oilspill727-efb"
+          foreach ($e in (Get-Content "$pkg\layout.json" -Raw | ConvertFrom-Json).content) {
+            if ((Get-Item (Join-Path $pkg $e.path)).Length -ne $e.size) { throw "layout.json: wrong size for $($e.path)" }
+          }
+          New-Item -ItemType Directory ..\dist -Force | Out-Null
+          Compress-Archive -Path $pkg -DestinationPath ..\dist\OilSpill727_tablet_MSFS2024.zip -Force
       - name: Tests on Windows
         run: python -m pytest -q -p no:warnings tests
       - name: Build (folder mode)
@@ -109,7 +128,7 @@ jobs:
         run: |
           New-Item -ItemType File dist\OilSpill727\portable.flag | Out-Null
           Compress-Archive -Path dist\OilSpill727 -DestinationPath dist\OilSpill727_portable.zip
-          foreach ($f in "OilSpill727_setup.exe", "OilSpill727_portable.zip") {
+          foreach ($f in "OilSpill727_setup.exe", "OilSpill727_portable.zip", "OilSpill727_tablet_MSFS2024.zip") {
             $h = (Get-FileHash "dist\$f" -Algorithm SHA256).Hash.ToLower()
             "$h  $f" | Out-File -Encoding ascii "dist\$f.sha256"
           }
@@ -122,6 +141,8 @@ jobs:
             dist/OilSpill727_setup.exe.sha256
             dist/OilSpill727_portable.zip
             dist/OilSpill727_portable.zip.sha256
+            dist/OilSpill727_tablet_MSFS2024.zip
+            dist/OilSpill727_tablet_MSFS2024.zip.sha256
       # Fabian always wants the direct link to the executable: PR comment, refreshed on every run.
       - name: Executable link in the PR
         if: github.event_name == 'pull_request'
@@ -132,7 +153,7 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
           SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          body="**oil-spill-727 to test** (commit ${SHA:0:7}): [download the zip](${URL}) - contains OilSpill727_setup.exe (installer) and OilSpill727_portable.zip - you must be signed in to GitHub."
+          body="**oil-spill-727 to test** (commit ${SHA:0:7}): [download the zip](${URL}) - contains OilSpill727_setup.exe (installer), OilSpill727_portable.zip and OilSpill727_tablet_MSFS2024.zip (tablet app) - you must be signed in to GitHub."
           gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --edit-last --body "$body" \
             || gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "$body"
       - name: Executable link (run summary)
