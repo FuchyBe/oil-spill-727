@@ -11,6 +11,13 @@ In-flight tracking and debrief come next. Windows 10/11, 64-bit. Made for the Fl
 Run `OilSpill727_setup.exe` (no administrator rights needed). To update, run the newer installer: it replaces the
 older version and keeps your settings and missions. A portable zip is also provided.
 
+## Tablet app (MSFS 2024)
+`OilSpill727_tablet_MSFS2024.zip` adds **Oil Spill 727** to the simulator's own tablet (EFB): mission card, in-flight
+guidance pass by pass, and the INS / FMS points. Close MSFS, unzip the folder `fuchybe-oilspill727-efb` into your MSFS 2024
+`Community` folder, start MSFS. Keep oil-spill-727 running on the same PC and open a mission: the tablet shows it. The
+last mission stays on the tablet when the PC app is closed. The spray ON / OFF shown is a cue worked out from your position;
+the app does not read or move the aircraft's spray switch. The dispersant left is an estimate from the plan.
+
 ## Licence
 Copyright (C) 2026 Fabian Fuchs. GNU General Public License v3.0 or later — see `LICENSE`. Missions you generate are yours.
 

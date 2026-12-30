@@ -8,7 +8,8 @@ Separate app from STRATA (decided 2026-12-20). Public repository, code and relea
 
 Architecture: `oilspill/engine/` (mission plan, exports, briefing PDF — testable without Qt), `oilspill/core.py`
 (version, settings, mission files), `oilspill/server.py` (local API, **127.0.0.1:47840 only**), `oilspill/app.py`
-(Qt window), `web/` (interface), `data/` (incidents, airports, land), `research/`, `tools/`, `tests/`, `docs/`.
+(Qt window), `web/` (interface), `efb/` (MSFS 2024 tablet app,
+plain JS, `npm test` / `npm run build`; reads `/api/efb/mission` only), `data/` (incidents, airports, land), `research/`, `tools/`, `tests/`, `docs/`.
 
 ## Fabian decides
 

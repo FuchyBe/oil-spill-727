@@ -47,8 +47,11 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
-    def _send(self, code, body: bytes, ctype="application/json; charset=utf-8"):
+    def _send(self, code, body: bytes, ctype="application/json; charset=utf-8", cors=None):
         self.send_response(code)
+        if cors:
+            self.send_header("Access-Control-Allow-Origin", cors)
+            self.send_header("Vary", "Origin")
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
         if ctype.startswith("text/html"):
@@ -60,6 +63,15 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(body)
+
+    def _tablet(self):
+        """The tablet app runs on a coui:// page inside the simulator. It may read this one answer, nothing else;
+        a web page in a browser has another origin and is refused."""
+        origin = self.headers.get("Origin") or ""
+        if not (origin.startswith("coui://") and self._host_ok()) and not self._local():
+            return self._json({"error": "forbidden"}, 403)
+        body = json.dumps(core.for_tablet(), ensure_ascii=False).encode("utf-8")
+        return self._send(200, body, cors=origin if origin.startswith("coui://") else None)
 
     def _json(self, obj, code=200):
         self._send(code, json.dumps(obj, ensure_ascii=False).encode("utf-8"))
@@ -74,18 +86,22 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError:
             return {}
 
+    def _host_ok(self) -> bool:
+        return (self.headers.get("Host") or "").lower() in (f"{HOST}:{PORT}", f"localhost:{PORT}")
+
     def _local(self) -> bool:
         """Only the page served by this app may call actions; requests must also target this host."""
-        host = (self.headers.get("Host") or "").lower()
-        if host not in (f"{HOST}:{PORT}", f"localhost:{PORT}"):
+        if not self._host_ok():
             return False
         return self.headers.get("Origin") in (None, f"http://{HOST}:{PORT}", f"http://localhost:{PORT}")
 
     def do_GET(self):
         global _land
+        u = urlparse(self.path)
+        if u.path == "/api/efb/mission":
+            return self._tablet()
         if not self._local():
             return self._json({"error": "forbidden"}, 403)
-        u = urlparse(self.path)
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
         try:
             if u.path == "/api/info":
@@ -99,7 +115,9 @@ class Handler(BaseHTTPRequestHandler):
                     _land = json.dumps(load_json(AIR / "land_light.json")["rings"], separators=(",", ":")).encode()
                 return self._send(200, _land)
             if u.path == "/api/mission":
-                return self._json(core.to_json(core.build(q.get("id", ""), q.get("alert"), q.get("seed"))))
+                m = core.to_json(core.build(q.get("id", ""), q.get("alert"), q.get("seed")))
+                core.set_current(m["incident"]["id"], m["times"]["alert"], m["seed"])
+                return self._json(m)
             return self._static(u.path)
         except KeyError as e:
             return self._json({"error": f"not found: {e}"}, 404)

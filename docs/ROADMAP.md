@@ -18,7 +18,8 @@
   metallic, true colour) spawned by the app through SimConnect at the incident, drifting with wind/current; tiles
   lighten as passes treat them. Spray coverage tracked from the aircraft's position, height and speed (spray switch
   only if the 727 add-on exposes it). Needs a prototype first (sea-level rendering, tile size, performance).
-- In-sim page: an **MSFS 2024 EFB app** (official EFB API, TypeScript; shows on every aircraft's tablet, VR-friendly)
+- In-sim page: an **MSFS 2024 EFB app** (official EFB API; on the simulator's own tablet and its 2D window. The FSS 727 has
+  its own clipboard instead, no way in found; FSS announced the native tablet for a later version)
   showing the briefing card, current pass, spray status and spotter messages; an **in-game toolbar panel** as an
   alternative. Link with the Windows app through 127.0.0.1 or SimConnect — to prototype first.
 - Weather flow: real METAR/TAF check -> go with live weather, or write `OilSpill727 <mission>.WPR` (exactly 3 cloud
@@ -26,6 +27,6 @@
   MSFS weather presets folder; StrataWx option once its interface for other apps is known. In flight: wind,
   visibility and precipitation at the aircraft from SimConnect, checked against the limits and logged for the debrief.
 - R&D round 2 (technique and ergonomics): see `docs/RND-2026-12-21.md` — proposals to sort.
-- Next after 0.1.0-beta.1: real-weather check (METAR/TAF) and scenario `.WPR`; EFB app and link prototype; spray
+- Next after 0.1.0-beta.1: real-weather check (METAR/TAF) and scenario `.WPR`; EFB app: first version in `efb/` (to try in MSFS), next its install from the PC app; spray
   L-var of the FSS 727; slick tile prototype; in-flight tracking (audio, glance view) and debrief; units setting
   (kg/lb, L/US gal); save and resume a deployment; kneeboard card; first-start set-up; installer and update check.

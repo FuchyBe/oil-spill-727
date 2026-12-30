@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .paths import user_dir
 
-VERSION = "0.1.0-beta.2"
+VERSION = "0.1.0-beta.3"
 APP_NAME = "oil-spill-727"
 KOFI = "https://ko-fi.com/fabianfuchs"
 DISCORD = "https://discord.gg/DM8kzF3gJE"
@@ -65,6 +65,23 @@ def build(iid: str, alert: str | None, seed) -> dict:
     sp = load_settings()["spacing"]
     m["spacing"] = {"mode": sp, "tolerance_m": SPACING[sp]}
     return m
+
+
+def set_current(iid: str, alert: str | None, seed) -> None:
+    """Remember the mission open in the window: the tablet app in the simulator shows the same one."""
+    cur = {"id": iid, "alert": f"{parse_alert(alert):%Y-%m-%dT%H:%MZ}", "seed": seed}
+    (user_dir() / "current.json").write_text(json.dumps(cur), encoding="utf-8")
+
+
+def for_tablet() -> dict:
+    """What the MSFS 2024 tablet app reads: the current mission (or none) and the language. No folder, no user name."""
+    out = {"app": APP_NAME, "version": VERSION, "lang": load_settings()["lang"], "mission": None}
+    try:
+        c = json.loads((user_dir() / "current.json").read_text("utf-8"))
+        out["mission"] = to_json(build(c["id"], c["alert"], c["seed"]))
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return out
 
 
 def to_json(m: dict) -> dict:

@@ -70,6 +70,22 @@ def test_refuses_other_origins_and_unknown(srv):
         urllib.request.urlopen(srv + "/../LICENSE", timeout=5)
 
 
+def test_tablet_reads_the_current_mission_and_nothing_else(srv):
+    sim = {"Origin": "coui://html_ui"}
+    q = "/api/mission?id=NWE-06&seed=2&alert=2026-12-20T11:05Z"
+    shown = call(srv + q)[1]
+    req = urllib.request.Request(srv + "/api/efb/mission", headers=sim)
+    with urllib.request.urlopen(req, timeout=20) as r:
+        assert r.headers["Access-Control-Allow-Origin"] == "coui://html_ui"
+        d = json.loads(r.read())
+    assert d["mission"] == shown and d["app"] == "oil-spill-727" and set(d) == {"app", "version", "lang", "mission"}
+    assert call(srv + "/api/efb/mission", None, {"Origin": "http://example.com"})[0] == 403
+    assert call(srv + "/api/efb/mission", None, {"Origin": "null"})[0] == 403
+    assert call(srv + "/api/efb/mission", None, {**sim, "Host": "example.com"})[0] == 403
+    for path, body in (("/api/info", None), (q, None), ("/api/settings", {"lang": "fr"}), ("/api/export", {"id": "NWE-06"})):
+        assert call(srv + path, body, sim)[0] == 403, path
+
+
 def test_texts_in_english_and_french():
     src = (ROOT / "web" / "i18n.js").read_text("utf-8")
     en, fr = src.split("\nfr: {")

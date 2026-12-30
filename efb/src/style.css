@@ -1,0 +1,67 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+   Tablet app area: 936 px wide, about 1370 px high (portrait); a 2D window may be 530 px or wider.
+   The EFB's clock lies over the top 52 px and its buttons over the bottom 92 px. No flex gap in its browser. */
+.oilspill727{position:absolute;left:0;top:0;width:100%;height:100%;box-sizing:border-box;padding:56px 24px 0;overflow-x:hidden;overflow-y:auto;background:#14181B;color:#fff;font-size:26px;line-height:1.3}
+.oilspill727 div{box-sizing:border-box}
+.oilspill727 .os-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.oilspill727 .os-brand{font-weight:bold;font-size:30px;border-left:8px solid #E1251B;padding-left:12px}
+.oilspill727 .os-link{display:flex;align-items:center;font-size:21px;color:#C5CCD2}
+.oilspill727 .os-dot{width:14px;height:14px;border-radius:7px;margin-right:10px;background:#FFC040}
+.oilspill727 .os-linked .os-dot{background:#4CC36A}
+.oilspill727 .os-nav{display:flex;background:#1E2328;border-radius:12px;padding:6px;margin-bottom:16px}
+.oilspill727 .os-tab{flex:1;text-align:center;padding:14px 0;border-radius:8px;color:#C5CCD2;font-weight:bold}
+.oilspill727 .os-tab.os-on{background:#E1251B;color:#fff}
+.oilspill727 .os-card{background:#1E2328;border-radius:12px;padding:16px 20px;margin-bottom:16px}
+.oilspill727 .os-title{border-top:6px solid #E1251B}
+.oilspill727 .os-empty{margin-top:60px;text-align:center;padding:40px}
+.oilspill727 .os-h1{font-size:34px;font-weight:bold;margin:4px 0 8px}
+.oilspill727 .os-h2{font-size:20px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;color:#FF8A83;margin-bottom:8px}
+.oilspill727 .os-small{font-size:20px;color:#C5CCD2}
+.oilspill727 .os-tiles,.oilspill727 .os-gauges{display:flex;margin:0 -8px 16px}
+.oilspill727 .os-tile,.oilspill727 .os-gauge{flex:1 1 0;background:#1E2328;border-radius:12px;padding:14px 16px;margin:0 8px;min-width:0}
+.oilspill727 .os-big{font-size:36px;font-weight:bold;white-space:nowrap}
+.oilspill727 .os-row{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #333B42;font-size:23px}
+.oilspill727 .os-k{color:#C5CCD2;margin-right:16px;flex:0 0 auto}
+.oilspill727 .os-v{text-align:right;font-weight:bold}
+.oilspill727 .os-check{padding:8px 0;border-top:1px solid #333B42;font-size:23px}
+.oilspill727 .os-tag{display:inline-block;background:#FFC040;color:#14181B;font-weight:bold;font-size:18px;border-radius:5px;padding:2px 8px;margin-right:10px}
+.oilspill727 .os-cols{display:flex;margin:0 -8px}
+.oilspill727 .os-col{flex:1 1 0;min-width:0;margin:0 8px}
+.oilspill727 .os-warn{color:#FFC040}
+.oilspill727 .os-good{color:#8FD19E}
+.oilspill727 .os-foot{font-size:18px;color:#A9B4BC;text-align:center;padding:4px 0 104px}
+.oilspill727 .os-top{display:flex;justify-content:space-between;margin-bottom:14px;color:#C5CCD2;font-size:24px}
+.oilspill727 .os-passn{color:#fff;font-weight:bold}
+.oilspill727 .os-huge{font-size:92px;font-weight:bold;line-height:1.1;white-space:nowrap}
+.oilspill727 .os-sub{font-size:22px;color:#C5CCD2;min-height:29px}
+.oilspill727 .os-spray-on{background:#E1251B}
+.oilspill727 .os-spray-on .os-small,.oilspill727 .os-spray-on .os-sub{color:#fff}
+.oilspill727 .os-spray-stop{background:#FFC040;color:#14181B}
+.oilspill727 .os-spray-stop .os-small,.oilspill727 .os-spray-stop .os-sub{color:#14181B}
+.oilspill727 .os-devhead{display:flex;justify-content:space-between;color:#C5CCD2;margin-bottom:16px;min-height:42px}
+.oilspill727 .os-dev{color:#fff;font-weight:bold;font-size:32px}
+.oilspill727 .os-bar{position:relative;height:52px;background:#2B3944;border-radius:8px;margin:0 10px 10px}
+.oilspill727 .os-ok{position:absolute;left:35%;width:30%;top:0;bottom:0;background:#3F5A49}
+.oilspill727 .os-mid{position:absolute;left:50%;top:-5px;bottom:-5px;width:4px;margin-left:-2px;background:#C5CCD2}
+.oilspill727 .os-mark{position:absolute;top:-8px;bottom:-8px;width:22px;margin-left:-11px;background:#fff;border-radius:5px}
+.oilspill727 .os-mark.os-out{background:#FFC040}
+.oilspill727 .os-guide{font-size:32px;font-weight:bold}
+.oilspill727 .os-nextpt{color:#C5CCD2;margin-top:6px;min-height:34px}
+.oilspill727 .os-btns{display:flex;margin:0 -8px 16px}
+.oilspill727 .os-btn{flex:1;margin:0 8px;text-align:center;padding:16px 0;border:2px solid #56626C;border-radius:10px;font-weight:bold}
+.oilspill727 .os-point{display:flex;padding:9px 0;border-top:1px solid #333B42;font-size:24px}
+.oilspill727 .os-pid{width:22%;font-weight:bold}
+.oilspill727 .os-pos{flex:1}
+.oilspill727 .os-alt{width:22%;text-align:right}
+@media (max-width:760px){
+.oilspill727{font-size:21px;padding-left:12px;padding-right:12px}
+.oilspill727 .os-cols{display:block}
+.oilspill727 .os-huge{font-size:56px}
+.oilspill727 .os-big{font-size:25px}
+.oilspill727 .os-tile,.oilspill727 .os-gauge{padding:10px;margin:0 4px}
+.oilspill727 .os-tiles,.oilspill727 .os-gauges{margin-left:-4px;margin-right:-4px}
+.oilspill727 .os-small,.oilspill727 .os-sub{font-size:16px}
+.oilspill727 .os-link{font-size:16px}
+.oilspill727 .os-top{font-size:18px}
+.oilspill727 .os-dev{font-size:24px}
+}
