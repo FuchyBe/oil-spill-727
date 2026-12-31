@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .paths import user_dir
 
-VERSION = "0.1.0-beta.7"
+VERSION = "0.1.0-beta.8"
 APP_NAME = "oil-spill-727"
 KOFI = "https://ko-fi.com/fabianfuchs"
 DISCORD = "https://discord.gg/DM8kzF3gJE"
