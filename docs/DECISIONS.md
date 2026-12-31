@@ -33,3 +33,6 @@
 - 2026-12-31 — In-flight tracking (0.1.0-beta.4): the tablet app sends one sample a second to the PC app
   (127.0.0.1 only); the PC app shows the In flight screen and builds the debrief (score, passes, PDF). The spray is
   worked out from position, height and speed until the 727's own spray state can be read.
+- 2026-12-31 — Weather (0.1.0-beta.5): METARs only for now (nearest station within 150 NM decides; TAF later). The
+  `.WPR` preset is also written into the MSFS 2024 weather presets folder when it is found (Steam or Store install);
+  nothing else is written outside the app's own folder.

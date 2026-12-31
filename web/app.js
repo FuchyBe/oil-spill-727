@@ -111,8 +111,9 @@ function renderDetail() {
 }
 async function loadMission() {
   S.mission = await api(`/api/mission?id=${encodeURIComponent(S.sel)}&seed=${S.seed}&alert=${encodeURIComponent(S.alert)}`);
-  S.flight = null;
+  S.flight = null; S.wx = null; S.wpr = null;
   renderDetail(); renderPlan(); renderBriefing();
+  if (window.checkWeather) window.checkWeather();
 }
 async function pick(id) {
   S.sel = id; S.seed = 1; S.alert = new Date().toISOString().slice(0, 16) + "Z";
@@ -164,7 +165,7 @@ function renderPlan() {
     ${tile("sorties", sp.sorties_needed)}${tile("passes", `${sp.passes} × ${sp.pass_nm} NM`)}${tile("load", `${n0(sp.load_l)} L`)}
     ${tile("area", `${n0(sp.area_ha)} ha`)}${tile("station", hm(sp.on_station_min))}${tile("block", hm(m.block_min))}</div>
     <div><span class="lbl">${esc(T("spacing"))} </span><span class="seg" id="spacing"><button data-s="realistic" class="${mode === "realistic" ? "on" : ""}">${esc(T("realistic"))}</button><button data-s="relaxed" class="${mode === "relaxed" ? "on" : ""}">${esc(T("relaxed"))}</button></span></div>
-    <h2 style="margin-top:12px">${esc(T("checks"))}</h2>${checksHtml(m)}</section>
+    <h2 style="margin-top:12px">${esc(T("checks"))}</h2>${checksHtml(m)}<div id="wx">${window.weatherHtml ? window.weatherHtml() : ""}</div></section>
     <section class="grid2"><button class="btn primary" data-x="simbrief">${esc(T("simbrief"))}</button><button class="btn" data-x="pln">${esc(T("pln"))}</button>
     <button class="btn" data-x="ins">${esc(T("ins"))}</button><button class="btn dark" data-go="briefing">${esc(T("to_brief"))}</button>
     <button class="btn" data-redraw="1" style="grid-column:1/-1">${esc(T("redraw"))}</button></section></div></div>`;
@@ -213,6 +214,7 @@ document.addEventListener("click", async (e) => {
     if (b.dataset.id) return void (await pick(b.dataset.id));
     if (b.dataset.s) { await api("/api/settings", { spacing: b.dataset.s }); return void (await loadMission()); }
     if (b.dataset.redraw) { S.seed += 1; return void (await loadMission()); }
+    if (b.dataset.wx) return void (await window.weatherAction(b.dataset.wx));
     if (b.dataset.fl) return void (await window.flightAction(b.dataset.fl));
     if (b.dataset.x) { await api("/api/export", { id: S.sel, seed: S.seed, alert: S.alert, open: b.dataset.x }); return toast(T("written")); }
   } catch (err) { fail(err); }

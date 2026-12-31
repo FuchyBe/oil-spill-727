@@ -11,11 +11,11 @@ from pathlib import Path
 
 from .paths import user_dir
 
-VERSION = "0.1.0-beta.4"
+VERSION = "0.1.0-beta.5"
 APP_NAME = "oil-spill-727"
 KOFI = "https://ko-fi.com/fabianfuchs"
 DISCORD = "https://discord.gg/DM8kzF3gJE"
-DEFAULTS = {"lang": "en", "spacing": "realistic"}
+DEFAULTS = {"lang": "en", "spacing": "realistic", "real_weather": True}   # real_weather: METAR download allowed
 SPACING = {"realistic": 15, "relaxed": 50}      # lateral tolerance in metres either side of the pass
 
 
@@ -30,6 +30,7 @@ def load_settings() -> dict:
         s["lang"] = "en"
     if s["spacing"] not in SPACING:
         s["spacing"] = "realistic"
+    s["real_weather"] = s["real_weather"] is not False
     return s
 
 

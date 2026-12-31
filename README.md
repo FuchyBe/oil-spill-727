@@ -11,6 +11,12 @@ In-flight tracking and debrief come next. Windows 10/11, 64-bit. Made for the Fl
 Run `OilSpill727_setup.exe` (no administrator rights needed). To update, run the newer installer: it replaces the
 older version and keeps your settings and missions. A portable zip is also provided.
 
+## Real weather and scenario weather
+The mission plan asks aviationweather.gov for the METARs near the work area (HTTPS; only a box of coordinates is
+sent; can be switched off) and checks them against the limits. **Scenario weather for MSFS** writes the mission's
+own weather as `OilSpill727 <mission>.WPR` in the mission folder and, when MSFS 2024 is found, in its weather
+presets. Visibility is approximated (MSFS has no visibility setting, only haze).
+
 ## In flight and debrief
 With the tablet app open in MSFS, the **In flight** screen of the PC app follows the sortie (height, speed, spray cue,
 passes as flown, spotter messages) and the **Debrief** screen scores it pass by pass, with a PDF. The flight is kept in

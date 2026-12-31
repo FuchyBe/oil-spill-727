@@ -46,6 +46,13 @@ en: {
   w_inside: "Yes · {0} h spare", w_late: "No · {0} h late", w_unknown: "Not known: simulator date differs", used: "Dispersant used (estimate)", ft_mean: "Mean height", kt_mean: "Mean speed",
   station_t: "Time on station", block_t: "Block time", passes_t: "Passes", sprayed: "Sprayed", in_tol_s: "In tolerance", note: "Note", work_on: "Points to work on", nothing: "Nothing to report.",
   debrief_pdf: "Debrief PDF", new_flight: "Fly it again (erase this flight)", confirm_reset: "Click again to erase this flight", spray_note: "Spray: worked out from position, height and speed. The aircraft's switch is not read.",
+  wx_title: "Real weather near the work area", wx_checking: "Asking aviationweather.gov…", wx_off: "METAR download is switched off: the plan uses the scenario weather.",
+  wx_none: "No recent METAR within {0} NM of the work area.", wx_error: "aviationweather.gov could not be reached.",
+  wx_go: "Within the limits at {0}: you can fly with MSFS live weather.", wx_nogo: "Outside the limits at {0}: fly with the scenario weather instead.",
+  wx_ago: "{0} min ago", wx_ceiling: "ceiling", wx_no_ceiling: "no ceiling", wx_gust: "gusts", wx_limits: "Limits: wind ≤ {0} kt, visibility ≥ {1} km, ceiling ≥ {2} ft.",
+  wx_allow: "Download METARs (aviationweather.gov)", wx_again: "Check again", wpr_btn: "Scenario weather for MSFS (.WPR)",
+  wpr_msfs: "Preset “{0}” added to MSFS 2024: choose it in the weather menu. The wind near the ground can differ: the tablet shows the real one.",
+  wpr_file: "Preset “{0}” written in the mission folder. MSFS 2024 was not found: copy the file into its Weather\\Presets folder.",
   error: "Error"
 },
 fr: {
@@ -93,5 +100,12 @@ fr: {
   w_inside: "Oui · {0} h de marge", w_late: "Non · {0} h de retard", w_unknown: "Inconnu : date du simulateur différente", used: "Dispersant utilisé (estimation)", ft_mean: "Hauteur moyenne", kt_mean: "Vitesse moyenne",
   station_t: "Temps sur zone", block_t: "Temps de vol", passes_t: "Passes", sprayed: "Traité", in_tol_s: "Dans la tolérance", note: "Remarque", work_on: "Points à travailler", nothing: "Rien à signaler.",
   debrief_pdf: "Débriefing PDF", new_flight: "Refaire le vol (efface ce vol)", confirm_reset: "Clique encore pour effacer ce vol", spray_note: "Épandage : calculé d'après la position, la hauteur et la vitesse. L'interrupteur de l'avion n'est pas lu.",
+  wx_title: "Météo réelle près de la zone de travail", wx_checking: "Demande à aviationweather.gov…", wx_off: "Le téléchargement des METAR est coupé : le plan utilise la météo du scénario.",
+  wx_none: "Aucun METAR récent à moins de {0} NM de la zone de travail.", wx_error: "Impossible de joindre aviationweather.gov.",
+  wx_go: "Dans les limites à {0} : tu peux voler avec la météo en direct de MSFS.", wx_nogo: "Hors limites à {0} : vole plutôt avec la météo du scénario.",
+  wx_ago: "il y a {0} min", wx_ceiling: "plafond", wx_no_ceiling: "pas de plafond", wx_gust: "rafales", wx_limits: "Limites : vent ≤ {0} kt, visibilité ≥ {1} km, plafond ≥ {2} ft.",
+  wx_allow: "Télécharger les METAR (aviationweather.gov)", wx_again: "Vérifier à nouveau", wpr_btn: "Météo du scénario pour MSFS (.WPR)",
+  wpr_msfs: "Préréglage « {0} » ajouté à MSFS 2024 : choisis-le dans le menu météo. Le vent près du sol peut différer : la tablette affiche le vent réel.",
+  wpr_file: "Préréglage « {0} » écrit dans le dossier de la mission. MSFS 2024 n'a pas été trouvé : copie le fichier dans son dossier Weather\\Presets.",
   error: "Erreur"
 }};
