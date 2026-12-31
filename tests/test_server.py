@@ -56,9 +56,9 @@ def test_mission_and_export(srv):
 
 
 def test_settings_and_spacing(srv):
-    assert call(srv + "/api/settings", {"spacing": "relaxed", "lang": "fr", "other": 1})[1] == {"lang": "fr", "spacing": "relaxed", "real_weather": True, "audio": "voice", "update_check": True, "update_channel": "beta"}
+    assert call(srv + "/api/settings", {"spacing": "relaxed", "lang": "fr", "other": 1})[1] == {"lang": "fr", "spacing": "relaxed", "real_weather": True, "audio": "voice", "update_check": True, "update_channel": "beta", "units": "metric"}
     assert call(srv + "/api/mission?id=NWE-06")[1]["spacing"] == {"mode": "relaxed", "tolerance_m": 50}
-    assert call(srv + "/api/settings", {"spacing": "x", "lang": "de"})[1] == {"lang": "en", "spacing": "realistic", "real_weather": True, "audio": "voice", "update_check": True, "update_channel": "beta"}
+    assert call(srv + "/api/settings", {"spacing": "x", "lang": "de"})[1] == {"lang": "en", "spacing": "realistic", "real_weather": True, "audio": "voice", "update_check": True, "update_channel": "beta", "units": "metric"}
 
 
 def test_refuses_other_origins_and_unknown(srv):

@@ -72,6 +72,8 @@ export class Page {
 
   T(k, ...a) { return (TEXTS[this.lang][k] || TEXTS.en[k] || k).replace(/\{(\d)\}/g, (_, d) => a[+d]); }
   n(v) { return thousands(v, this.lang); }
+  vol(l) { return this.mission.units === "us" ? l * 0.264172 : l; } // the PC app's units setting
+  volUnit() { return this.mission.units === "us" ? "US gal" : "L"; }
 
   use(m) {
     const key = [m.incident.id, m.seed, m.times.alert].join("|") + (m.sortie > 1 ? `|${m.sortie}` : ""); // same key as the PC app
@@ -192,7 +194,7 @@ export class Page {
     el("div", "", title, `${m.operating_base.icao} ${m.operating_base.name} - ${this.n(m.dist_nm)} NM`);
     if (m.deployment) el("div", "", title, `${T("deploy")}: ${m.deployment.stops.join(" - ")}`);
     const tiles = el("div", "os-tiles", body);
-    [["load", this.n(sp.load_l), "L"], ["passes", sp.passes, `x ${sp.pass_nm} NM`], ["runin", deg3(m.heading), T("true_wind")],
+    [["load", this.n(this.vol(sp.load_l)), this.volUnit()], ["passes", sp.passes, `x ${sp.pass_nm} NM`], ["runin", deg3(m.heading), T("true_wind")],
       ["spray_at", "150 ft", "150 kt"]].forEach(([k, v, u]) => {
       const c = el("div", "os-tile", tiles);
       el("div", "os-small", c, T(k)); el("div", "os-big", c, String(v)); el("div", "os-small", c, u);
@@ -287,7 +289,7 @@ export class Page {
     put(f.window, m.continuous_release ? T("continuous") : w === null ? T("win_date") : w <= 0 ? T("win_closed")
       : `${T("win")} ${Math.floor(w / 60)}:${pad(Math.floor(w % 60), 2)}`);
     cls(f.window, w === null || w > 30 || m.continuous_release ? "" : "os-warn");
-    put(f.left, `${this.n(litresLeft(m, r))} ${T("left_l")}`);
+    put(f.left, `${this.n(this.vol(litresLeft(m, r)))} ${this.volUnit()} ${T("left_l")}`);
     const low = r.phase === "spray" || (r.phase === "runin" && r.onIn < 1); // targets count on the run only
     const gauge = (k, v, lo, hi, tooLow, tooHigh, target) => {
       const bad = low && (v < lo ? tooLow : v > hi ? tooHigh : "");

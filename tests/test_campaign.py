@@ -71,3 +71,37 @@ def test_leg_link(core):
     leg = dep["deployment"]["legs"][0]
     url = exports.leg_url(dep, 0)
     assert url.startswith("https://dispatch.simbrief.com/options/custom?") and f"orig={leg['from']}" in url and f"dest={leg['to']}" in url
+
+
+def test_units_and_kneeboard(core):
+    import subprocess
+    m = core.build("NWE-06", ALERT, 1)
+    fuel = m["weights"]["fuel_kg"]
+    assert m["units"] == "metric" and any(f"Fuel {fuel:,} kg" in c["text"] for c in m["checks"])
+    files = core.export(m)["files"]
+    assert open(files["knee"], "rb").read(4) == b"%PDF"
+    core.save_settings({"units": "us"})
+    us = core.build("NWE-06", ALERT, 1)
+    assert us["units"] == "us" and us["weights"] == m["weights"], "the plan stays metric, only the display changes"
+    assert any(f"Fuel {fuel * 2.20462:,.0f} lb" in c["text"] for c in us["checks"])
+    assert any("lb" in c["text_fr"] for c in us["checks"]) and not any(" kg" in c["text"] for c in us["checks"])
+    core.export(us)
+    try:
+        text = subprocess.run(["pdftotext", "-layout", files["knee"], "-"], capture_output=True, text=True, timeout=20).stdout
+    except (OSError, subprocess.SubprocessError):
+        text = ""
+    if text:                                     # where pdftotext exists: one page, in the chosen units
+        assert "US gal" in text and " lb" in text and "Run-in" in text and text.count("\f") <= 1
+    assert core.save_settings({"units": "stone"})["units"] == "metric"
+
+
+def test_kneeboard_is_one_page_for_every_incident(core, tmp_path):
+    import re
+    from oilspill.engine import briefing
+    from oilspill.engine.data import incidents
+    for units in ("metric", "us"):
+        core.save_settings({"units": units})
+        for inc in incidents():
+            f = tmp_path / "k.pdf"
+            briefing.write_kneeboard(core.build(inc["id"], ALERT, 1), f)
+            assert len(re.findall(rb"/Type\s*/Page\b(?!s)", f.read_bytes())) == 1, inc["id"]

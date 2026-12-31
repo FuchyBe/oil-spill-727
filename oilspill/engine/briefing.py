@@ -15,8 +15,9 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 from ..paths import FONT, FONT_BOLD
+from . import units as U
 from . import geo
-from .aircraft import AIRCRAFT as AC
+from .aircraft import AIRCRAFT as AC, LIMITS
 from .exports import waypoint_rows
 
 RED = colors.HexColor("#E1251B")
@@ -137,9 +138,9 @@ def build_story(m: dict):
     s.append(Paragraph("2 · MISSION", st["h"]))
     win = ("Fresh oil keeps surfacing at the source: treat the freshest, thickest oil first."
            if m["continuous_release"] else f"Treat before the dispersibility window closes at {_z(t['window_close'])}.")
-    s.append(Paragraph(f"Treat the thick part of the slick with {sp['load_l']:,} L of dispersant in {sp['passes']} "
+    s.append(Paragraph(f"Treat the thick part of the slick with {U.l_txt(sp['load_l'], m['units'])} of dispersant in {sp['passes']} "
                        f"passes ({sp['area_ha']} ha). {win} Oil: {inc['oil']}. "
-                       f"Total need {sp['dispersant_need_l']:,} L, i.e. {sp['sorties_needed']} sortie(s); "
+                       f"Total need {U.l_txt(sp['dispersant_need_l'], m['units'])}, i.e. {sp['sorties_needed']} sortie(s); "
                        f"{m['sorties_possible']} possible today.", st["body"]))
 
     s.append(Paragraph("3 · TIMELINE (UTC)", st["h"]))
@@ -196,8 +197,8 @@ def build_story(m: dict):
     s.append(Paragraph("9 · WEIGHT AND FUEL (notional)", st["h"]))
     wt = m["weights"]
     s.append(_table([
-        ["Dispersant", f"{sp['load_l']:,} L · {wt['dispersant_kg']:,} kg", "Fuel", f"{wt['fuel_kg']:,} kg"],
-        ["Take-off weight", f"{wt['tow_kg']:,} kg (max {wt['mtow_kg']:,})", "Runway",
+        ["Dispersant", f"{U.l_txt(sp['load_l'], m['units'])} · {U.kg_txt(wt['dispersant_kg'], m['units'])}", "Fuel", U.kg_txt(wt['fuel_kg'], m['units'])],
+        ["Take-off weight", f"{U.kg_txt(wt['tow_kg'], m['units'])} (max {U.kg(wt['mtow_kg'], m['units'])[0]:,.0f})", "Runway",
          f"{op['icao']} {op['runway_ft']:,} ft (min {AC['min_runway_ft']:,})"],
     ], [28 * mm, 62 * mm, 28 * mm, 62 * mm], st))
 
@@ -291,7 +292,7 @@ def write_debrief_pdf(m: dict, d: dict, path) -> None:
                      ["Safety", "No violation" if not d["safety"] else "; ".join(x["text"] for x in d["safety"])]],
                     [60 * mm, 120 * mm], st))
     s.append(Paragraph("TOTALS", st["h"]))
-    s.append(_table([["Dispersant used (estimate)", f"{t['used_l']:,} L of {m['spray']['load_l']:,} L"],
+    s.append(_table([["Dispersant used (estimate)", f"{U.l_txt(t['used_l'], m['units'])} of {U.l_txt(m['spray']['load_l'], m['units'])}"],
                      ["Area treated", f"{t['area_ha']:,} ha of {t['area_plan_ha']:,} ha planned"],
                      ["Mean height / speed while spraying", f"{dash(t['ft_mean'], ' ft')} / {dash(t['kt_mean'], ' kt')}"],
                      ["Time on station", hm(t["station_min"])], ["Block time", hm(t["block_min"])]], [60 * mm, 120 * mm], st))
@@ -316,3 +317,62 @@ def write_debrief_pdf(m: dict, d: dict, path) -> None:
         canvas.restoreState()
 
     doc.build(s, onFirstPage=footer, onLaterPages=footer)
+
+
+# ---------------------------------------------------------------- kneeboard card
+def write_kneeboard(m: dict, path) -> None:
+    """One A5 page with what is needed in the cockpit: times, work area, heights and speeds, load, radio."""
+    from reportlab.lib.pagesizes import A5
+    _font()
+    st = _styles()
+    big = ParagraphStyle("kb", fontName="DV", fontSize=9.5, leading=12.5)
+    bold = ParagraphStyle("kbb", fontName="DVB", fontSize=9.5, leading=12.5)
+    sp, t, wx, wt, op, u = m["spray"], m["times"], m["weather"], m["weights"], m["operating_base"], m["units"]
+    by = {w["id"]: w["pos"] for w in m["waypoints"]}
+    W = 132 * mm
+
+    def block(title, rows):
+        data = [[Paragraph(str(a), big), Paragraph(str(b), bold)] for a, b in rows]
+        tb = Table(data, colWidths=[44 * mm, W - 44 * mm])
+        tb.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, -1), 0.4, RULE), ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                                ("TOPPADDING", (0, 0), (-1, -1), 1.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
+                                ("LEFTPADDING", (0, 0), (-1, -1), 2), ("RIGHTPADDING", (0, 0), (-1, -1), 2)]))
+        return [Paragraph(title, st["h"]), tb]
+
+    z = lambda x: x.strftime("%H%MZ") + ("" if x.date() == t["alert"].date() else x.strftime(" (%d %b)"))
+    head = Table([[Paragraph(f"MISSION {m['id']} · SORTIE {m['sortie']} OF {sp['sorties_needed']} · {m['callsign']}", st["sub"])],
+                  [Paragraph(m["incident"]["title"], ParagraphStyle("kt", fontName="DVB", fontSize=12.5, leading=15.5, textColor=colors.white))]],
+                 colWidths=[W])
+    head.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), DARK), ("LEFTPADDING", (0, 0), (-1, -1), 6),
+                              ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+                              ("LINEBELOW", (0, -1), (-1, -1), 3, RED)]))
+    last = f"P{sp['passes']:02d}"
+    s = [head]
+    s += block("TIMES (UTC)", [
+        ["Wheels up / landing", f"{z(t['wheels_up'])} / {z(t['landing'])} · {op['icao']}"],
+        ["On / off station", f"{z(t['on_station'])} / {z(t['off_station'])}"],
+        ["Window closes", "continuous release" if m["continuous_release"] else z(t["window_close"])],
+        ["Sunset", z(t["sunset"]) if t["sunset"] else "-"]])
+    s += block("WORK AREA", [
+        ["Run-in", f"{m['heading']:03d}° true, into wind · {sp['passes']} passes × {sp['pass_nm']:g} NM"],
+        ["IP (1,000 ft)", geo.fmt_dmss(by["IP"])], ["Pass 1 start", geo.fmt_dmss(by["P01S"])],
+        [f"Pass {sp['passes']} end", geo.fmt_dmss(by[last + "E"])],
+        ["Track tolerance", f"{m['spacing']['tolerance_m']} m either side · passes {sp['swath_m']:g} m apart"]])
+    s += block("FLY", [
+        ["Spray", f"{AC['spray_ft']} ft / {AC['spray_kt']} kt"], ["Turns / reposition", f"spray off, {AC['turn_ft']} ft / {AC['reposition_ft']} ft"],
+        ["Stop spraying", "above 200 ft or below 140 kt"], ["Booms fitted", f"{AC['transit_kt']} kt maximum"]])
+    s += block("LOAD", [
+        ["Dispersant", f"{U.l_txt(sp['load_l'], u)} · {U.kg_txt(wt['dispersant_kg'], u)}"],
+        ["Fuel / take-off weight", f"{U.kg_txt(wt['fuel_kg'], u)} / {U.kg_txt(wt['tow_kg'], u)}"]])
+    s += block("RADIO AND WEATHER", [
+        ["Spotter / work area", f"{m['spotter']['callsign']} · {m['frequencies']['work_area']} (notional)"],
+        ["Alternates", ", ".join(a["icao"] for a in m["alternates"]) or "-"],
+        ["Planned weather", f"{wx['wind_dir']:03d}° / {wx['wind_kt']} kt · {wx['vis_km']} km · ceiling {wx['ceiling_ft']:,} ft"],
+        ["Limits", f"wind {LIMITS['wind_max_kt']} kt · visibility {LIMITS['vis_min_km']} km · ceiling {LIMITS['ceiling_min_ft']:,} ft · daylight"]])
+    bad = [c for c in m["checks"] if c["status"] != "ok"]
+    if bad:
+        s.append(Paragraph("TO CHECK", st["h"]))
+        s.append(Paragraph("<br/>".join(("NO-GO: " if c["status"] == "fail" else "· ") + c["text"] for c in bad[:3]), big))
+    s += [Spacer(1, 4), Paragraph("Simulation only — notional data — not for real-world use", st["small"])]
+    SimpleDocTemplate(str(path), pagesize=A5, leftMargin=8 * mm, rightMargin=8 * mm, topMargin=7 * mm, bottomMargin=7 * mm,
+                      title=f"Mission {m['id']} kneeboard", author="oil-spill-727").build(s)

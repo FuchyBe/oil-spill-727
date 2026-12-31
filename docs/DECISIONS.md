@@ -41,3 +41,4 @@
   notes; the app checks at start-up (can be switched off) and installs on the user's click. Model: STRATA.
 - 2026-12-31 — Sorties and resume (0.1.0-beta.9): sortie k is a parameter of the same mission (same id, own flight and
   debrief; the tablet key gets "|k" from sortie 2). Kept missions live in `saved.json` in the data folder.
+- 2026-12-31 — Units (0.1.0-beta.10): the plan stays metric; lb and US gallons are a display setting. Kneeboard card: A5 PDF.

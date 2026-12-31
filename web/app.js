@@ -6,6 +6,9 @@ const mq = () => `id=${encodeURIComponent(S.sel)}&seed=${S.seed}&alert=${encodeU
 const mb = () => ({ id: S.sel, seed: S.seed, alert: S.alert, sortie: S.sortie });
 const T = (k) => (window.I18N[S.lang][k] ?? window.I18N.en[k] ?? k);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const US = () => S.info && S.info.settings.units === "us";
+const qL = (v) => (US() ? `${n0(v * 0.264172)} US gal` : `${n0(v)} L`);
+const qKg = (v) => (US() ? `${n0(v * 2.20462)} lb` : `${n0(v)} kg`);
 const n0 = (v) => Number(v).toLocaleString(S.lang === "fr" ? "fr-FR" : "en-GB", { maximumFractionDigits: 0 });
 const fill = (k, a) => T(k).replace(/\{(\d)\}/g, (_, d) => a[+d]);
 const hm = (min) => `${Math.floor(min / 60)} h ${String(Math.round(min % 60)).padStart(2, "0")}`;
@@ -163,8 +166,8 @@ function renderPlan() {
     ${window.deploymentHtml ? window.deploymentHtml(m) : ""}<section class="card"><h2>${esc(T("profile"))}</h2>${profile()}</section>
     <section class="card grow"><h2>${esc(T("waypoints"))}</h2>${wpTable(m)}</section></div>
   <div class="col"><section class="card red grow"><div class="head"><h1>${esc(T("spray_plan"))}</h1><span class="dim">${esc(m.incident.id)} · ${esc(m.callsign)}</span></div>
-    <div class="tiles">${tile("on_water", `${n0(o.on_water_m3)} m³`)}${tile("thick", `${n0(o.thick_m3)} m³`)}${tile("dispersant", `${n0(sp.dispersant_need_l)} L`)}
-    ${tile("sorties", sp.sorties_needed > 1 ? `<span class="stepper"><button data-camp="sortie" data-n="${m.sortie - 1}" ${m.sortie <= 1 ? "disabled" : ""} aria-label="${esc(T("prev_sortie"))}">‹</button> ${m.sortie} / ${sp.sorties_needed} <button data-camp="sortie" data-n="${m.sortie + 1}" ${m.sortie >= Math.min(sp.sorties_needed, 20) ? "disabled" : ""} aria-label="${esc(T("next_sortie"))}">›</button></span>` : "1 / 1")}${tile("passes", `${sp.passes} × ${sp.pass_nm} NM`)}${tile("load", `${n0(sp.load_l)} L`)}
+    <div class="tiles">${tile("on_water", `${n0(o.on_water_m3)} m³`)}${tile("thick", `${n0(o.thick_m3)} m³`)}${tile("dispersant", qL(sp.dispersant_need_l))}
+    ${tile("sorties", sp.sorties_needed > 1 ? `<span class="stepper"><button data-camp="sortie" data-n="${m.sortie - 1}" ${m.sortie <= 1 ? "disabled" : ""} aria-label="${esc(T("prev_sortie"))}">‹</button> ${m.sortie} / ${sp.sorties_needed} <button data-camp="sortie" data-n="${m.sortie + 1}" ${m.sortie >= Math.min(sp.sorties_needed, 20) ? "disabled" : ""} aria-label="${esc(T("next_sortie"))}">›</button></span>` : "1 / 1")}${tile("passes", `${sp.passes} × ${sp.pass_nm} NM`)}${tile("load", qL(sp.load_l))}
     ${tile("area", `${n0(sp.area_ha)} ha`)}${tile("station", hm(sp.on_station_min))}${tile("block", hm(m.block_min))}</div>
     <div><span class="lbl">${esc(T("spacing"))} </span><span class="seg" id="spacing"><button data-s="realistic" class="${mode === "realistic" ? "on" : ""}">${esc(T("realistic"))}</button><button data-s="relaxed" class="${mode === "relaxed" ? "on" : ""}">${esc(T("relaxed"))}</button></span></div>
     <h2 style="margin-top:12px">${esc(T("checks"))}</h2>${checksHtml(m)}<div id="wx">${window.weatherHtml ? window.weatherHtml() : ""}</div></section>
@@ -185,7 +188,7 @@ function renderBriefing() {
   $("#v-briefing").innerHTML = `<div class="cols brief"><div class="col">
     <section class="title"><small>MISSION ${esc(m.id)} · ${esc(m.callsign)} · ${esc(A.name)}</small><h1>${esc(i.title)}</h1><small>${esc(T("sim_only"))}</small></section>
     <section class="card"><h2>${esc(T("s1"))}</h2><p>${esc(i.situation)} ${esc(fill("sit_t", [n0(o.on_water_m3), n0(o.thick_m3), o.thick_bonn, o.thick_km2, String(o.drift_dir).padStart(3, "0"), o.drift_kt]))}</p></section>
-    <section class="card"><h2>${esc(T("s2"))}</h2><p>${esc(fill("mis_t", [n0(sp.load_l), sp.passes, n0(sp.area_ha), i.oil, n0(sp.dispersant_need_l), sp.sorties_needed]))}</p></section>
+    <section class="card"><h2>${esc(T("s2"))}</h2><p>${esc(fill("mis_t", [qL(sp.load_l), sp.passes, n0(sp.area_ha), i.oil, qL(sp.dispersant_need_l), sp.sorties_needed]))}</p></section>
     <section class="card"><h2>${esc(T("s3"))}</h2>${kv(tl)}</section></div>
   <div class="col"><section class="card"><h2>${esc(T("s4"))}</h2>${kv([[T("runin"), `${String(m.heading).padStart(3, "0")}° ${esc(T("into_wind"))}`], [T("hs"), `${A.spray_ft} ft / ${A.spray_kt} kt`], [T("passes"), `${sp.passes} × ${sp.pass_nm} NM · ${Math.round(sp.swath_m)} m`],
       [T("spacing"), esc(T(m.spacing.mode))], [T("turns"), `${esc(T("spray_off"))}, ${A.turn_ft} ft`], [T("reposition"), `${A.reposition_ft} ft`], [T("dose"), `1:20 · ${sp.rate_l_ha} L/ha`], [T("abort"), "> 200 ft / < 140 kt"]])}</section>
@@ -193,10 +196,11 @@ function renderBriefing() {
     <section class="card"><h2>${esc(T("s6"))}</h2><p>${esc(T("danger"))}</p><p style="margin-top:6px"><span class="lbl">${esc(T("policy"))} </span>${esc(i.policy)}</p></section>
     <section class="card"><h2>${esc(T("s7"))}</h2>${kv([[T("spotter"), `${esc(m.spotter.callsign)} · ${esc(m.spotter.type)}`], [T("freq"), `${esc(m.frequencies.work_area)} (notional)`], [T("vessels"), esc(T("vessels_t"))]])}</section></div>
   <div class="col"><section class="card red"><h2>${esc(T("s8"))}</h2><p><span class="lbl">${esc(T("sens"))} </span>${esc(i.sensitivities)}</p><p style="margin-top:6px">${esc(T("safety_t"))}</p></section>
-    <section class="card"><h2>${esc(T("s9"))}</h2>${kv([[T("load"), `${n0(sp.load_l)} L · ${n0(w.dispersant_kg)} kg`], [T("fuel"), `${n0(w.fuel_kg)} kg`], [T("tow"), `${n0(w.tow_kg)} kg (max ${n0(w.mtow_kg)})`], [T("runway"), `${esc(op.icao)} · ${n0(op.runway_ft)} ft (min ${n0(A.min_runway_ft)})`]])}</section>
+    <section class="card"><h2>${esc(T("s9"))}</h2>${kv([[T("load"), `${qL(sp.load_l)} · ${qKg(w.dispersant_kg)}`], [T("fuel"), qKg(w.fuel_kg)], [T("tow"), `${qKg(w.tow_kg)} (max ${qKg(w.mtow_kg)})`], [T("runway"), `${esc(op.icao)} · ${n0(op.runway_ft)} ft (min ${n0(A.min_runway_ft)})`]])}
+      <div style="margin-top:8px"><span class="lbl">${esc(T("units"))} </span><span class="seg"><button data-u="metric" class="${US() ? "" : "on"}">kg · L</button><button data-u="us" class="${US() ? "on" : ""}">lb · US gal</button></span></div></section>
     <section class="card"><h2>${esc(T("s10"))}</h2><p>${m.alternates.map((a) => `${esc(a.icao)} ${esc(a.name)} (${n0(a.runway_ft)} ft, ${a.nm} NM)`).join(" · ") || "–"}</p></section>
     <section class="card"><h2>${esc(T("checks"))}</h2>${checksHtml(m)}</section>
-    <section class="card"><h2>${esc(T("send"))}</h2><div class="grid2"><button class="btn primary" data-x="pdf">${esc(T("pdf"))}</button><button class="btn" data-x="folder">${esc(T("folder"))}</button></div></section></div></div>`;
+    <section class="card"><h2>${esc(T("send"))}</h2><div class="grid2"><button class="btn primary" data-x="pdf">${esc(T("pdf"))}</button><button class="btn" data-x="knee">${esc(T("knee"))}</button><button class="btn" data-x="folder" style="grid-column:1/-1">${esc(T("folder"))}</button></div></section></div></div>`;
 }
 
 /* ---------- events ---------- */
@@ -214,6 +218,7 @@ document.addEventListener("click", async (e) => {
     }
     if (b.dataset.f) { S.filter = b.dataset.f; renderFilters(); renderList(); return drawMap(); }
     if (b.dataset.id) return void (await pick(b.dataset.id));
+    if (b.dataset.u) { S.info.settings = await api("/api/settings", { units: b.dataset.u }); await loadMission(); return void (window.renderFlight && S.flight && window.renderFlight(true)); }
     if (b.dataset.s) { await api("/api/settings", { spacing: b.dataset.s }); return void (await loadMission()); }
     if (b.dataset.camp) return void (await window.campaignAction(b.dataset.camp, b.dataset.n));
     if (b.dataset.redraw) { S.seed += 1; S.sortie = 1; S.legs = 0; return void (await loadMission()); }
