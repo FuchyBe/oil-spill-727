@@ -22,6 +22,10 @@ With the tablet app open in MSFS, the **In flight** screen of the PC app follows
 passes as flown, spotter messages) and the **Debrief** screen scores it pass by pass, with a PDF. The flight is kept in
 the app's data folder (`flights/`). Without MSFS: `python tools/sim_flight.py` plays a scripted flight into the running app.
 
+The PC app also plays the calls while you fly: tones for spray on / off / stop, a voice for the run-in, the track
+corrections and the spotter (Windows voices; French when a French voice is installed). The **Sound** button on the In
+flight screen switches between voice, tones only and silence.
+
 ## Tablet app (MSFS 2024)
 `OilSpill727_tablet_MSFS2024.zip` adds **Oil Spill 727** to the simulator's own tablet (EFB): mission card, in-flight
 guidance pass by pass, and the INS / FMS points. Close MSFS, unzip the folder `fuchybe-oilspill727-efb` into your MSFS 2024
