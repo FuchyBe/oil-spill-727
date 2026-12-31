@@ -23,14 +23,15 @@ function applyTexts() {
   document.documentElement.lang = S.lang;
   document.querySelectorAll("[data-i18n]").forEach((e) => (e.textContent = T(e.dataset.i18n)));
   renderRegions(); renderFilters(); renderList(); renderDetail();
-  if (S.mission) { renderPlan(); renderBriefing(); }
+  if (S.mission) { renderPlan(); renderBriefing(); window.renderFlight && window.renderFlight(true); }
 }
 function show(view) {
-  if ((view === "plan" || view === "briefing") && !S.mission) return toast(T("choose_first"));
+  if (view !== "incident" && !S.mission) return toast(T("choose_first"));
   S.view = view;
   document.querySelectorAll(".view").forEach((v) => (v.hidden = v.id !== `v-${view}`));
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.view === view));
   if (view === "incident") drawMap();
+  if (view === "flight" || view === "debrief") window.pollFlight();
 }
 
 /* ---------- map (Mercator on a canvas) ---------- */
@@ -110,6 +111,7 @@ function renderDetail() {
 }
 async function loadMission() {
   S.mission = await api(`/api/mission?id=${encodeURIComponent(S.sel)}&seed=${S.seed}&alert=${encodeURIComponent(S.alert)}`);
+  S.flight = null;
   renderDetail(); renderPlan(); renderBriefing();
 }
 async function pick(id) {
@@ -211,6 +213,7 @@ document.addEventListener("click", async (e) => {
     if (b.dataset.id) return void (await pick(b.dataset.id));
     if (b.dataset.s) { await api("/api/settings", { spacing: b.dataset.s }); return void (await loadMission()); }
     if (b.dataset.redraw) { S.seed += 1; return void (await loadMission()); }
+    if (b.dataset.fl) return void (await window.flightAction(b.dataset.fl));
     if (b.dataset.x) { await api("/api/export", { id: S.sel, seed: S.seed, alert: S.alert, open: b.dataset.x }); return toast(T("written")); }
   } catch (err) { fail(err); }
 });

@@ -234,3 +234,85 @@ def write_pdf(m: dict, path) -> None:
         canvas.restoreState()
 
     doc.build(build_story(m), onFirstPage=footer, onLaterPages=footer)
+
+
+# ---------------------------------------------------------------- debrief
+GRADES = {"excellent": "Excellent", "good": "Good", "fair": "Fair", "redo": "To fly again", None: "-"}
+
+
+def flown_drawing(d: dict, w=180 * mm, h=52 * mm) -> Drawing:
+    """The passes as flown. Along the passes to scale; across them stretched (the passes are one wingspan apart)."""
+    g = d["geometry"]
+    cross = g["cross"]
+    lo, hi = min(cross), max(cross)
+    pad = max(60.0, (hi - lo) * 0.25)
+    x0, x1, y0, y1 = -1.0, g["len_nm"] + 0.6, lo - pad, hi + pad
+    X = lambda a: 6 + (max(x0, min(x1, a)) - x0) / (x1 - x0) * (w - 12)
+    Y = lambda c: h - 6 - (max(y0, min(y1, c)) - y0) / (y1 - y0) * (h - 16)
+    dr = Drawing(w, h)
+    dr.add(Polygon([0, 0, w, 0, w, h, 0, h], fillColor=colors.HexColor("#2B3944"), strokeColor=None))
+    for c in cross:
+        dr.add(Line(X(0), Y(c), X(g["len_nm"]), Y(c), strokeColor=colors.HexColor("#6B7A86"), strokeWidth=0.5))
+    col = {1: RED, 2: colors.HexColor("#FFC040"), 3: colors.HexColor("#FFC040")}
+    prev = None
+    for a, c, s in d["trail"]:
+        if prev and prev[2] == s and s in col and abs(a - prev[0]) < 0.5:
+            dr.add(Line(X(prev[0]), Y(prev[1]), X(a), Y(c), strokeColor=col[s], strokeWidth=1.6 if s == 1 else 1.0))
+        prev = (a, c, s)
+    dr.add(String(6, 3, "Red: sprayed inside the tolerance · amber: outside it or spray cut · "
+                        "across-track stretched, not to scale", fontName="DV", fontSize=6.5, fillColor=colors.HexColor("#C5CCD2")))
+    return dr
+
+
+def write_debrief_pdf(m: dict, d: dict, path) -> None:
+    """Debrief PDF (A4, English): score, totals, passes as flown, points to work on."""
+    _font()
+    st = _styles()
+    t, inc = d["totals"], m["incident"]
+    dash = lambda v, unit="": "-" if v is None else f"{v:,}{unit}"
+    hm = lambda v: "-" if v is None else f"{v // 60}:{v % 60:02d}"
+    s = []
+    head = Table([[Paragraph(f"MISSION {m['id']} · SORTIE 1 · DEBRIEF", st["sub"])], [Paragraph(inc["title"], st["title"])],
+                  [Paragraph(f"Callsign <b>{m['callsign']}</b> · Aircraft {AC['name']}", st["sub"])],
+                  [Paragraph("Simulation only — notional data — not for real-world use", st["sub"])]], colWidths=[180 * mm])
+    head.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), DARK), ("LEFTPADDING", (0, 0), (-1, -1), 8),
+                              ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+                              ("LINEBELOW", (0, -1), (-1, -1), 3, RED)]))
+    s += [head, Spacer(1, 4), Paragraph("SCORE", st["h"])]
+    if d["score"] is None:
+        s.append(Paragraph("No pass flown yet.", st["body"]))
+    else:
+        s.append(Paragraph(f"<b>{d['score']} / 100 · {GRADES[d['grade']]}</b>", st["body"]))
+    win = d["window"]
+    wtxt = {"inside": f"Yes · {hm(win['spare_min'])} h spare", "late": f"No · {hm(-(win['spare_min'] or 0))} h late",
+            "continuous": "Continuous release: no closing time", "unknown": "Not known (simulator date differs from the mission)"}[win["state"]]
+    s.append(_table([["Thick oil covered", f"{t['thick_pct']} %"], ["Passes in tolerance", f"{t['passes_good']} / {t['passes']}"],
+                     ["Dispersant on the planned lines", dash(t["on_target_pct"], " %")], ["Inside the window", wtxt],
+                     ["Safety", "No violation" if not d["safety"] else "; ".join(x["text"] for x in d["safety"])]],
+                    [60 * mm, 120 * mm], st))
+    s.append(Paragraph("TOTALS", st["h"]))
+    s.append(_table([["Dispersant used (estimate)", f"{t['used_l']:,} L of {m['spray']['load_l']:,} L"],
+                     ["Area treated", f"{t['area_ha']:,} ha of {t['area_plan_ha']:,} ha planned"],
+                     ["Mean height / speed while spraying", f"{dash(t['ft_mean'], ' ft')} / {dash(t['kt_mean'], ' kt')}"],
+                     ["Time on station", hm(t["station_min"])], ["Block time", hm(t["block_min"])]], [60 * mm, 120 * mm], st))
+    s += [Paragraph("PASSES AS FLOWN", st["h"]), flown_drawing(d), Spacer(1, 4)]
+    rows = [["#", "Height", "Speed", "Sprayed", "In tolerance", "Note"]]
+    for p in d["passes"]:
+        rows.append([p["n"], f"{p['ft']:.0f} ft" if p["flown"] and p["cover"] else "-", f"{p['kt']:.0f} kt" if p["flown"] and p["cover"] else "-",
+                     f"{p['cover'] * 100:.0f} %", f"{p['in_tol'] * 100:.0f} %", p["note"]])
+    s.append(_table(rows, [10 * mm, 22 * mm, 22 * mm, 22 * mm, 26 * mm, 78 * mm], st, head=True))
+    s.append(Paragraph("POINTS TO WORK ON", st["h"]))
+    s.append(Paragraph("<br/>".join("· " + x["text"] for x in d["work_on"]) or "Nothing to report.", st["body"]))
+    s += [Spacer(1, 6), Paragraph("The spray is worked out from the aircraft's position, height and speed; the aircraft's spray "
+                                  "switch and tanks are not read. Simulation only — notional data.", st["small"])]
+    doc = SimpleDocTemplate(str(path), pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=12 * mm,
+                            bottomMargin=14 * mm, title=f"Mission {m['id']} debrief", author="oil-spill-727")
+
+    def footer(canvas, _doc):
+        canvas.saveState()
+        canvas.setFont("DV", 7)
+        canvas.setFillColor(GREY)
+        canvas.drawString(15 * mm, 8 * mm, f"oil-spill-727 · mission {m['id']} · debrief · simulation only - notional data")
+        canvas.restoreState()
+
+    doc.build(s, onFirstPage=footer, onLaterPages=footer)

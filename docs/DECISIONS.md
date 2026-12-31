@@ -30,3 +30,6 @@
 - 2026-12-30 — The tablet app is made now for the **standard MSFS 2024 tablet** (2D window at worst), not for the FSS
   727 clipboard. It reads the current mission from the PC app (127.0.0.1, read only) and the aircraft from the simulator.
 - 2026-12-31 — Claude merges every pull request itself once tests are green, without waiting for a try in MSFS.
+- 2026-12-31 — In-flight tracking (0.1.0-beta.4): the tablet app sends one sample a second to the PC app
+  (127.0.0.1 only); the PC app shows the In flight screen and builds the debrief (score, passes, PDF). The spray is
+  worked out from position, height and speed until the 727's own spray state can be read.

@@ -30,3 +30,6 @@
 - Next after 0.1.0-beta.1: real-weather check (METAR/TAF) and scenario `.WPR`; EFB app: first version in `efb/` (to try in MSFS), next its install from the PC app; spray
   L-var of the FSS 727; slick tile prototype; in-flight tracking (audio, glance view) and debrief; units setting
   (kg/lb, L/US gal); save and resume a deployment; kneeboard card; first-start set-up; installer and update check.
+- Done in 0.1.0-beta.4: in-flight screen and debrief from the tablet's samples. Still open there: audio cues and
+  spotter voice, fuel and bingo, coverage of the thick oil itself (today: coverage of the planned lines), sortie 2,
+  pilot logbook.

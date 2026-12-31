@@ -16,7 +16,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from . import core
+from . import core, flight
 from .engine import exports
 from .engine.aircraft import AIRCRAFT, LIMITS
 from .paths import AIR, load_json, resource_dir
@@ -24,6 +24,7 @@ from .paths import AIR, load_json, resource_dir
 HOST = "127.0.0.1"
 PORT = 47840
 MAX_BODY = 64 * 1024
+TRACK_BODY = 512 * 1024
 WEB = resource_dir() / "web"
 STATIC_EXT = {".html", ".css", ".js", ".png", ".svg", ".ico"}
 LINKS = {"kofi": core.KOFI, "discord": core.DISCORD}
@@ -73,12 +74,42 @@ class Handler(BaseHTTPRequestHandler):
         body = json.dumps(core.for_tablet(), ensure_ascii=False).encode("utf-8")
         return self._send(200, body, cors=origin if origin.startswith("coui://") else None)
 
+    def _tablet_ok(self) -> str | None:
+        """'' for this app's own page, the origin for the simulator's pages, None for anybody else."""
+        origin = self.headers.get("Origin") or ""
+        if origin.startswith("coui://") and self._host_ok():
+            return origin
+        return "" if self._local() else None
+
+    def _track(self):
+        """The tablet sends the flight, one sample a second. Only for the mission open in this app."""
+        origin = self._tablet_ok()
+        if origin is None:
+            return self._json({"error": "forbidden"}, 403)
+        b = self._body(TRACK_BODY)
+        cur = core.for_tablet()["mission"]
+        if not cur or b.get("key") != flight.key_of(cur):
+            return self._send(409, b'{"ok": false}', cors=origin or None)
+        n = flight.add(b["key"], b.get("samples"))
+        return self._send(200, json.dumps({"ok": True, "n": n}).encode(), cors=origin or None)
+
+    def do_OPTIONS(self):
+        origin = self.headers.get("Origin") or ""
+        if not (urlparse(self.path).path.startswith("/api/efb/") and origin.startswith("coui://") and self._host_ok()):
+            return self._json({"error": "forbidden"}, 403)
+        self.send_response(204)
+        for k, v in (("Access-Control-Allow-Origin", origin), ("Access-Control-Allow-Methods", "GET, POST"),
+                     ("Access-Control-Allow-Headers", "Content-Type"), ("Access-Control-Max-Age", "600"),
+                     ("Vary", "Origin"), ("Content-Length", "0")):
+            self.send_header(k, v)
+        self.end_headers()
+
     def _json(self, obj, code=200):
         self._send(code, json.dumps(obj, ensure_ascii=False).encode("utf-8"))
 
-    def _body(self):
+    def _body(self, limit=MAX_BODY):
         n = int(self.headers.get("Content-Length") or 0)
-        if n <= 0 or n > MAX_BODY:
+        if n <= 0 or n > limit:
             return {}
         try:
             d = json.loads(self.rfile.read(n).decode("utf-8"))
@@ -118,6 +149,8 @@ class Handler(BaseHTTPRequestHandler):
                 m = core.to_json(core.build(q.get("id", ""), q.get("alert"), q.get("seed")))
                 core.set_current(m["incident"]["id"], m["times"]["alert"], m["seed"])
                 return self._json(m)
+            if u.path == "/api/flight":
+                return self._json(flight.state(core.to_json(core.build(q.get("id", ""), q.get("alert"), q.get("seed")))))
             return self._static(u.path)
         except KeyError as e:
             return self._json({"error": f"not found: {e}"}, 404)
@@ -137,6 +170,8 @@ class Handler(BaseHTTPRequestHandler):
         return self._send(200, f.read_bytes(), ctype)
 
     def do_POST(self):
+        if urlparse(self.path).path == "/api/efb/track":
+            return self._track()
         if not self._local():
             return self._json({"error": "forbidden"}, 403)
         path = urlparse(self.path).path
@@ -157,6 +192,15 @@ class Handler(BaseHTTPRequestHandler):
                         webbrowser.open(exports.simbrief_url(m))
                     res["simbrief"] = exports.simbrief_url(m)
                 return self._json(res)
+            if path in ("/api/flight/reset", "/api/debrief"):
+                m = core.build(b.get("id", ""), b.get("alert"), b.get("seed"))
+                mj = core.to_json(m)
+                if path == "/api/flight/reset":
+                    flight.reset(flight.key_of(mj))
+                    return self._json({"ok": True})
+                f = core.export_debrief(m, flight.state(mj))
+                _open_path(f)
+                return self._json({"file": str(f)})
             if path == "/api/open":
                 if b.get("link") in LINKS:
                     if not os.environ.get("OILSPILL_NO_OPEN"):
