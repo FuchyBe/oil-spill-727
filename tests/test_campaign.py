@@ -24,8 +24,9 @@ def test_second_sortie_follows_the_first(core):
     assert a["sortie"] == 1 and b["sortie"] == 2 and a["spray"]["sorties_needed"] == 2 and a["id"] == b["id"]
     assert b["times"]["wheels_up"] >= a["times"]["landing"] + timedelta(minutes=AC["turnaround_min"])
     assert a["spray"]["load_l"] + b["spray"]["load_l"] >= a["spray"]["dispersant_need_l"] and b["spray"]["passes"] < a["spray"]["passes"]
-    first_b, last_a = b["waypoints"][1]["pos"], a["waypoints"][-2]["pos"]
-    assert 20 < geo.dist_nm(first_b, last_a) * 1852 < 3000, "the next strip, moved with the drift"
+    hours = (b["times"]["on_station"] - a["times"]["on_station"]).total_seconds() / 3600
+    drift, side = a["oil"]["drift_kt"] * hours, a["spray"]["passes"] * a["spray"]["swath_m"] / 1852
+    assert hours > 2 and abs(geo.dist_nm(a["site"], b["site"]) - (drift ** 2 + side ** 2) ** 0.5) < 0.02, "next strip, moved with the drift"
     assert core.build("NWE-06", ALERT, 1, 99)["sortie"] == 2 and core.build("NWE-06", ALERT, 1, "x")["sortie"] == 1
     ka, kb = flight.key_of(core.to_json(a)), flight.key_of(core.to_json(b))
     assert kb == ka + "|2" and ka.count("|") == 2, "sortie 1 keeps the key of older tablet apps"
