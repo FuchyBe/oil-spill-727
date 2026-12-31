@@ -11,11 +11,11 @@ from pathlib import Path
 
 from .paths import user_dir
 
-VERSION = "0.1.0-beta.9"
+VERSION = "0.1.0-beta.10"
 APP_NAME = "oil-spill-727"
 KOFI = "https://ko-fi.com/fabianfuchs"
 DISCORD = "https://discord.gg/DM8kzF3gJE"
-DEFAULTS = {"lang": "en", "spacing": "realistic", "real_weather": True, "audio": "voice", "update_check": True, "update_channel": "beta"}   # real_weather: METAR download allowed
+DEFAULTS = {"lang": "en", "spacing": "realistic", "real_weather": True, "audio": "voice", "update_check": True, "update_channel": "beta", "units": "metric"}   # real_weather: METAR download allowed
 AUDIO = ("voice", "tones", "off")
 SPACING = {"realistic": 15, "relaxed": 50}      # lateral tolerance in metres either side of the pass
 
@@ -35,6 +35,8 @@ def load_settings() -> dict:
     s["update_check"] = s["update_check"] is not False
     if s["update_channel"] not in ("release", "beta"):
         s["update_channel"] = "beta"
+    if s["units"] not in ("metric", "us"):
+        s["units"] = "metric"
     if s["audio"] not in AUDIO:
         s["audio"] = "voice"
     return s
@@ -71,7 +73,7 @@ def _int(v, lo, hi) -> int:
 
 def build(iid: str, alert: str | None, seed, sortie=1) -> dict:
     from .engine.mission import plan_mission
-    m = plan_mission(iid, parse_alert(alert), seed=_int(seed, 1, 9999), sortie=_int(sortie, 1, 20))
+    m = plan_mission(iid, parse_alert(alert), seed=_int(seed, 1, 9999), sortie=_int(sortie, 1, 20), units=load_settings()["units"])
     sp = load_settings()["spacing"]
     m["spacing"] = {"mode": sp, "tolerance_m": SPACING[sp]}
     return m
@@ -163,8 +165,10 @@ def export(m: dict) -> dict:
     from .engine import briefing, exports
     iid = re.sub(r"[^A-Za-z0-9_-]", "_", m["incident"]["id"])
     d = mission_folder(m)
-    files = {"pdf": d / f"briefing_{iid}.pdf", "pln": d / f"{iid}.pln", "ins": d / f"{iid}_INS.txt"}
+    files = {"pdf": d / f"briefing_{iid}.pdf", "pln": d / f"{iid}.pln", "ins": d / f"{iid}_INS.txt",
+             "knee": d / f"kneeboard_{iid}.pdf"}
     briefing.write_pdf(m, files["pdf"])
+    briefing.write_kneeboard(m, files["knee"])
     files["pln"].write_text(exports.pln(m), encoding="utf-8")
     files["ins"].write_text(exports.ins_page(m), encoding="utf-8")
     return {"folder": str(d), "files": {k: str(v) for k, v in files.items()}}

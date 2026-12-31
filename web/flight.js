@@ -66,7 +66,7 @@
       ${tile("height", `${n0(v.ft)} <small>ft</small>`, `${esc(T("target"))} 150 · ±30`, hBad ? "warn" : "")}
       ${tile("ias", `${n0(v.kt)} <small>kt</small>`, `${esc(T("target"))} 150–160`, kBad ? "warn" : "")}
       ${tile("spray", esc(T(v.s)), d.done ? esc(T("all_done")) : `${esc(fill("pass_of", [Math.min(d.current_pass + 1, n), n]))}${spraying ? ` · ${pct(cur.cover)}` : ""}`, v.s === "on" ? "red" : v.s === "stop" ? "amber" : "")}
-      ${tile("left_l", `${n0(t.left_l)} <small>L</small>`, `${n0(t.used_l)} L · ${esc(T("used"))}`)}
+      ${tile("left_l", qL(t.left_l).replace(/ (\D+)$/, " <small>$1</small>"), `${qL(t.used_l)} · ${esc(T("used"))}`)}
       ${tile("win_in", esc(wt), esc(wc === "warn" ? "" : wc), wc === "warn" ? "warn" : "")}</div>
     <div class="fmid"><section class="card dark fmap">${strip(d, true)}<div class="fcap"><span>${esc(cap)}</span>${conn}</div></section>
       <div class="col fside"><section class="card"><h2>${esc(T("alerts"))}</h2>${alerts || `<p class="dim">${esc(T("no_alert"))}</p>`}</section>
@@ -90,7 +90,7 @@
       <section class="title"><small>MISSION ${esc(m.id)} · ${esc(m.callsign)} · ${esc(T("tab_debrief").replace(/^\d /, "").toUpperCase())}</small>${head}</section>
       <section class="card"><h2>${esc(T("score"))}</h2>${line("thick_cov", `${t.thick_pct} %`)}${line("in_tol", `${t.passes_good} / ${t.passes}`)}${line("on_target", t.on_target_pct == null ? "–" : `${t.on_target_pct} %`)}${line("in_window", esc(wtxt))}
         ${line("safety", d.safety.length ? d.safety.map((x) => "▲ " + esc(L(x))).join("<br>") : esc(T("no_viol")))}</section>
-      <section class="card"><div class="tiles">${kv("used", `${n0(t.used_l)} L`)}${kv("area_done", `${n0(t.area_ha)} ha`)}${kv("ft_mean", t.ft_mean == null ? "–" : `${n0(t.ft_mean)} ft`)}
+      <section class="card"><div class="tiles">${kv("used", qL(t.used_l))}${kv("area_done", `${n0(t.area_ha)} ha`)}${kv("ft_mean", t.ft_mean == null ? "–" : `${n0(t.ft_mean)} ft`)}
         ${kv("kt_mean", t.kt_mean == null ? "–" : `${n0(t.kt_mean)} kt`)}${kv("station_t", hmin(t.station_min))}${kv("block_t", hmin(t.block_min))}</div></section>
       <section class="card grow"><h2>${esc(T("work_on"))}</h2>${d.work_on.map((x) => `<p>· ${esc(L(x))}</p>`).join("") || `<p class="dim">${esc(T("nothing"))}</p>`}<p class="dim" style="margin-top:8px">${esc(T("spray_note"))}</p></section>
       <section class="grid2"><button class="btn primary" data-fl="pdf">${esc(T("debrief_pdf"))}</button><button class="btn" data-fl="reset">${esc(T(armed ? "confirm_reset" : "new_flight"))}</button>

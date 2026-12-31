@@ -33,7 +33,7 @@ en: {
   safety_t: "Minimum 150 ft over water; go around if the spotter calls “break”. Stop runs if visibility drops below 5 km or the ceiling below 1,000 ft. No passes over bird colonies.",
   schematic: "schematic, not to scale",
   sit_t: "Spotter estimate: {0} m³ on the water, {1} m³ of thick oil (Bonn code {2}, about {3} km²), drifting {4}° at {5} kt.",
-  mis_t: "Treat the thick part of the slick with {0} L of dispersant in {1} passes ({2} ha). Oil: {3}. Total need: {4} L, {5} sortie(s).",
+  mis_t: "Treat the thick part of the slick with {0} of dispersant in {1} passes ({2} ha). Oil: {3}. Total need: {4}, {5} sortie(s).",
   flight_wait: "Waiting for the aircraft", flight_wait_t: "Start MSFS, load the 727 and open Oil Spill 727 on the simulator's tablet (Tab key). The flight shows here by itself.",
   sim_on: "MSFS connected", sim_off: "MSFS not connected", height: "Height (radio)", ias: "Speed (IAS)", spray: "Spray", left_l: "Dispersant left (plan)",
   win_in: "Window closes in", win_closed: "Window closed", win_date: "Simulator date differs", win_cont: "Continuous release", target: "target",
@@ -60,6 +60,7 @@ en: {
   prev_sortie: "Previous sortie", next_sortie: "Next sortie", plan_next: "Plan sortie {0} of {1} →", keep: "Keep to resume later", kept: "Kept: it is in the list To resume.",
   resume: "To resume", resume_leg: "leg {0} of {1}", resume_sortie: "sortie {0} of {1}", forget: "Remove from the list", dep_title: "Deployment to {0}", dep_flown: "Flown", dep_booms: "booms fitted", dep_ferry: "ferry: booms removed",
   dep_rest: "Crew rest {0} h before the first sortie.", dep_next: "Next: {0} → {1}", dep_done: "Deployment flown: the sorties start from {0}.", leg_simbrief: "SimBrief", leg_opened: "This leg opens in SimBrief, in your browser.",
+  units: "Units", knee: "Kneeboard card (A5)",
   error: "Error"
 },
 fr: {
@@ -94,7 +95,7 @@ fr: {
   safety_t: "150 ft minimum au-dessus de l'eau ; remise de gaz si le spotter annonce « break ». Arrêt des passes si la visibilité passe sous 5 km ou le plafond sous 1 000 ft. Aucune passe au-dessus des colonies d'oiseaux.",
   schematic: "schéma, pas à l'échelle",
   sit_t: "Estimation du spotter : {0} m³ sur l'eau, dont {1} m³ de nappe épaisse (code de Bonn {2}, environ {3} km²), dérive au {4}° à {5} kt.",
-  mis_t: "Traiter la partie épaisse de la nappe avec {0} L de dispersant en {1} passes ({2} ha). Pétrole : {3}. Besoin total : {4} L, soit {5} sortie(s).",
+  mis_t: "Traiter la partie épaisse de la nappe avec {0} de dispersant en {1} passes ({2} ha). Pétrole : {3}. Besoin total : {4}, soit {5} sortie(s).",
   flight_wait: "En attente de l'avion", flight_wait_t: "Lance MSFS, charge le 727 et ouvre Oil Spill 727 sur la tablette du simulateur (touche Tab). Le vol s'affiche ici tout seul.",
   sim_on: "MSFS connecté", sim_off: "MSFS non connecté", height: "Hauteur (radio)", ias: "Vitesse (IAS)", spray: "Épandage", left_l: "Dispersant restant (plan)",
   win_in: "Fin de fenêtre dans", win_closed: "Fenêtre fermée", win_date: "Date du simulateur différente", win_cont: "Fuite continue", target: "cible",
@@ -121,5 +122,6 @@ fr: {
   prev_sortie: "Sortie précédente", next_sortie: "Sortie suivante", plan_next: "Préparer la sortie {0} sur {1} →", keep: "Garder pour reprendre plus tard", kept: "Gardée : elle est dans la liste À reprendre.",
   resume: "À reprendre", resume_leg: "étape {0} sur {1}", resume_sortie: "sortie {0} sur {1}", forget: "Retirer de la liste", dep_title: "Déploiement vers {0}", dep_flown: "Faite", dep_booms: "avec les rampes", dep_ferry: "convoyage : rampes démontées",
   dep_rest: "Repos équipage de {0} h avant la première sortie.", dep_next: "À faire : {0} → {1}", dep_done: "Déploiement terminé : les sorties partent de {0}.", leg_simbrief: "SimBrief", leg_opened: "Cette étape s'ouvre dans SimBrief, dans ton navigateur.",
+  units: "Unités", knee: "Carte de genou (A5)",
   error: "Erreur"
 }};

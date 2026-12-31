@@ -12,6 +12,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 from . import geo
+from . import units as units_mod
 from .aircraft import AIRCRAFT as AC, LIMITS, SPRAY
 from .data import airport, incident
 
@@ -131,7 +132,7 @@ def _legs(points: list[str]):
 
 
 def plan_mission(iid: str, alert_utc: datetime | None = None, seed: int = 1, base: str = DEFAULT_BASE,
-                 callsign: str = "BROADSWORD 27A", sortie: int = 1) -> dict:
+                 callsign: str = "BROADSWORD 27A", sortie: int = 1, units: str = "metric") -> dict:
     inc = incident(iid)
     rng = random.Random(f"{iid}-{seed}")
     alert = (alert_utc or datetime.now(timezone.utc).replace(hour=9, minute=0, second=0, microsecond=0))
@@ -235,7 +236,7 @@ def plan_mission(iid: str, alert_utc: datetime | None = None, seed: int = 1, bas
     if not continuous and still_leaking and off_station > window_close:
         continuous = True                                     # the damaged ship or plant keeps releasing fresh oil
     checks = _checks(inc, wx, sp, op, fuel_kg, tow, block_min, on_station, off_station, window_close, rise, sset,
-                     deployment, d_op, radius, continuous)
+                     deployment, d_op, radius, continuous, units)
     alternates = _alternates(op, site)
     return {
         "format": "oil-spill-727-mission", "version": 1,
@@ -244,7 +245,7 @@ def plan_mission(iid: str, alert_utc: datetime | None = None, seed: int = 1, bas
         "base": {"icao": home["icao"], "name": home["name"], "runway_ft": home["runway_ft"]},
         "operating_base": {"icao": op["icao"], "name": op["name"], "runway_ft": op["runway_ft"],
                            "lat": op["lat"], "lon": op["lon"]},
-        "deployment": deployment, "home_nm": int(round(d_home)), "site": work, "sortie": sortie, "dist_nm": int(round(d_op)), "sortie_radius_nm": int(radius),
+        "deployment": deployment, "home_nm": int(round(d_home)), "site": work, "sortie": sortie, "units": units, "dist_nm": int(round(d_op)), "sortie_radius_nm": int(radius),
         "heading": int(heading) or 360, "waypoints": wpts, "alternates": alternates,
         "times": {"spill": spill_time, "alert": alert, "wheels_up": wheels_up, "on_station": on_station,
                   "off_station": off_station, "landing": landing, "window_close": window_close,
@@ -284,8 +285,9 @@ def _alternates(op: dict, site) -> list[dict]:
 
 
 def _checks(inc, wx, sp, op, fuel_kg, tow, block_min, on_station, off_station, window_close, rise, sset,
-            deployment, d_op, radius, continuous) -> list[dict]:
+            deployment, d_op, radius, continuous, units="metric") -> list[dict]:
     c = []
+    W, wu = (lambda v: units_mod.kg(v, units)[0]), units_mod.kg(0, units)[1]
 
     def add(key, ok, text, fr, level="fail"):
         c.append({"key": key, "status": "ok" if ok else level, "text": text, "text_fr": fr})
@@ -321,10 +323,10 @@ def _checks(inc, wx, sp, op, fuel_kg, tow, block_min, on_station, off_station, w
         f"Zone de travail à {d_op:.0f} NM de {op['icao']} (rayon d'une sortie {radius:.0f} NM)")
     add("runway", op["runway_ft"] >= AC["min_runway_ft"], f"{op['icao']} runway {op['runway_ft']:,} ft (min 6,000)",
         f"Piste de {op['icao']} {n(op['runway_ft'])} ft (min 6 000)")
-    add("fuel", fuel_kg <= AC["max_fuel_kg"], f"Fuel {fuel_kg:,} kg (max {AC['max_fuel_kg']:,})",
-        f"Carburant {n(fuel_kg)} kg (max {n(AC['max_fuel_kg'])})")
-    add("mtow", tow <= AC["mtow_kg"], f"Take-off weight {tow:,.0f} kg (max {AC['mtow_kg']:,})",
-        f"Masse au décollage {n(tow)} kg (max {n(AC['mtow_kg'])})")
+    add("fuel", fuel_kg <= AC["max_fuel_kg"], f"Fuel {W(fuel_kg):,.0f} {wu} (max {W(AC['max_fuel_kg']):,.0f})",
+        f"Carburant {n(W(fuel_kg))} {wu} (max {n(W(AC['max_fuel_kg']))})")
+    add("mtow", tow <= AC["mtow_kg"], f"Take-off weight {W(tow):,.0f} {wu} (max {W(AC['mtow_kg']):,.0f})",
+        f"Masse au décollage {n(W(tow))} {wu} (max {n(W(AC['mtow_kg']))})")
     add("endurance", block_min / 60 <= AC["endurance_h"], f"Sortie {block_min / 60:.1f} h (endurance 3.6 h)",
         f"Sortie de {block_min / 60:.1f} h (autonomie 3,6 h)".replace(".", ",", 1))
     if deployment:
