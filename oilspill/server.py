@@ -16,7 +16,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from . import core, flight
+from . import core, flight, realwx
 from .engine import exports
 from .engine.aircraft import AIRCRAFT, LIMITS
 from .paths import AIR, load_json, resource_dir
@@ -149,6 +149,8 @@ class Handler(BaseHTTPRequestHandler):
                 m = core.to_json(core.build(q.get("id", ""), q.get("alert"), q.get("seed")))
                 core.set_current(m["incident"]["id"], m["times"]["alert"], m["seed"])
                 return self._json(m)
+            if u.path == "/api/weather":
+                return self._json(realwx.check(core.to_json(core.build(q.get("id", ""), q.get("alert"), q.get("seed")))))
             if u.path == "/api/flight":
                 return self._json(flight.state(core.to_json(core.build(q.get("id", ""), q.get("alert"), q.get("seed")))))
             return self._static(u.path)
@@ -192,9 +194,11 @@ class Handler(BaseHTTPRequestHandler):
                         webbrowser.open(exports.simbrief_url(m))
                     res["simbrief"] = exports.simbrief_url(m)
                 return self._json(res)
-            if path in ("/api/flight/reset", "/api/debrief"):
+            if path in ("/api/flight/reset", "/api/debrief", "/api/wpr"):
                 m = core.build(b.get("id", ""), b.get("alert"), b.get("seed"))
                 mj = core.to_json(m)
+                if path == "/api/wpr":
+                    return self._json(realwx.write_wpr(m, mj))
                 if path == "/api/flight/reset":
                     flight.reset(flight.key_of(mj))
                     return self._json({"ok": True})

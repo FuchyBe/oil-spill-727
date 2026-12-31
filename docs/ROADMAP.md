@@ -33,3 +33,5 @@
 - Done in 0.1.0-beta.4: in-flight screen and debrief from the tablet's samples. Still open there: audio cues and
   spotter voice, fuel and bingo, coverage of the thick oil itself (today: coverage of the planned lines), sortie 2,
   pilot logbook.
+- Done in 0.1.0-beta.5: real METAR check and scenario `.WPR`. Still open there: TAF for the time on station,
+  StrataWx, the haze-to-visibility table to tune in MSFS, weather in flight checked against the limits in the debrief.

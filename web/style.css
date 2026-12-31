@@ -129,3 +129,12 @@ td.spray{font-weight:700;color:#B3170F}
 .ptab td.num{white-space:nowrap}
 .ptab tr.not_flown td{color:#5B6670}
 .ptab tr.high td:last-child,.ptab tr.slow td:last-child,.ptab tr.off_track td:last-child,.ptab tr.partial td:last-child{color:#7A4B00;font-weight:600}
+/* real weather */
+.wxrow{display:grid;grid-template-columns:48px 130px minmax(0,1fr);gap:8px;padding:3px 0;border-bottom:1px solid #EEF0F2}
+.wxbad{color:#7A4B00}
+.chkmark.ok{color:#1D5E2C}.chkmark.warn{color:#7A4B00}
+#wx p{margin:4px 0}
+.wxdone{background:#F6F7F8;border-radius:6px;padding:8px 10px}
+.wxact{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.btn.small{height:32px;padding:0 12px;font-size:13px}
+.wxact label{display:flex;align-items:center;gap:6px;color:#5B6670;font-size:12px}
