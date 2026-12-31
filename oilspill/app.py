@@ -53,6 +53,11 @@ class Main(QMainWindow):
             QMessageBox.critical(self, core.APP_NAME, "Qt WebEngine is missing.")
             return
         self.view = QWebEngineView(self)
+        try:    # the calls in flight must play even if nothing was clicked in the window since it opened
+            from PySide6.QtWebEngineCore import QWebEngineSettings
+            self.view.settings().setAttribute(QWebEngineSettings.WebAttribute.PlaybackRequiresUserGesture, False)
+        except Exception:  # noqa: BLE001 - sound then starts after the first click
+            pass
         self.view.setUrl(QUrl(f"http://{HOST}:{PORT}/"))
         self.setCentralWidget(self.view)
         self._upd = QTimer(self)                 # an update being installed closes the app; the installer starts it again
