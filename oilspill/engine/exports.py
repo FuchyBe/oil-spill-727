@@ -66,6 +66,15 @@ def simbrief_url(m: dict) -> str:
     return "https://dispatch.simbrief.com/options/custom?" + urlencode(q)
 
 
+def leg_url(m: dict, i: int) -> str:
+    """SimBrief link for one leg of the deployment (airport to airport)."""
+    leg = m["deployment"]["legs"][i]
+    q = {"orig": leg["from"], "dest": leg["to"], "type": AC["type"], "fl": AC["transit_fl"] * 100,
+         "callsign": m["callsign"].replace(" ", ""),
+         "manualrmk": "DEPLOYMENT FLIGHT - SIMULATION ONLY" + ("" if leg["boom_ok"] else " - SPRAY BOOMS REMOVED")}
+    return "https://dispatch.simbrief.com/options/custom?" + urlencode(q)
+
+
 def waypoint_rows(m: dict) -> list[dict]:
     """Rows like the 727 add-on's own mission table: waypoint, name, altitude, action."""
     op = m["operating_base"]

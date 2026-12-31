@@ -2,7 +2,7 @@
 // Mission plan: the real weather near the work area (public METARs) against the limits, and the scenario weather for MSFS.
 "use strict";
 (function () {
-  const qs = () => `id=${encodeURIComponent(S.sel)}&seed=${S.seed}&alert=${encodeURIComponent(S.alert)}`;
+  const qs = () => `${mq()}`;
   const d3 = (v) => String(v).padStart(3, "0");
   function line(s) {
     const bad = (k, txt) => (s.bad.includes(k) ? `<b class="wxbad">▲ ${txt}</b>` : txt);
@@ -32,7 +32,7 @@
     redraw();
   };
   window.weatherAction = async function (what) {
-    if (what === "wpr") { S.wpr = await api("/api/wpr", { id: S.sel, seed: S.seed, alert: S.alert }); return redraw(); }
+    if (what === "wpr") { S.wpr = await api("/api/wpr", mb()); return redraw(); }
     S.wx = null; redraw(); return window.checkWeather();
   };
   document.addEventListener("change", async (e) => {

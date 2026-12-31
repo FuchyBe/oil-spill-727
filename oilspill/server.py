@@ -136,6 +136,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"error": "forbidden"}, 403)
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
         try:
+            if u.path == "/api/saved":
+                return self._json(core.list_saved())
             if u.path == "/api/update":
                 return self._json(dict(core.update_state, version=core.VERSION, auto=core.load_settings()["update_check"]))
             if u.path == "/api/audio/status":
@@ -151,13 +153,13 @@ class Handler(BaseHTTPRequestHandler):
                     _land = json.dumps(load_json(AIR / "land_light.json")["rings"], separators=(",", ":")).encode()
                 return self._send(200, _land)
             if u.path == "/api/mission":
-                m = core.to_json(core.build(q.get("id", ""), q.get("alert"), q.get("seed")))
-                core.set_current(m["incident"]["id"], m["times"]["alert"], m["seed"])
+                m = core.to_json(core.build(q.get("id", ""), q.get("alert"), q.get("seed"), q.get("sortie")))
+                core.set_current(m["incident"]["id"], m["times"]["alert"], m["seed"], m["sortie"])
                 return self._json(m)
             if u.path == "/api/weather":
-                return self._json(realwx.check(core.to_json(core.build(q.get("id", ""), q.get("alert"), q.get("seed")))))
+                return self._json(realwx.check(core.to_json(core.build(q.get("id", ""), q.get("alert"), q.get("seed"), q.get("sortie")))))
             if u.path == "/api/flight":
-                return self._json(flight.state(core.to_json(core.build(q.get("id", ""), q.get("alert"), q.get("seed")))))
+                return self._json(flight.state(core.to_json(core.build(q.get("id", ""), q.get("alert"), q.get("seed"), q.get("sortie")))))
             return self._static(u.path)
         except KeyError as e:
             return self._json({"error": f"not found: {e}"}, 404)
@@ -195,20 +197,28 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/settings":
                 return self._json(core.save_settings(b))
             if path == "/api/export":
-                m = core.build(b.get("id", ""), b.get("alert"), b.get("seed"))
+                m = core.build(b.get("id", ""), b.get("alert"), b.get("seed"), b.get("sortie"))
                 res = core.export(m)
                 what = b.get("open")
                 if what in res["files"]:
                     _open_path(Path(res["files"][what]))
                 elif what == "folder":
                     _open_path(Path(res["folder"]))
+                elif what == "leg" and m["deployment"] and 0 <= core._int(b.get("leg"), 0, 99) < len(m["deployment"]["legs"]):
+                    res["simbrief"] = exports.leg_url(m, core._int(b.get("leg"), 0, 99))
+                    if not os.environ.get("OILSPILL_NO_OPEN"):
+                        webbrowser.open(res["simbrief"])
                 elif what == "simbrief":
                     if not os.environ.get("OILSPILL_NO_OPEN"):
                         webbrowser.open(exports.simbrief_url(m))
                     res["simbrief"] = exports.simbrief_url(m)
                 return self._json(res)
+            if path == "/api/saved":
+                return self._json(core.save_progress(b.get("id", ""), b.get("alert"), b.get("seed"), b.get("sortie"), b.get("legs_done")))
+            if path == "/api/saved/forget":
+                return self._json(core.forget_saved(b.get("id", ""), b.get("alert"), b.get("seed")))
             if path in ("/api/flight/reset", "/api/debrief", "/api/wpr"):
-                m = core.build(b.get("id", ""), b.get("alert"), b.get("seed"))
+                m = core.build(b.get("id", ""), b.get("alert"), b.get("seed"), b.get("sortie"))
                 mj = core.to_json(m)
                 if path == "/api/wpr":
                     return self._json(realwx.write_wpr(m, mj))

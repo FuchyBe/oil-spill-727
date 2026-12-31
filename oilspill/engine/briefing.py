@@ -115,7 +115,7 @@ def build_story(m: dict):
     inc, wx, oil, sp, t = m["incident"], m["weather"], m["oil"], m["spray"], m["times"]
     op = m["operating_base"]
     s = []
-    head = Table([[Paragraph(f"MISSION {m['id']} · SORTIE 1 OF {m['sorties_possible']} POSSIBLE · "
+    head = Table([[Paragraph(f"MISSION {m['id']} · SORTIE {m['sortie']} OF {sp['sorties_needed']} · "
                              f"{t['on_station']:%d %b %Y}".upper(), st["sub"])],
                   [Paragraph(inc["title"], st["title"])],
                   [Paragraph(f"Callsign <b>{m['callsign']}</b> · Aircraft {AC['name']} · Operating from "
@@ -272,7 +272,7 @@ def write_debrief_pdf(m: dict, d: dict, path) -> None:
     dash = lambda v, unit="": "-" if v is None else f"{v:,}{unit}"
     hm = lambda v: "-" if v is None else f"{v // 60}:{v % 60:02d}"
     s = []
-    head = Table([[Paragraph(f"MISSION {m['id']} · SORTIE 1 · DEBRIEF", st["sub"])], [Paragraph(inc["title"], st["title"])],
+    head = Table([[Paragraph(f"MISSION {m['id']} · SORTIE {m['sortie']} · DEBRIEF", st["sub"])], [Paragraph(inc["title"], st["title"])],
                   [Paragraph(f"Callsign <b>{m['callsign']}</b> · Aircraft {AC['name']}", st["sub"])],
                   [Paragraph("Simulation only — notional data — not for real-world use", st["sub"])]], colWidths=[180 * mm])
     head.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), DARK), ("LEFTPADDING", (0, 0), (-1, -1), 8),

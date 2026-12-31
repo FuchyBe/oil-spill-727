@@ -74,6 +74,19 @@ def spray_plan(thick_m3: float) -> dict:
             "dor": SPRAY["dor"], "rate_l_ha": SPRAY["rate_l_ha"]}
 
 
+def for_sortie(sp: dict, k: int) -> dict:
+    """The spray plan of sortie k: full loads first, the last sortie carries what is left."""
+    if k <= 1:
+        return dict(sp, sortie=1)
+    pass_ha = SPRAY["pass_nm"] * 1852 * AC["swath_m"] / 1e4
+    left = max(sp["l_per_pass"], sp["dispersant_need_l"] - (k - 1) * sp["passes"] * sp["l_per_pass"])
+    passes = max(1, min(sp["passes"], math.ceil(left / sp["l_per_pass"])))
+    pass_min = SPRAY["pass_nm"] / AC["spray_kt"] * 60
+    return dict(sp, sortie=k, passes=passes, load_l=int(min(AC["payload_l"], round(passes * sp["l_per_pass"], -1))),
+                area_ha=int(round(passes * pass_ha)),
+                on_station_min=int(round(SPRAY["setup_min"] + passes * pass_min + (passes - 1) * AC["u_turn_min"])))
+
+
 def next_daylight(site, earliest: datetime, length: timedelta):
     """First daylight period (with margins) that holds the whole spray period, from `earliest` on."""
     m = timedelta(minutes=LIMITS["daylight_margin_min"])
@@ -112,12 +125,13 @@ def _legs(points: list[str]):
     for a, b in zip(points, points[1:]):
         pa, pb = airport(a), airport(b)
         d = geo.dist_nm((pa["lat"], pa["lon"]), (pb["lat"], pb["lon"]))
-        legs.append({"from": a, "to": b, "nm": int(round(d)), "boom_ok": d <= AC["boom_range_nm"]})
+        legs.append({"from": a, "to": b, "nm": int(round(d)), "boom_ok": d <= AC["boom_range_nm"],
+                     "min": int(round(d / AC["transit_kt"] * 60 + 15))})
     return legs
 
 
 def plan_mission(iid: str, alert_utc: datetime | None = None, seed: int = 1, base: str = DEFAULT_BASE,
-                 callsign: str = "BROADSWORD 27A") -> dict:
+                 callsign: str = "BROADSWORD 27A", sortie: int = 1) -> dict:
     inc = incident(iid)
     rng = random.Random(f"{iid}-{seed}")
     alert = (alert_utc or datetime.now(timezone.utc).replace(hour=9, minute=0, second=0, microsecond=0))
@@ -168,15 +182,29 @@ def plan_mission(iid: str, alert_utc: datetime | None = None, seed: int = 1, bas
             rest = 10
             ready += timedelta(hours=rest)
         deployment["crew_rest_h"] = rest
-    spray_len = timedelta(minutes=sp["on_station_min"])
-    on_station, rise, sset = next_daylight(site, ready + timedelta(minutes=transit_min), spray_len)
-    wheels_up = on_station - timedelta(minutes=transit_min)
-    off_station = on_station + spray_len
-    landing = off_station + timedelta(minutes=transit_min)
+    # Sortie 1, then the next ones: each takes off one turnaround after the landing before it, in daylight.
+    sortie = max(1, min(int(sortie), sp["sorties_needed"], 20))
+    sp1, first, landing = sp, None, None
+    for k in range(1, sortie + 1):
+        sp = for_sortie(sp1, k)
+        spray_len = timedelta(minutes=sp["on_station_min"])
+        earliest = ready if k == 1 else landing + timedelta(minutes=AC["turnaround_min"])
+        on_station, rise, sset = next_daylight(site, earliest + timedelta(minutes=transit_min), spray_len)
+        wheels_up = on_station - timedelta(minutes=transit_min)
+        off_station = on_station + spray_len
+        landing = off_station + timedelta(minutes=transit_min)
+        if k == 1:
+            first = (wheels_up, landing, sset, on_station)
+    # Sortie k works the next strip of the slick, which has drifted downwind since the first one.
+    work = site
+    if sortie > 1:
+        drift_nm = oil["drift_kt"] * (on_station - first[3]).total_seconds() / 3600
+        work = geo.destination(site, oil["drift_dir"], drift_nm)
+        work = geo.destination(work, (wx["wind_dir"] + 90) % 360, (sortie - 1) * sp1["passes"] * sp["swath_m"] / 1852)
 
     # Spray geometry: passes into wind over the thick part of the slick
     heading = float(wx["wind_dir"] % 360)
-    passes = racetrack(site, heading, sp["passes"], sp["pass_nm"], sp["swath_m"])
+    passes = racetrack(work, heading, sp["passes"], sp["pass_nm"], sp["swath_m"])
     first_start = passes[0][0]
     ip = geo.destination(first_start, (heading + 180) % 360, 5.0)
     wpts = [{"id": "IP", "name": "Initial point", "pos": ip, "alt_ft": AC["ip_ft"], "action": "Configure for spray"}]
@@ -197,9 +225,9 @@ def plan_mission(iid: str, alert_utc: datetime | None = None, seed: int = 1, bas
 
     # Further sorties possible before the window closes and before sunset
     turn = timedelta(minutes=AC["turnaround_min"])
-    sortie_len = landing - wheels_up
-    possible, t = 1, landing
-    end_limit = sset if continuous else (min(window_close, sset) if sset else window_close)
+    sortie_len = first[1] - first[0]
+    possible, t = 1, first[1]
+    end_limit = first[2] if continuous else (min(window_close, first[2]) if first[2] else window_close)
     while possible < sp["sorties_needed"] and t + turn + sortie_len - timedelta(minutes=transit_min) <= end_limit:
         possible += 1
         t = t + turn + sortie_len
@@ -216,7 +244,7 @@ def plan_mission(iid: str, alert_utc: datetime | None = None, seed: int = 1, bas
         "base": {"icao": home["icao"], "name": home["name"], "runway_ft": home["runway_ft"]},
         "operating_base": {"icao": op["icao"], "name": op["name"], "runway_ft": op["runway_ft"],
                            "lat": op["lat"], "lon": op["lon"]},
-        "deployment": deployment, "home_nm": int(round(d_home)), "site": site, "dist_nm": int(round(d_op)), "sortie_radius_nm": int(radius),
+        "deployment": deployment, "home_nm": int(round(d_home)), "site": work, "sortie": sortie, "dist_nm": int(round(d_op)), "sortie_radius_nm": int(radius),
         "heading": int(heading) or 360, "waypoints": wpts, "alternates": alternates,
         "times": {"spill": spill_time, "alert": alert, "wheels_up": wheels_up, "on_station": on_station,
                   "off_station": off_station, "landing": landing, "window_close": window_close,
