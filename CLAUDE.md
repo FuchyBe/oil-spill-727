@@ -15,7 +15,8 @@ plain JS, `npm test` / `npm run build`; reads `/api/efb/mission` only), `data/` 
 
 - `docs/DECISIONS.md` is settled. A new idea goes to `docs/ROADMAP.md` ("To sort"), never straight into the code.
 - Visible interface change: mock-up or screenshots first, Fabian's approval second.
-- Pull requests are merged automatically once tests are green (Fabian, 2026-12-20).
+- Pull requests are merged by Claude, automatically, once tests are green (Fabian, 2026-12-20, repeated 2026-12-31).
+  Never leave one open to wait for Fabian: his remarks on a beta or its screens go into the next pull request.
 - Always give Fabian the **direct link to the executable** to test.
 - Verify every beta before handing it over: run the announced steps on the launched app (screenshots), tests green.
 
