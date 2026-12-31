@@ -74,6 +74,7 @@
     <div class="fbot"><span><span class="lbl">${esc(T("wind"))}</span> ${v.wd == null ? "–" : `${String(Math.round(v.wd)).padStart(3, "0")}° / ${n0(v.wk)} kt`}</span>
       <span><span class="lbl">${esc(T("area_done"))}</span> ${n0(t.area_ha)} / ${n0(t.area_plan_ha)} ha</span>
       <span><span class="lbl">${esc(T("elapsed"))}</span> ${hmin(v.elapsed_min)}</span><span class="dim grow">${esc(T("spray_note"))}</span>
+      <button class="btn" data-fl="audio" title="${esc(T("audio_tip"))}">${esc(T("audio_" + S.info.settings.audio))}</button>
       <button class="btn dark" data-go="debrief">${esc(T("to_debrief"))}</button></div></div>`;
   }
 
@@ -109,15 +110,18 @@
   window.pollFlight = async function () {
     if (busy || !S.mission || !S.sel) return;
     busy = true;
-    try { S.flight = await api(`/api/flight?${qs()}`); window.renderFlight(); } catch (e) { /* shown at the next poll */ } finally { busy = false; }
+    try { const d = await api(`/api/flight?${qs()}`); if (window.flightSounds) window.flightSounds(S.flight, d); S.flight = d; window.renderFlight(); } catch (e) { /* shown at the next poll */ } finally { busy = false; }
   };
   window.flightAction = async function (what) {
     const body = { id: S.sel, seed: S.seed, alert: S.alert };
+    if (what === "audio") return window.cycleAudio();
     if (what === "pdf") { await api("/api/debrief", body); return toast(T("written")); }
     if (what === "reset") {
       if (!armed) { armed = 1; setTimeout(() => { armed = 0; window.renderFlight(); }, 4000); return window.renderFlight(); }
       armed = 0; await api("/api/flight/reset", body); await window.pollFlight(); window.renderFlight(true);
     }
   };
-  setInterval(() => { if (S.view === "flight" || S.view === "debrief") window.pollFlight(); }, 1000);
+  // Every second on these two screens or while the aircraft is flying (for the sound); otherwise every five seconds.
+  let beat = 0;
+  setInterval(() => { beat++; if (S.view === "flight" || S.view === "debrief" || (S.flight && S.flight.connected) || beat % 5 === 0) window.pollFlight(); }, 1000);
 })();

@@ -36,3 +36,4 @@
 - 2026-12-31 — Weather (0.1.0-beta.5): METARs only for now (nearest station within 150 NM decides; TAF later). The
   `.WPR` preset is also written into the MSFS 2024 weather presets folder when it is found (Steam or Store install);
   nothing else is written outside the app's own folder.
+- 2026-12-31 — Sound in flight (0.1.0-beta.6) is played by the PC app (tones and Windows voices), not by the tablet.

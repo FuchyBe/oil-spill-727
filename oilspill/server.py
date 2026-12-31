@@ -25,6 +25,7 @@ HOST = "127.0.0.1"
 PORT = 47840
 MAX_BODY = 64 * 1024
 TRACK_BODY = 512 * 1024
+_audio: dict = {}
 WEB = resource_dir() / "web"
 STATIC_EXT = {".html", ".css", ".js", ".png", ".svg", ".ico"}
 LINKS = {"kofi": core.KOFI, "discord": core.DISCORD}
@@ -135,6 +136,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"error": "forbidden"}, 403)
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
         try:
+            if u.path == "/api/audio/status":
+                return self._json(_audio)
             if u.path == "/api/info":
                 return self._json({"app": core.APP_NAME, "version": core.VERSION, "settings": core.load_settings(),
                                    "aircraft": AIRCRAFT, "limits": LIMITS, "spacing": core.SPACING,
@@ -179,6 +182,10 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         b = self._body()
         try:
+            if path == "/api/audio/status":                      # what this PC can play: shown in the build log, no personal data
+                _audio.update(voices=int(b.get("voices") or 0), langs=[str(x)[:8] for x in (b.get("langs") or [])][:40],
+                              context=str(b.get("context"))[:16])
+                return self._json({"ok": True})
             if path == "/api/settings":
                 return self._json(core.save_settings(b))
             if path == "/api/export":

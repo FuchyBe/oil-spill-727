@@ -76,6 +76,8 @@ jobs:
             foreach ($f in $e.files.pdf, $e.files.pln, $e.files.ins) { if (-not (Test-Path $f)) { $ok = $false } }
             if ((Get-Item $e.files.pdf).Length -lt 20000) { $ok = $false }
           }
+          Start-Sleep -Seconds 6
+          try { Write-Host "Sound on this machine (voices, audio):" (Invoke-RestMethod http://127.0.0.1:47840/api/audio/status | ConvertTo-Json -Compress) } catch { Write-Host "Sound status not available" }
           $alive = -not $p.HasExited
           Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
           if (-not $ok) { throw "OilSpill727.exe did not answer or did not export" }

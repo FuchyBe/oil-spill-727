@@ -53,6 +53,8 @@ en: {
   wx_allow: "Download METARs (aviationweather.gov)", wx_again: "Check again", wpr_btn: "Scenario weather for MSFS (.WPR)",
   wpr_msfs: "Preset “{0}” added to MSFS 2024: choose it in the weather menu. The wind near the ground can differ: the tablet shows the real one.",
   wpr_file: "Preset “{0}” written in the mission folder. MSFS 2024 was not found: copy the file into its Weather\\Presets folder.",
+  audio_voice: "Sound: voice", audio_tones: "Sound: tones", audio_off: "Sound: off", audio_tip: "Voice and tones, tones only, or silence",
+  say_on: "Spray on", say_off: "Spray off", say_high: "Too high. Spray off", say_slow: "Speed. Spray off", say_runin: "Pass {0}, run-in", say_left: "Come left", say_right: "Come right", say_test: "Sound check",
   error: "Error"
 },
 fr: {
@@ -107,5 +109,7 @@ fr: {
   wx_allow: "Télécharger les METAR (aviationweather.gov)", wx_again: "Vérifier à nouveau", wpr_btn: "Météo du scénario pour MSFS (.WPR)",
   wpr_msfs: "Préréglage « {0} » ajouté à MSFS 2024 : choisis-le dans le menu météo. Le vent près du sol peut différer : la tablette affiche le vent réel.",
   wpr_file: "Préréglage « {0} » écrit dans le dossier de la mission. MSFS 2024 n'a pas été trouvé : copie le fichier dans son dossier Weather\\Presets.",
+  audio_voice: "Son : voix", audio_tones: "Son : bips", audio_off: "Son : coupé", audio_tip: "Voix et bips, bips seuls, ou silence",
+  say_on: "Épandage", say_off: "Coupez", say_high: "Trop haut. Coupez", say_slow: "Vitesse. Coupez", say_runin: "Passe {0}, en approche", say_left: "Viens à gauche", say_right: "Viens à droite", say_test: "Essai son",
   error: "Erreur"
 }};
