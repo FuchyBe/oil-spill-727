@@ -20,6 +20,7 @@ jobs:
 
   windows-exe:
     runs-on: windows-latest
+    timeout-minutes: 30
     needs: tests
     permissions:
       contents: write          # publishes the release
@@ -128,7 +129,9 @@ jobs:
           Stop-Process -Id $r[0].Id -Force -ErrorAction SilentlyContinue
           # update started from the app: silent, and the app is started again
           $p = Start-Process $exe -PassThru; Start-Sleep -Seconds 6
-          $u = Start-Process dist\OilSpill727_setup.exe -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/RELAUNCH=1" -PassThru -Wait
+          # no -Wait here: it would also wait for the app that the installer starts again
+          $u = Start-Process dist\OilSpill727_setup.exe -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/RELAUNCH=1" -PassThru
+          if (-not $u.WaitForExit(180000)) { $u.Kill(); throw "the update did not finish in 3 minutes" }
           if ($u.ExitCode -ne 0) { throw "update exit code $($u.ExitCode)" }
           $back = $null
           for ($i = 0; $i -lt 30; $i++) { Start-Sleep -Seconds 2; try { $back = Invoke-RestMethod http://127.0.0.1:47840/api/update; break } catch {} }
