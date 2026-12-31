@@ -5,7 +5,10 @@ import { passesOf, newProgress, step, litresLeft, windowLeft } from "./guidance.
 
 const URL_MISSION = "http://127.0.0.1:47840/api/efb/mission";
 const STORE = "OILSPILL727_EFB";
+const URL_TRACK = "http://127.0.0.1:47840/api/efb/track";
 const POLL_MS = 5000;
+const TRACK_MS = 1000; // one sample a second, sent every two seconds
+const KEEP = 900; // samples kept while the PC app is closed (15 minutes)
 const DRAW_MS = 200;
 
 function el(tag, cls, parent, text) {
@@ -79,8 +82,44 @@ export class Page {
   keep() { save({ mission: this.mission, lang: this.lang, progress: this.progress }); }
 
   /* ---------- link with the Windows app ---------- */
-  start() { if (this.timer) return; this.poll(); this.timer = setInterval(() => this.poll(), POLL_MS); }
-  stop() { clearInterval(this.timer); this.timer = null; }
+  // Timers of the page itself, not the EFB's update: the flight must be followed while another app is on the tablet.
+  start() {
+    if (this.timer) return;
+    this.poll();
+    this.timer = setInterval(() => this.poll(), POLL_MS);
+    this.tracker = setInterval(() => this.track(), TRACK_MS);
+  }
+  stop() { clearInterval(this.timer); clearInterval(this.tracker); this.timer = null; }
+
+  /** Follows the passes and returns what the aircraft is doing; null when there is no aircraft. */
+  follow(s) {
+    if (!s || !this.mission) return null;
+    const before = this.progress.pass;
+    const r = step(this.mission, this.passes, this.progress, s);
+    if (before !== this.progress.pass) this.keep();
+    return r;
+  }
+
+  /* ---------- the flight, sent to the PC app for its In flight and Debrief screens ---------- */
+  track() {
+    const s = aircraft(), r = this.follow(s);
+    if (!r) return;
+    const q = (this.queue = this.queue || []), n1 = (v) => Math.round(v * 10) / 10;
+    q.push({ t: s.ms, lat: s.pos[0], lon: s.pos[1], ft: n1(s.ft), kt: n1(s.kt), gs: n1(s.gs), trk: n1(((s.track % 360) + 360) % 360), g: s.ground ? 1 : 0,
+      ph: r.phase, p: r.pass, r: r.guide ? n1(r.right) : null, s: r.spray, wd: Math.round(s.windDir), wk: Math.round(s.windKt), vis: Math.round(s.visM) });
+    if (q.length > KEEP) q.splice(0, q.length - KEEP);
+    if (this.sending || q.length < 2 || this.link !== "linked") return;
+    const sent = q.length, x = new XMLHttpRequest();
+    const end = (ok) => { this.sending = false; if (ok) q.splice(0, sent); };
+    this.sending = true;
+    x.open("POST", URL_TRACK);
+    x.setRequestHeader("Content-Type", "text/plain"); // a simple request: no preflight
+    x.timeout = 4000;
+    x.onerror = () => end(false);
+    x.ontimeout = () => end(false);
+    x.onload = () => end(x.status === 200 || x.status === 409); // 409: another mission is open on the PC, drop them
+    try { x.send(JSON.stringify({ key: this.progress.key, samples: q.slice(0, sent) })); } catch (e) { end(false); }
+  }
   poll() {
     if (this.busy) return;
     this.busy = true;
@@ -226,13 +265,7 @@ export class Page {
     const t = Date.now();
     if (!this.mission || (!force && t - this.lastDraw < DRAW_MS)) return;
     this.lastDraw = t;
-    const s = aircraft(), m = this.mission;
-    let r = null;
-    if (s) { // followed on every tab, so that no pass is missed
-      const before = this.progress.pass;
-      r = step(m, this.passes, this.progress, s);
-      if (before !== this.progress.pass) this.keep();
-    }
+    const s = aircraft(), r = this.follow(s);
     if (this.now && s) {
       put(this.now.wind, `${deg3(s.windDir)} / ${Math.round(s.windKt)} kt`);
       put(this.now.vis, `${s.visM >= 10000 ? "10+" : (s.visM / 1000).toFixed(1)} km`);

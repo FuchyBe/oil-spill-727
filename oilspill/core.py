@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .paths import user_dir
 
-VERSION = "0.1.0-beta.3"
+VERSION = "0.1.0-beta.4"
 APP_NAME = "oil-spill-727"
 KOFI = "https://ko-fi.com/fabianfuchs"
 DISCORD = "https://discord.gg/DM8kzF3gJE"
@@ -98,6 +98,21 @@ def to_json(m: dict) -> dict:
     out = conv(m)
     out["rows"] = exports.waypoint_rows(m)
     return out
+
+
+def mission_folder(m: dict) -> Path:
+    iid = re.sub(r"[^A-Za-z0-9_-]", "_", m["incident"]["id"])
+    d = missions_dir() / f"{m['id']}_{iid}"
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def export_debrief(m: dict, d: dict) -> Path:
+    """Write the debrief PDF next to the briefing."""
+    from .engine import briefing
+    f = mission_folder(m) / f"debrief_{re.sub(r'[^A-Za-z0-9_-]', '_', m['incident']['id'])}.pdf"
+    briefing.write_debrief_pdf(m, d, f)
+    return f
 
 
 def export(m: dict) -> dict:

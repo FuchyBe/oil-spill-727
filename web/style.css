@@ -92,3 +92,40 @@ td.spray{font-weight:700;color:#B3170F}
 .soon{align-items:center;justify-content:center;text-align:center;color:#5B6670}
 .soon p{max-width:520px;line-height:1.5}
 #toast{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);background:#1E2328;color:#fff;padding:10px 16px;border-radius:6px;max-width:80%}
+/* in flight */
+.fl{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px;padding:14px}
+.ftiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.ftile{background:#fff;border-radius:8px;padding:10px 16px;border-top:4px solid transparent}
+.ftile>div:first-child{font-size:12px;color:#5B6670}
+.ftile .big{font-size:44px;font-weight:700;line-height:1.1;white-space:nowrap}
+.ftile .big small{font-size:18px;font-weight:600}
+.ftile .sub{font-size:12px;color:#5B6670;min-height:17px}
+.ftile.warn{border-top-color:#C77700}.ftile.warn .big{color:#7A4B00}
+.ftile.red{background:#E1251B;color:#fff}.ftile.red>div:first-child,.ftile.red .sub{color:#fff}
+.ftile.amber{background:#FFC040}.ftile.amber>div:first-child,.ftile.amber .sub{color:#1E2328}
+.fmid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:14px}
+.card.dark.fmap{flex:none;min-height:0;display:flex;flex-direction:column}
+.fmap svg{flex:1;min-height:0}
+.fcap{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;background:#1E2328;color:#fff;font-weight:600}
+.conn{color:#FFC040;font-weight:600;white-space:nowrap}.conn.on{color:#6FD08A}
+.fside{min-height:0}
+.al{padding:4px 0;border-bottom:1px solid #EEF0F2}.al b{color:#7A4B00}
+.msg{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;padding:5px 0;border-bottom:1px solid #EEF0F2}
+.fbot{display:flex;align-items:center;gap:22px;background:#fff;border-radius:8px;padding:8px 8px 8px 16px}
+.fbot .btn{flex:none;padding:0 16px}
+.fwait{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;color:#5B6670}
+.fwait p{max-width:520px;line-height:1.5}
+/* debrief */
+.deb{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.deb{overflow:auto}
+.deb .col{min-height:auto}
+.deb .card.grow{flex:none;overflow:visible}
+.deb .fmap{height:340px;flex:0 0 340px}
+.scorebox{display:flex;align-items:center;gap:18px;margin-top:4px}
+.scorebox p{margin:2px 0 0;color:#C5CCD2}
+.score{font-size:56px;font-weight:700;line-height:1}.score small{font-size:18px;color:#C5CCD2;font-weight:600}
+.sline{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-bottom:1px solid #EEF0F2}
+.sline b{text-align:right}
+.ptab td.num{white-space:nowrap}
+.ptab tr.not_flown td{color:#5B6670}
+.ptab tr.high td:last-child,.ptab tr.slow td:last-child,.ptab tr.off_track td:last-child,.ptab tr.partial td:last-child{color:#7A4B00;font-weight:600}

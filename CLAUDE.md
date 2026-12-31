@@ -7,9 +7,9 @@ Author: Fabian Fuchs (Cross-Tell). Status: **BETA**. It is a **game simulation**
 Separate app from STRATA (decided 2026-12-20). Public repository, code and releases in the same repo.
 
 Architecture: `oilspill/engine/` (mission plan, exports, briefing PDF — testable without Qt), `oilspill/core.py`
-(version, settings, mission files), `oilspill/server.py` (local API, **127.0.0.1:47840 only**), `oilspill/app.py`
+(version, settings, mission files), `oilspill/flight.py` (flight received from the tablet), `oilspill/server.py` (local API, **127.0.0.1:47840 only**), `oilspill/app.py`
 (Qt window), `web/` (interface), `efb/` (MSFS 2024 tablet app,
-plain JS, `npm test` / `npm run build`; reads `/api/efb/mission` only), `data/` (incidents, airports, land), `research/`, `tools/`, `tests/`, `docs/`.
+plain JS, `npm test` / `npm run build`; reads `/api/efb/mission`, sends the flight to `/api/efb/track`), `data/` (incidents, airports, land), `research/`, `tools/`, `tests/`, `docs/`.
 
 ## Fabian decides
 

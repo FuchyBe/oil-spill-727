@@ -11,6 +11,11 @@ In-flight tracking and debrief come next. Windows 10/11, 64-bit. Made for the Fl
 Run `OilSpill727_setup.exe` (no administrator rights needed). To update, run the newer installer: it replaces the
 older version and keeps your settings and missions. A portable zip is also provided.
 
+## In flight and debrief
+With the tablet app open in MSFS, the **In flight** screen of the PC app follows the sortie (height, speed, spray cue,
+passes as flown, spotter messages) and the **Debrief** screen scores it pass by pass, with a PDF. The flight is kept in
+the app's data folder (`flights/`). Without MSFS: `python tools/sim_flight.py` plays a scripted flight into the running app.
+
 ## Tablet app (MSFS 2024)
 `OilSpill727_tablet_MSFS2024.zip` adds **Oil Spill 727** to the simulator's own tablet (EFB): mission card, in-flight
 guidance pass by pass, and the INS / FMS points. Close MSFS, unzip the folder `fuchybe-oilspill727-efb` into your MSFS 2024
