@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .paths import user_dir
 
-VERSION = "0.1.0-beta.8"
+VERSION = "0.1.0-beta.9"
 APP_NAME = "oil-spill-727"
 KOFI = "https://ko-fi.com/fabianfuchs"
 DISCORD = "https://discord.gg/DM8kzF3gJE"
@@ -62,21 +62,24 @@ def parse_alert(text: str | None) -> datetime:
         return datetime.now(timezone.utc).replace(second=0, microsecond=0)
 
 
-def build(iid: str, alert: str | None, seed) -> dict:
-    from .engine.mission import plan_mission
+def _int(v, lo, hi) -> int:
     try:
-        seed = max(1, min(9999, int(seed)))
+        return max(lo, min(hi, int(v)))
     except (TypeError, ValueError):
-        seed = 1
-    m = plan_mission(iid, parse_alert(alert), seed=seed)
+        return lo
+
+
+def build(iid: str, alert: str | None, seed, sortie=1) -> dict:
+    from .engine.mission import plan_mission
+    m = plan_mission(iid, parse_alert(alert), seed=_int(seed, 1, 9999), sortie=_int(sortie, 1, 20))
     sp = load_settings()["spacing"]
     m["spacing"] = {"mode": sp, "tolerance_m": SPACING[sp]}
     return m
 
 
-def set_current(iid: str, alert: str | None, seed) -> None:
+def set_current(iid: str, alert: str | None, seed, sortie=1) -> None:
     """Remember the mission open in the window: the tablet app in the simulator shows the same one."""
-    cur = {"id": iid, "alert": f"{parse_alert(alert):%Y-%m-%dT%H:%MZ}", "seed": seed}
+    cur = {"id": iid, "alert": f"{parse_alert(alert):%Y-%m-%dT%H:%MZ}", "seed": seed, "sortie": sortie}
     (user_dir() / "current.json").write_text(json.dumps(cur), encoding="utf-8")
 
 
@@ -85,10 +88,43 @@ def for_tablet() -> dict:
     out = {"app": APP_NAME, "version": VERSION, "lang": load_settings()["lang"], "mission": None}
     try:
         c = json.loads((user_dir() / "current.json").read_text("utf-8"))
-        out["mission"] = to_json(build(c["id"], c["alert"], c["seed"]))
+        out["mission"] = to_json(build(c["id"], c["alert"], c["seed"], c.get("sortie", 1)))
     except (OSError, ValueError, KeyError, TypeError):
         pass
     return out
+
+
+def _saved_file() -> Path:
+    return user_dir() / "saved.json"
+
+
+def list_saved() -> list[dict]:
+    """Missions kept to be resumed: a deployment with the legs already flown, or a mission of several sorties."""
+    try:
+        rows = json.loads(_saved_file().read_text("utf-8"))
+    except (OSError, ValueError):
+        return []
+    return [r for r in rows if isinstance(r, dict) and {"id", "seed", "alert", "sortie", "legs_done"} <= set(r)][:30]
+
+
+def save_progress(iid: str, alert: str | None, seed, sortie=1, legs_done=0) -> list[dict]:
+    """Keep a mission and where the pilot is in it (newest first). The mission is rebuilt to check it and to label it."""
+    m = build(iid, alert, seed, sortie)
+    legs = len(m["deployment"]["legs"]) if m["deployment"] else 0
+    row = {"id": m["incident"]["id"], "seed": m["seed"], "alert": f"{m['times']['alert']:%Y-%m-%dT%H:%MZ}", "sortie": m["sortie"],
+           "sorties": m["spray"]["sorties_needed"], "legs_done": _int(legs_done, 0, legs), "legs": legs,
+           "title": m["incident"]["title"], "mission": m["id"]}
+    same = lambda r: (r["id"], r["seed"], r["alert"]) == (row["id"], row["seed"], row["alert"])
+    rows = [row] + [r for r in list_saved() if not same(r)]
+    _saved_file().write_text(json.dumps(rows[:30]), encoding="utf-8")
+    return rows[:30]
+
+
+def forget_saved(iid: str, alert: str | None, seed) -> list[dict]:
+    key = (iid, _int(seed, 1, 9999), f"{parse_alert(alert):%Y-%m-%dT%H:%MZ}")
+    rows = [r for r in list_saved() if (r["id"], r["seed"], r["alert"]) != key]
+    _saved_file().write_text(json.dumps(rows), encoding="utf-8")
+    return rows
 
 
 def to_json(m: dict) -> dict:
@@ -109,7 +145,7 @@ def to_json(m: dict) -> dict:
 
 def mission_folder(m: dict) -> Path:
     iid = re.sub(r"[^A-Za-z0-9_-]", "_", m["incident"]["id"])
-    d = missions_dir() / f"{m['id']}_{iid}"
+    d = missions_dir() / (f"{m['id']}_{iid}" + (f"_sortie{m['sortie']}" if m["sortie"] > 1 else ""))
     d.mkdir(parents=True, exist_ok=True)
     return d
 
@@ -126,8 +162,7 @@ def export(m: dict) -> dict:
     """Write the briefing PDF, the .pln and the INS page into the missions folder."""
     from .engine import briefing, exports
     iid = re.sub(r"[^A-Za-z0-9_-]", "_", m["incident"]["id"])
-    d = missions_dir() / f"{m['id']}_{iid}"
-    d.mkdir(parents=True, exist_ok=True)
+    d = mission_folder(m)
     files = {"pdf": d / f"briefing_{iid}.pdf", "pln": d / f"{iid}.pln", "ins": d / f"{iid}_INS.txt"}
     briefing.write_pdf(m, files["pdf"])
     files["pln"].write_text(exports.pln(m), encoding="utf-8")

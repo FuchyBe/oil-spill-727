@@ -74,7 +74,7 @@ export class Page {
   n(v) { return thousands(v, this.lang); }
 
   use(m) {
-    const key = [m.incident.id, m.seed, m.times.alert].join("|");
+    const key = [m.incident.id, m.seed, m.times.alert].join("|") + (m.sortie > 1 ? `|${m.sortie}` : ""); // same key as the PC app
     this.mission = m;
     this.passes = passesOf(m);
     if (!this.progress || this.progress.key !== key) this.progress = newProgress(key);
@@ -187,7 +187,7 @@ export class Page {
   card(body) {
     const T = (k, ...a) => this.T(k, ...a), m = this.mission, sp = m.spray, t = m.times, fr = this.lang === "fr", wx = m.weather;
     const title = el("div", "os-card os-title", body);
-    el("div", "os-small", title, `${m.incident.id} / ${m.callsign} / ${m.id}`);
+    el("div", "os-small", title, `${m.incident.id} / ${m.callsign} / ${m.id}${m.spray.sorties_needed > 1 ? ` / ${T("sortie")} ${m.sortie || 1}-${m.spray.sorties_needed}` : ""}`);
     el("div", "os-h1", title, m.incident.title);
     el("div", "", title, `${m.operating_base.icao} ${m.operating_base.name} - ${this.n(m.dist_nm)} NM`);
     if (m.deployment) el("div", "", title, `${T("deploy")}: ${m.deployment.stops.join(" - ")}`);

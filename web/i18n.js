@@ -15,7 +15,7 @@ en: {
   sens: "Sensitive areas", policy: "Dispersant policy", weather_season: "Season", adapted: "Scenario adapted for the game: dispersible oil.",
   plan_btn: "Plan this mission", choose_first: "Choose an incident first.",
   spray_plan: "Spray plan", on_water: "Oil on water (spotter)", thick: "Thick oil · Bonn 4–5", dispersant: "Dispersant needed · 1:20",
-  sorties: "Sorties needed", passes: "Passes this sortie", load: "Load this sortie", area: "Area treated", station: "On station",
+  sorties: "Sortie", passes: "Passes this sortie", load: "Load this sortie", area: "Area treated", station: "On station",
   block: "Sortie time", spacing: "Pass spacing", realistic: "Realistic · ±15 m", relaxed: "Relaxed · ±50 m",
   checks: "Checks", OK: "OK", CHECK: "CHECK", NOGO: "NO-GO", waypoints: "Waypoints", point: "Point", name: "Name", alt: "Altitude", action: "Action",
   simbrief: "Open in SimBrief", pln: "MSFS flight plan (.pln)", ins: "INS waypoint page", to_brief: "Briefing →", redraw: "New draw (weather, oil)",
@@ -57,6 +57,9 @@ en: {
   say_on: "Spray on", say_off: "Spray off", say_high: "Too high. Spray off", say_slow: "Speed. Spray off", say_runin: "Pass {0}, run-in", say_left: "Come left", say_right: "Come right", say_test: "Sound check",
   upd_available: "Update {0} · install", upd_confirm: "Click again: the app closes, installs {0} and restarts", upd_downloading: "Downloading the update… {0} %", upd_installing: "Installing… the app restarts",
   upd_latest: "You have the latest version ({0}).", upd_offline: "GitHub could not be reached.", upd_failed: "The update failed ({0}). Nothing was changed.",
+  prev_sortie: "Previous sortie", next_sortie: "Next sortie", plan_next: "Plan sortie {0} of {1} →", keep: "Keep to resume later", kept: "Kept: it is in the list To resume.",
+  resume: "To resume", resume_leg: "leg {0} of {1}", resume_sortie: "sortie {0} of {1}", forget: "Remove from the list", dep_title: "Deployment to {0}", dep_flown: "Flown", dep_booms: "booms fitted", dep_ferry: "ferry: booms removed",
+  dep_rest: "Crew rest {0} h before the first sortie.", dep_next: "Next: {0} → {1}", dep_done: "Deployment flown: the sorties start from {0}.", leg_simbrief: "SimBrief", leg_opened: "This leg opens in SimBrief, in your browser.",
   error: "Error"
 },
 fr: {
@@ -73,7 +76,7 @@ fr: {
   sens: "Zones sensibles", policy: "Règles sur les dispersants", weather_season: "Saison", adapted: "Scénario adapté pour le jeu : pétrole dispersable.",
   plan_btn: "Planifier cette mission", choose_first: "Choisis d'abord un incident.",
   spray_plan: "Plan de pulvérisation", on_water: "Pétrole sur l'eau (spotter)", thick: "Nappe épaisse · Bonn 4–5", dispersant: "Dispersant nécessaire · 1:20",
-  sorties: "Sorties nécessaires", passes: "Passes de cette sortie", load: "Chargement de cette sortie", area: "Surface traitée", station: "Sur zone",
+  sorties: "Sortie", passes: "Passes de cette sortie", load: "Chargement de cette sortie", area: "Surface traitée", station: "Sur zone",
   block: "Durée de la sortie", spacing: "Espacement des passes", realistic: "Réaliste · ±15 m", relaxed: "Souple · ±50 m",
   checks: "Contrôles", OK: "OK", CHECK: "À VÉRIFIER", NOGO: "NO-GO", waypoints: "Points de passage", point: "Point", name: "Nom", alt: "Altitude", action: "Action",
   simbrief: "Ouvrir dans SimBrief", pln: "Plan de vol MSFS (.pln)", ins: "Page de points INS", to_brief: "Briefing →", redraw: "Nouveau tirage (météo, pétrole)",
@@ -115,5 +118,8 @@ fr: {
   say_on: "Épandage", say_off: "Coupez", say_high: "Trop haut. Coupez", say_slow: "Vitesse. Coupez", say_runin: "Passe {0}, en approche", say_left: "Viens à gauche", say_right: "Viens à droite", say_test: "Essai son",
   upd_available: "Mise à jour {0} · installer", upd_confirm: "Clique encore : l'appli se ferme, installe la {0} et redémarre", upd_downloading: "Téléchargement de la mise à jour… {0} %", upd_installing: "Installation… l'appli redémarre",
   upd_latest: "Tu as la dernière version ({0}).", upd_offline: "Impossible de joindre GitHub.", upd_failed: "La mise à jour a échoué ({0}). Rien n'a été modifié.",
+  prev_sortie: "Sortie précédente", next_sortie: "Sortie suivante", plan_next: "Préparer la sortie {0} sur {1} →", keep: "Garder pour reprendre plus tard", kept: "Gardée : elle est dans la liste À reprendre.",
+  resume: "À reprendre", resume_leg: "étape {0} sur {1}", resume_sortie: "sortie {0} sur {1}", forget: "Retirer de la liste", dep_title: "Déploiement vers {0}", dep_flown: "Faite", dep_booms: "avec les rampes", dep_ferry: "convoyage : rampes démontées",
+  dep_rest: "Repos équipage de {0} h avant la première sortie.", dep_next: "À faire : {0} → {1}", dep_done: "Déploiement terminé : les sorties partent de {0}.", leg_simbrief: "SimBrief", leg_opened: "Cette étape s'ouvre dans SimBrief, dans ton navigateur.",
   error: "Erreur"
 }};

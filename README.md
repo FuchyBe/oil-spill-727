@@ -11,6 +11,11 @@ In-flight tracking and debrief come next. Windows 10/11, 64-bit. Made for the Fl
 Run `OilSpill727_setup.exe` (no administrator rights needed). To update, run the newer installer: it replaces the
 older version and keeps your settings and missions. A portable zip is also provided.
 
+## Several sorties, deployments, missions to resume
+When one load is not enough, the **Sortie** tile of the mission plan steps to sortie 2, 3…; the debrief offers the next
+one. A deployment lists its legs (SimBrief link and a "flown" box for each). A mission kept for later is in the list
+**To resume** on the Incident screen, with the same alert time, weather and oil.
+
 ## Real weather and scenario weather
 The mission plan asks aviationweather.gov for the METARs near the work area (HTTPS; only a box of coordinates is
 sent; can be switched off) and checks them against the limits. **Scenario weather for MSFS** writes the mission's

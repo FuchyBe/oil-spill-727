@@ -20,7 +20,7 @@ _s = {"key": None, "samples": [], "rx": 0.0, "cache": None}
 
 def key_of(mj: dict) -> str:
     """Same key as the tablet app: incident, draw and alert time."""
-    return f"{mj['incident']['id']}|{mj['seed']}|{mj['times']['alert']}"
+    return f"{mj['incident']['id']}|{mj['seed']}|{mj['times']['alert']}" + (f"|{mj['sortie']}" if mj.get("sortie", 1) > 1 else "")
 
 
 def _path(key: str) -> Path:

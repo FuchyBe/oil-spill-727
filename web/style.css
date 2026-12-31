@@ -141,3 +141,19 @@ td.spray{font-weight:700;color:#B3170F}
 /* update */
 .updbtn{height:30px;padding:0 12px;border-radius:15px;border:1.5px solid #E1251B;background:#fff;color:#B01C14;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
 .updbtn:disabled{border-color:#C5CCD2;color:#5B6670;cursor:default}
+/* sorties, deployment legs, missions to resume */
+.stepper button{width:24px;height:24px;border:1px solid #C5CCD2;border-radius:4px;background:#fff;font-weight:700;cursor:pointer;line-height:1}
+.stepper button:disabled{opacity:.35;cursor:default}
+.legs td{padding:5px 8px 5px 0;border-bottom:1px solid #EEF0F2;white-space:nowrap}
+.legs label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.legs tr.legdone td{color:#5B6670}
+.savedhead{padding:8px 14px 2px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#B01C14}
+.savedrow{display:flex;align-items:stretch;border-bottom:1px solid #EEF0F2}
+.savedrow button:first-child{flex:1;min-width:0;text-align:left;background:none;border:0;padding:6px 6px 6px 14px;cursor:pointer;font:inherit}
+.savedrow.on{background:#FDECEA}
+.savedrow b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.savedrow small{color:#5B6670}
+.savedrow .x{flex:none;width:34px;border:0;background:none;font-size:18px;color:#5B6670;cursor:pointer}
+#saved{border-bottom:3px solid #EEF0F2}
+#saved:empty{display:none}
+.legsbox{max-height:178px;overflow:auto}

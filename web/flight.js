@@ -5,7 +5,7 @@
   const L = (o) => (S.lang === "fr" ? o.text_fr : o.text);
   const pct = (v) => `${Math.round(v * 100)} %`;
   const hmin = (v) => (v == null ? "–" : `${Math.floor(v / 60)}:${String(Math.round(v % 60)).padStart(2, "0")}`);
-  const qs = () => `id=${encodeURIComponent(S.sel)}&seed=${S.seed}&alert=${encodeURIComponent(S.alert)}`;
+  const qs = () => `${mq()}`;
   let armed = 0;
 
   /** The passes as flown. Along the passes to scale, across them stretched: they are one wingspan apart. */
@@ -93,7 +93,8 @@
       <section class="card"><div class="tiles">${kv("used", `${n0(t.used_l)} L`)}${kv("area_done", `${n0(t.area_ha)} ha`)}${kv("ft_mean", t.ft_mean == null ? "–" : `${n0(t.ft_mean)} ft`)}
         ${kv("kt_mean", t.kt_mean == null ? "–" : `${n0(t.kt_mean)} kt`)}${kv("station_t", hmin(t.station_min))}${kv("block_t", hmin(t.block_min))}</div></section>
       <section class="card grow"><h2>${esc(T("work_on"))}</h2>${d.work_on.map((x) => `<p>· ${esc(L(x))}</p>`).join("") || `<p class="dim">${esc(T("nothing"))}</p>`}<p class="dim" style="margin-top:8px">${esc(T("spray_note"))}</p></section>
-      <section class="grid2"><button class="btn primary" data-fl="pdf">${esc(T("debrief_pdf"))}</button><button class="btn" data-fl="reset">${esc(T(armed ? "confirm_reset" : "new_flight"))}</button></section></div>
+      <section class="grid2"><button class="btn primary" data-fl="pdf">${esc(T("debrief_pdf"))}</button><button class="btn" data-fl="reset">${esc(T(armed ? "confirm_reset" : "new_flight"))}</button>
+        ${m.sortie < Math.min(m.spray.sorties_needed, 20) ? `<button class="btn dark" data-camp="sortie" data-n="${m.sortie + 1}" style="grid-column:1/-1">${esc(fill("plan_next", [m.sortie + 1, m.spray.sorties_needed]))}</button>` : ""}</section></div>
     <div class="col"><section class="card dark fmap">${strip(d, false)}</section>
       <section class="card grow"><h2>${esc(T("passes_t"))}</h2><table class="ptab"><thead><tr><th>#</th><th>${esc(T("height"))}</th><th>${esc(T("ias"))}</th><th>${esc(T("sprayed"))}</th><th>${esc(T("in_tol_s"))}</th><th>${esc(T("note"))}</th></tr></thead><tbody>${rows}</tbody></table></section></div></div>`;
   }
@@ -113,7 +114,7 @@
     try { const d = await api(`/api/flight?${qs()}`); if (window.flightSounds) window.flightSounds(S.flight, d); S.flight = d; window.renderFlight(); } catch (e) { /* shown at the next poll */ } finally { busy = false; }
   };
   window.flightAction = async function (what) {
-    const body = { id: S.sel, seed: S.seed, alert: S.alert };
+    const body = mb();
     if (what === "audio") return window.cycleAudio();
     if (what === "pdf") { await api("/api/debrief", body); return toast(T("written")); }
     if (what === "reset") {

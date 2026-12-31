@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 "use strict";
 const $ = (s, r = document) => r.querySelector(s);
-const S = { lang: "en", info: null, rows: [], land: [], region: "nw_europe", filter: "all", sel: null, mission: null, seed: 1, alert: null, view: "incident" };
+const S = { lang: "en", info: null, rows: [], land: [], region: "nw_europe", filter: "all", sel: null, mission: null, seed: 1, alert: null, sortie: 1, legs: 0, saved: [], view: "incident" };
+const mq = () => `id=${encodeURIComponent(S.sel)}&seed=${S.seed}&alert=${encodeURIComponent(S.alert)}&sortie=${S.sortie}`;
+const mb = () => ({ id: S.sel, seed: S.seed, alert: S.alert, sortie: S.sortie });
 const T = (k) => (window.I18N[S.lang][k] ?? window.I18N.en[k] ?? k);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const n0 = (v) => Number(v).toLocaleString(S.lang === "fr" ? "fr-FR" : "en-GB", { maximumFractionDigits: 0 });
@@ -110,13 +112,13 @@ function renderDetail() {
     <div class="actions"><button class="btn primary" id="go-plan">${esc(T("plan_btn"))}</button></div>`;
 }
 async function loadMission() {
-  S.mission = await api(`/api/mission?id=${encodeURIComponent(S.sel)}&seed=${S.seed}&alert=${encodeURIComponent(S.alert)}`);
+  S.mission = await api(`/api/mission?${mq()}`);
   S.flight = null; S.wx = null; S.wpr = null;
   renderDetail(); renderPlan(); renderBriefing();
   if (window.checkWeather) window.checkWeather();
 }
 async function pick(id) {
-  S.sel = id; S.seed = 1; S.alert = new Date().toISOString().slice(0, 16) + "Z";
+  S.sel = id; S.seed = 1; S.sortie = 1; S.legs = 0; S.alert = new Date().toISOString().slice(0, 16) + "Z";
   renderList(); drawMap();
   try { await loadMission(); } catch (e) { fail(e); }
   const el = document.querySelector(`.row[data-id="${CSS.escape(id)}"]`); if (el) el.scrollIntoView({ block: "nearest" });
@@ -158,17 +160,17 @@ function renderPlan() {
   const tile = (k, v) => `<div class="tile"><div>${esc(T(k))}</div><div>${v}</div></div>`;
   $("#v-plan").innerHTML = `<div class="cols plan"><div class="col">
     <section class="card dark">${workArea(m)}<div class="maplegend"><b>—</b> ${esc(T("leg_pass"))}<br><span style="color:#FF8A83"><b>- -</b></span> ${esc(T("leg_run"))}<br>${esc(T("leg_oil"))}</div></section>
-    <section class="card"><h2>${esc(T("profile"))}</h2>${profile()}</section>
+    ${window.deploymentHtml ? window.deploymentHtml(m) : ""}<section class="card"><h2>${esc(T("profile"))}</h2>${profile()}</section>
     <section class="card grow"><h2>${esc(T("waypoints"))}</h2>${wpTable(m)}</section></div>
   <div class="col"><section class="card red grow"><div class="head"><h1>${esc(T("spray_plan"))}</h1><span class="dim">${esc(m.incident.id)} · ${esc(m.callsign)}</span></div>
     <div class="tiles">${tile("on_water", `${n0(o.on_water_m3)} m³`)}${tile("thick", `${n0(o.thick_m3)} m³`)}${tile("dispersant", `${n0(sp.dispersant_need_l)} L`)}
-    ${tile("sorties", sp.sorties_needed)}${tile("passes", `${sp.passes} × ${sp.pass_nm} NM`)}${tile("load", `${n0(sp.load_l)} L`)}
+    ${tile("sorties", sp.sorties_needed > 1 ? `<span class="stepper"><button data-camp="sortie" data-n="${m.sortie - 1}" ${m.sortie <= 1 ? "disabled" : ""} aria-label="${esc(T("prev_sortie"))}">‹</button> ${m.sortie} / ${sp.sorties_needed} <button data-camp="sortie" data-n="${m.sortie + 1}" ${m.sortie >= Math.min(sp.sorties_needed, 20) ? "disabled" : ""} aria-label="${esc(T("next_sortie"))}">›</button></span>` : "1 / 1")}${tile("passes", `${sp.passes} × ${sp.pass_nm} NM`)}${tile("load", `${n0(sp.load_l)} L`)}
     ${tile("area", `${n0(sp.area_ha)} ha`)}${tile("station", hm(sp.on_station_min))}${tile("block", hm(m.block_min))}</div>
     <div><span class="lbl">${esc(T("spacing"))} </span><span class="seg" id="spacing"><button data-s="realistic" class="${mode === "realistic" ? "on" : ""}">${esc(T("realistic"))}</button><button data-s="relaxed" class="${mode === "relaxed" ? "on" : ""}">${esc(T("relaxed"))}</button></span></div>
     <h2 style="margin-top:12px">${esc(T("checks"))}</h2>${checksHtml(m)}<div id="wx">${window.weatherHtml ? window.weatherHtml() : ""}</div></section>
     <section class="grid2"><button class="btn primary" data-x="simbrief">${esc(T("simbrief"))}</button><button class="btn" data-x="pln">${esc(T("pln"))}</button>
     <button class="btn" data-x="ins">${esc(T("ins"))}</button><button class="btn dark" data-go="briefing">${esc(T("to_brief"))}</button>
-    <button class="btn" data-redraw="1" style="grid-column:1/-1">${esc(T("redraw"))}</button></section></div></div>`;
+    <button class="btn" data-redraw="1">${esc(T("redraw"))}</button><button class="btn" data-camp="keep">${esc(T("keep"))}</button></section></div></div>`;
 }
 
 /* ---------- briefing ---------- */
@@ -213,10 +215,11 @@ document.addEventListener("click", async (e) => {
     if (b.dataset.f) { S.filter = b.dataset.f; renderFilters(); renderList(); return drawMap(); }
     if (b.dataset.id) return void (await pick(b.dataset.id));
     if (b.dataset.s) { await api("/api/settings", { spacing: b.dataset.s }); return void (await loadMission()); }
-    if (b.dataset.redraw) { S.seed += 1; return void (await loadMission()); }
+    if (b.dataset.camp) return void (await window.campaignAction(b.dataset.camp, b.dataset.n));
+    if (b.dataset.redraw) { S.seed += 1; S.sortie = 1; S.legs = 0; return void (await loadMission()); }
     if (b.dataset.wx) return void (await window.weatherAction(b.dataset.wx));
     if (b.dataset.fl) return void (await window.flightAction(b.dataset.fl));
-    if (b.dataset.x) { await api("/api/export", { id: S.sel, seed: S.seed, alert: S.alert, open: b.dataset.x }); return toast(T("written")); }
+    if (b.dataset.x) { await api("/api/export", { ...mb(), open: b.dataset.x }); return toast(T("written")); }
   } catch (err) { fail(err); }
 });
 setInterval(() => { const d = new Date(); $("#clock").textContent = `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}Z`; }, 1000);
