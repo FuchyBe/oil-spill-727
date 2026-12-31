@@ -37,3 +37,5 @@
   `.WPR` preset is also written into the MSFS 2024 weather presets folder when it is found (Steam or Store install);
   nothing else is written outside the app's own folder.
 - 2026-12-31 — Sound in flight (0.1.0-beta.6) is played by the PC app (tones and Windows voices), not by the tablet.
+- 2026-12-31 — Updates (0.1.0-beta.7): real GitHub releases, published by the workflow when the version has release
+  notes; the app checks at start-up (can be switched off) and installs on the user's click. Model: STRATA.

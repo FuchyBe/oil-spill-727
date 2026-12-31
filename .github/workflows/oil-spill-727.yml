@@ -20,9 +20,10 @@ jobs:
 
   windows-exe:
     runs-on: windows-latest
+    timeout-minutes: 30
     needs: tests
     permissions:
-      contents: read
+      contents: write          # publishes the release
       pull-requests: write
     steps:
       - uses: actions/checkout@v4
@@ -76,8 +77,11 @@ jobs:
             foreach ($f in $e.files.pdf, $e.files.pln, $e.files.ins) { if (-not (Test-Path $f)) { $ok = $false } }
             if ((Get-Item $e.files.pdf).Length -lt 20000) { $ok = $false }
           }
-          Start-Sleep -Seconds 6
-          try { Write-Host "Sound on this machine (voices, audio):" (Invoke-RestMethod http://127.0.0.1:47840/api/audio/status | ConvertTo-Json -Compress) } catch { Write-Host "Sound status not available" }
+          for ($i = 0; $i -lt 20; $i++) {   # the page reports what it can play a few seconds after it has loaded
+            Start-Sleep -Seconds 2
+            try { $a = Invoke-RestMethod http://127.0.0.1:47840/api/audio/status; if ($null -ne $a.voices) { break } } catch {}
+          }
+          Write-Host "Sound on this machine (voices, audio):" ($a | ConvertTo-Json -Compress)
           $alive = -not $p.HasExited
           Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
           if (-not $ok) { throw "OilSpill727.exe did not answer or did not export" }
@@ -123,6 +127,18 @@ jobs:
           $r = Check
           if ($r[1].settings.lang -ne "fr") { throw "settings lost by the update" }
           Stop-Process -Id $r[0].Id -Force -ErrorAction SilentlyContinue
+          # update started from the app: silent, and the app is started again
+          $p = Start-Process $exe -PassThru; Start-Sleep -Seconds 6
+          # no -Wait here: it would also wait for the app that the installer starts again
+          $u = Start-Process dist\OilSpill727_setup.exe -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/RELAUNCH=1" -PassThru
+          if (-not $u.WaitForExit(180000)) { $u.Kill(); throw "the update did not finish in 3 minutes" }
+          if ($u.ExitCode -ne 0) { throw "update exit code $($u.ExitCode)" }
+          $back = $null
+          for ($i = 0; $i -lt 30; $i++) { Start-Sleep -Seconds 2; try { $back = Invoke-RestMethod http://127.0.0.1:47840/api/update; break } catch {} }
+          if (-not $back) { throw "the app was not started again after the update" }
+          if ($back.version -ne "${{ steps.ver.outputs.version }}") { throw "wrong version after the update" }
+          Write-Host "After the update the app runs again; its own check of GitHub says:" ($back | ConvertTo-Json -Compress -Depth 4)
+          Get-Process OilSpill727 -ErrorAction SilentlyContinue | Stop-Process -Force
           $n = @(Get-ChildItem "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall" | Where-Object { $_.GetValue("DisplayName") -like "oil-spill-727*" }).Count
           if ($n -ne 1) { throw "$n entries in Installed apps, expected 1" }
       - name: Portable zip and checksums
@@ -164,3 +180,21 @@ jobs:
           URL: ${{ steps.exe.outputs.artifact-url }}
         run: |
           echo "**OilSpill727_setup.exe and OilSpill727_portable.zip** - $URL" >> "$GITHUB_STEP_SUMMARY"
+      # A push to main whose VERSION has release notes (docs/release-notes/v<VERSION>.md) and no release yet publishes it.
+      # "-beta" versions are pre-releases (beta channel of the in-app update). A push without new notes publishes nothing.
+      - name: Publish the release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VER: ${{ steps.ver.outputs.version }}
+        run: |
+          TAG="v$VER"
+          notes="docs/release-notes/${TAG}.md"
+          [ -f "$notes" ] || { echo "no $notes: nothing to publish"; exit 0; }
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "$TAG already published"; exit 0; fi
+          pre=""; case "$TAG" in *-beta*|*-rc*) pre="--prerelease";; esac
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "oil-spill-727 ${TAG#v}" --notes-file "$notes" $pre --target "$GITHUB_SHA" \
+            dist/OilSpill727_setup.exe dist/OilSpill727_setup.exe.sha256 dist/OilSpill727_portable.zip dist/OilSpill727_portable.zip.sha256 \
+            dist/OilSpill727_tablet_MSFS2024.zip dist/OilSpill727_tablet_MSFS2024.zip.sha256
+          echo "**Published:** https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"

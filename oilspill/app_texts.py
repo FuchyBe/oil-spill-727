@@ -11,6 +11,7 @@ TEXTS = {
                          "or later (GPL-3.0-or-later), with no warranty.\n\n"
                          "Data: Natural Earth (public domain), OurAirports (public domain).\n"
                          "Support the project (Ko-fi): {k}\nJoin the Discord (support, bugs, ideas): {d}",
+           "check_now": "Check for updates now", "check_auto": "Check for updates at start-up",
            "busy": "oil-spill-727 is already running, or port {p} is in use."},
     "fr": {"file": "&Fichier", "quit": "Quitter", "help": "&Aide", "kofi": "Soutenir le projet (Ko-fi)",
            "discord": "Rejoindre le Discord (aide, bugs, idées)", "about": "À propos d'oil-spill-727",
@@ -20,5 +21,6 @@ TEXTS = {
                          "(GPL-3.0-or-later), sans garantie.\n\n"
                          "Données : Natural Earth (domaine public), OurAirports (domaine public).\n"
                          "Soutenir le projet (Ko-fi) : {k}\nRejoindre le Discord (aide, bugs, idées) : {d}",
+           "check_now": "Chercher une mise à jour maintenant", "check_auto": "Chercher les mises à jour au démarrage",
            "busy": "oil-spill-727 est déjà lancé, ou le port {p} est occupé."},
 }

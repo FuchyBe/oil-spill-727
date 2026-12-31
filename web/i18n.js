@@ -55,6 +55,8 @@ en: {
   wpr_file: "Preset “{0}” written in the mission folder. MSFS 2024 was not found: copy the file into its Weather\\Presets folder.",
   audio_voice: "Sound: voice", audio_tones: "Sound: tones", audio_off: "Sound: off", audio_tip: "Voice and tones, tones only, or silence",
   say_on: "Spray on", say_off: "Spray off", say_high: "Too high. Spray off", say_slow: "Speed. Spray off", say_runin: "Pass {0}, run-in", say_left: "Come left", say_right: "Come right", say_test: "Sound check",
+  upd_available: "Update {0} · install", upd_confirm: "Click again: the app closes, installs {0} and restarts", upd_downloading: "Downloading the update… {0} %", upd_installing: "Installing… the app restarts",
+  upd_latest: "You have the latest version ({0}).", upd_offline: "GitHub could not be reached.", upd_failed: "The update failed ({0}). Nothing was changed.",
   error: "Error"
 },
 fr: {
@@ -111,5 +113,7 @@ fr: {
   wpr_file: "Préréglage « {0} » écrit dans le dossier de la mission. MSFS 2024 n'a pas été trouvé : copie le fichier dans son dossier Weather\\Presets.",
   audio_voice: "Son : voix", audio_tones: "Son : bips", audio_off: "Son : coupé", audio_tip: "Voix et bips, bips seuls, ou silence",
   say_on: "Épandage", say_off: "Coupez", say_high: "Trop haut. Coupez", say_slow: "Vitesse. Coupez", say_runin: "Passe {0}, en approche", say_left: "Viens à gauche", say_right: "Viens à droite", say_test: "Essai son",
+  upd_available: "Mise à jour {0} · installer", upd_confirm: "Clique encore : l'appli se ferme, installe la {0} et redémarre", upd_downloading: "Téléchargement de la mise à jour… {0} %", upd_installing: "Installation… l'appli redémarre",
+  upd_latest: "Tu as la dernière version ({0}).", upd_offline: "Impossible de joindre GitHub.", upd_failed: "La mise à jour a échoué ({0}). Rien n'a été modifié.",
   error: "Erreur"
 }};

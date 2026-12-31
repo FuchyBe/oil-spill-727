@@ -54,7 +54,15 @@ Name: "{userdesktop}\oil-spill-727"; Filename: "{app}\OilSpill727.exe"; Tasks: d
 [Run]
 Filename: "{app}\OilSpill727.exe"; Description: "{cm:LaunchProgram,oil-spill-727}"; Flags: nowait postinstall skipifsilent
 
+; Silent update started from the app: start it again
+Filename: "{app}\OilSpill727.exe"; Flags: nowait; Check: WizardSilent and RelaunchWanted
+
 [Code]
+function RelaunchWanted: Boolean;
+begin
+  Result := ExpandConstant('{param:RELAUNCH|0}') = '1';
+end;
+
 // An update must work while the app is open: close it (and its Qt WebEngine child processes) before the files
 // are replaced. Windows' own "close applications" step does not always manage it for this kind of program.
 function PrepareToInstall(var NeedsRestart: Boolean): String;
