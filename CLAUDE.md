@@ -27,8 +27,9 @@ plain JS, `npm test` / `npm run build`; reads `/api/efb/mission`, sends the flig
 2. No real organisation's logo or name as the app's branding; the colour scheme follows the aircraft livery
    (red, white, dark grey).
 3. Network: nothing leaves the PC except links the user clicks (Ko-fi, Discord), the public METAR/TAF download
-   from aviationweather.gov (HTTPS, can be switched off; Fabian, 2026-12-21) and, later, an update check to GitHub
-   (HTTPS only, can be switched off). No telemetry.
+   from aviationweather.gov (HTTPS, can be switched off; Fabian, 2026-12-21) and the update check (at every
+   start-up, can be switched off in the Help menu; HTTPS to GitHub only; size and SHA-256 checked before installing;
+   installing waits for the user's click). No telemetry.
 4. No personal data (e-mail, user paths) in code, logs or published screenshots.
 5. Interface texts in English and French.
 6. Support links: Ko-fi https://ko-fi.com/fabianfuchs and Discord "Cross-Tell Sim Companion" https://discord.gg/DM8kzF3gJE.
@@ -36,4 +37,8 @@ plain JS, `npm test` / `npm run build`; reads `/api/efb/mission`, sends the flig
 ## Working
 
 - Tests must pass before every merge.
+- Version: `VERSION` in `oilspill/core.py`. Release (automatic, done by Claude, who tells Fabian each time what was
+  published): bump `VERSION`, write `docs/release-notes/vX.Y.Z.md`, merge to `main`. The workflow builds, then creates
+  the tag and the release with the installer, the portable zip and the tablet app (`X.Y.Z-beta.N` = pre-release).
+  A merge without new notes publishes nothing.
 - Agents: set effort and model per task (Haiku for simple checks, Sonnet for code and research, Opus for security review).

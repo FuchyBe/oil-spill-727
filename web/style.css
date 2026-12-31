@@ -138,3 +138,6 @@ td.spray{font-weight:700;color:#B3170F}
 .wxact{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 .btn.small{height:32px;padding:0 12px;font-size:13px}
 .wxact label{display:flex;align-items:center;gap:6px;color:#5B6670;font-size:12px}
+/* update */
+.updbtn{height:30px;padding:0 12px;border-radius:15px;border:1.5px solid #E1251B;background:#fff;color:#B01C14;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.updbtn:disabled{border-color:#C5CCD2;color:#5B6670;cursor:default}

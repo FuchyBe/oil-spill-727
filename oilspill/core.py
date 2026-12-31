@@ -11,11 +11,11 @@ from pathlib import Path
 
 from .paths import user_dir
 
-VERSION = "0.1.0-beta.6"
+VERSION = "0.1.0-beta.7"
 APP_NAME = "oil-spill-727"
 KOFI = "https://ko-fi.com/fabianfuchs"
 DISCORD = "https://discord.gg/DM8kzF3gJE"
-DEFAULTS = {"lang": "en", "spacing": "realistic", "real_weather": True, "audio": "voice"}   # real_weather: METAR download allowed
+DEFAULTS = {"lang": "en", "spacing": "realistic", "real_weather": True, "audio": "voice", "update_check": True, "update_channel": "beta"}   # real_weather: METAR download allowed
 AUDIO = ("voice", "tones", "off")
 SPACING = {"realistic": 15, "relaxed": 50}      # lateral tolerance in metres either side of the pass
 
@@ -32,6 +32,9 @@ def load_settings() -> dict:
     if s["spacing"] not in SPACING:
         s["spacing"] = "realistic"
     s["real_weather"] = s["real_weather"] is not False
+    s["update_check"] = s["update_check"] is not False
+    if s["update_channel"] not in ("release", "beta"):
+        s["update_channel"] = "beta"
     if s["audio"] not in AUDIO:
         s["audio"] = "voice"
     return s
@@ -150,3 +153,63 @@ def summaries(day: str) -> list[dict]:
                     "op": m["operating_base"]["icao"]})
     out.sort(key=lambda r: r["base_nm"])
     return out
+
+
+# ---------------------------------------------------------------- updates (see update.py)
+update_state = {"status": "idle", "msg": "", "available": None, "progress": 0}
+_releases: list = []
+
+
+def _ua() -> str:
+    return f"oil-spill-727/{VERSION} (+https://github.com/FuchyBe/oil-spill-727)"
+
+
+def check_update() -> dict:
+    """One call to the GitHub API (at start-up unless switched off, or on a click)."""
+    global _releases
+    from . import update as upd
+    from .paths import is_portable
+    update_state.update(status="checking", msg="", available=None, progress=0)
+    try:
+        rels = upd.fetch_releases(_ua(), asset=upd.ASSET_PORTABLE if is_portable() else upd.ASSET_SETUP)
+        rel = upd.pick_update(rels, VERSION, load_settings()["update_channel"])
+        _releases = rels
+        if rel:
+            update_state.update(status="available", available={"label": upd.version_label(rel.version), "notes": rel.notes[:600]},
+                                msg=upd.version_label(rel.version))
+        else:
+            update_state.update(status="uptodate", msg=VERSION)
+    except upd.UpdateError as e:
+        _releases = []
+        update_state.update(status="error", msg=e.kind)
+    return dict(update_state)
+
+
+def install_update() -> dict:
+    """Download, check (size, SHA-256) and install the update found by check_update. Only on the user's click."""
+    import threading
+    from . import update as upd
+    av = update_state.get("available")
+    rel = next((r for r in _releases if upd.version_label(r.version) == (av or {}).get("label")), None)
+    if not rel or update_state["status"] != "available":
+        return {"ok": False}
+
+    def work():
+        try:
+            update_state.update(status="downloading", progress=0)
+            f = upd.download_verified(rel, user_dir() / "updates", _ua(),
+                                      progress=lambda a, b: update_state.update(progress=round(100 * a / max(b, 1))))
+            update_state.update(status="installing")
+            upd.apply_and_relaunch(f)
+            update_state.update(status="restarting")
+        except upd.UpdateError as e:
+            update_state.update(status="error", msg=e.kind)
+
+    threading.Thread(target=work, daemon=True).start()
+    return {"ok": True}
+
+
+def check_on_start() -> None:
+    import threading
+    if load_settings()["update_check"]:
+        threading.Thread(target=check_update, daemon=True).start()

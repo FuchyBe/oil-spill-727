@@ -33,6 +33,11 @@ guidance pass by pass, and the INS / FMS points. Close MSFS, unzip the folder `f
 last mission stays on the tablet when the PC app is closed. The spray ON / OFF shown is a cue worked out from your position;
 the app does not read or move the aircraft's spray switch. The dispersant left is an estimate from the plan.
 
+## Updates
+The app looks for a newer version on GitHub at start-up (Help menu to switch it off, or to check now). When there is
+one, a button appears at the top: two clicks download it, check its size and SHA-256, install it and restart the app.
+Your settings, missions and flights are kept.
+
 ## Licence
 Copyright (C) 2026 Fabian Fuchs. GNU General Public License v3.0 or later — see `LICENSE`. Missions you generate are yours.
 

@@ -136,6 +136,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"error": "forbidden"}, 403)
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
         try:
+            if u.path == "/api/update":
+                return self._json(dict(core.update_state, version=core.VERSION, auto=core.load_settings()["update_check"]))
             if u.path == "/api/audio/status":
                 return self._json(_audio)
             if u.path == "/api/info":
@@ -186,6 +188,10 @@ class Handler(BaseHTTPRequestHandler):
                 _audio.update(voices=int(b.get("voices") or 0), langs=[str(x)[:8] for x in (b.get("langs") or [])][:40],
                               context=str(b.get("context"))[:16])
                 return self._json({"ok": True})
+            if path == "/api/update/check":
+                return self._json(core.check_update())
+            if path == "/api/update/install":
+                return self._json(core.install_update())
             if path == "/api/settings":
                 return self._json(core.save_settings(b))
             if path == "/api/export":
